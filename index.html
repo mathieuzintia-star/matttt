@@ -236,6 +236,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .progress b{display:block;height:100%;background:var(--blue-2);transition:width .3s}
 .qcat{display:inline-block;font-size:13px;font-weight:700;margin-bottom:8px}
 .qtext{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.4;margin-bottom:20px}
+.qimg{display:flex;gap:18px;justify-content:center;margin:-4px 0 20px}
+.qimg[hidden]{display:none}
+.qimg figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.qimg .tuile{width:118px;max-width:118px}
+.qimg figcaption{font-size:12.5px;font-weight:700;color:var(--muted)}
+.fcard .qimg{margin:6px 0 0}
+@media (max-width:700px){.qimg .tuile{width:104px;max-width:104px}}
 .answers{display:grid;gap:12px}
 .ans{text-align:left;background:var(--card-2);border:2px solid transparent;border-radius:12px;padding:14px 16px;font-size:16px;display:flex;gap:14px;align-items:flex-start;font-weight:500}
 .ans .k{font-weight:700;color:var(--muted);flex:none;width:26px;height:26px;border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -654,6 +661,7 @@ a.vcard:hover{border-color:var(--blue)}
     <symbol id="i-cat-E" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 17v-5M11 17V7M16 17v-8M21 17V4"/></symbol>
     <symbol id="i-cat-M" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
     <symbol id="i-cat-O" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-cat-R" viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M9.5 14.5 12 12.5l2.5 2M9.5 18 12 16l2.5 2"/><circle cx="12" cy="7" r="1.6"/></symbol>
     <symbol id="i-cat-G" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M12 9V7M10 5c1-1 3-1 4 0M12 2c-1 1.5 0 2.5 0 3"/></symbol>
     <symbol id="i-cat-A" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
     <symbol id="i-cat-V" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
@@ -778,6 +786,7 @@ a.vcard:hover{border-color:var(--blue)}
       <div class="progress"><b id="qProg" style="width:0%"></b></div>
       <div class="qcat" id="qCat"></div>
       <div class="qtext" id="qText"></div>
+      <div class="qimg" id="qImg" hidden></div>
       <div class="answers" id="qAnswers"></div>
       <div class="explain" id="qExplain" hidden></div>
       <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn ghost" id="quitQuiz">Arrêter</button><button class="btn" id="nextQ" hidden>Question suivante</button></div>
@@ -812,6 +821,7 @@ a.vcard:hover{border-color:var(--blue)}
         <div class="lab">Question</div>
         <div class="qcat" id="fcCat" style="margin:0"></div>
         <div class="txt" id="fcFront"></div>
+        <div class="qimg" id="fcImg" hidden></div>
         <div id="fcBack" hidden><div class="lab" style="margin-top:14px">Réponse</div><div class="txt" id="fcAns" style="color:var(--blue-2)"></div><p class="ex" id="fcEx"></p></div>
       </div>
       <div class="row" style="justify-content:center;margin-top:16px" id="fcShowRow"><button class="btn" id="fcShow">Afficher la réponse</button></div>
@@ -999,7 +1009,7 @@ a.vcard:hover{border-color:var(--blue)}
 const CATS = {
   H:"Histoire XXe-XXIe", I:"Idées et auteurs", P:"Institutions", D:"Défense et sécurité",
   E:"Économie et gestion", M:"Méthode du concours", O:"Orthographe",
-  G:"Gendarmerie", A:"IA et numérique", V:"Environnement et climat"
+  G:"Gendarmerie", R:"Grades et insignes", A:"IA et numérique", V:"Environnement et climat"
 };
 const RAW = [
 ["H","En quelle année est votée la loi de séparation des Églises et de l'État ?","1905",["1882","1914","1946"],"Loi du 9 décembre 1905 : la République ne reconnaît ni ne salarie aucun culte."],
@@ -1351,9 +1361,39 @@ const RAW_ADD = [
 ["O","Quelle phrase est correcte ?","Il s'est engagé dans la gendarmerie, c'est un choix réfléchi.",["Il c'est engagé dans la gendarmerie, s'est un choix réfléchi.","Il s'est engagé dans la gendarmerie, s'est un choix réfléchi.","Il c'est engagé dans la gendarmerie, c'est un choix réfléchi."],"« S'est » : verbe pronominal ; « c'est » : cela est."]
 ];
 
-RAW.push(...RAW_ADD);
+/* Quiz « Grades et insignes » : questions avec image (dessins tuile() de insignes.js).
+   Format : [cat, question, bonne réponse, [mauvaises réponses], explication, [insignes à afficher]] */
+const _qa = n => Array(n).fill("ar"), _qo = n => Array(n).fill("or");
+const RAW_INS = [
+["R","Qui porte cet insigne ?","Un capitaine de la départementale",["Un lieutenant de la départementale","Un capitaine de la mobile","Un chef d'escadron de la départementale"],"Trois galons droits = capitaine. Galons et grenade argent = départementale.",[{sub:"gd",galons:_qa(3)}]],
+["R","Qui porte cet insigne ?","Un lieutenant-colonel de la mobile",["Un colonel de la mobile","Un lieutenant-colonel de la départementale","Un chef d'escadron de la mobile"],"Cinq galons dont le 2e et le 4e de l'autre métal = lieutenant-colonel. Grenade or = mobile.",[{sub:"gm",galons:["or","ar","or","ar","or"]}]],
+["R","Qui porte cet insigne ?","Un colonel de la départementale",["Un lieutenant-colonel de la départementale","Un colonel de la mobile","Un chef d'escadron de la départementale"],"Cinq galons du même métal = colonel. Tout est argent : départementale.",[{sub:"gd",galons:_qa(5)}]],
+["R","Quel grade correspond à cet insigne ?","Chef d'escadron",["Capitaine","Lieutenant-colonel","Colonel"],"Quatre galons = chef d'escadron, que l'on appelle « mon commandant ».",[{sub:"gd",galons:_qa(4)}]],
+["R","Quel grade correspond à cet insigne ?","Lieutenant",["Sous-lieutenant","Capitaine","Aspirant"],"Deux galons = lieutenant. Ici en or : gendarmerie mobile.",[{sub:"gm",galons:_qo(2)}]],
+["R","Quel grade correspond à cet insigne ?","Sous-lieutenant",["Lieutenant","Aspirant","Adjudant"],"Un seul galon argent : le sous-lieutenant n'a qu'un modèle d'insigne, quelle que soit la subdivision.",[{sub:"gd",galons:["ar"]}]],
+["R","Quel grade correspond à cet insigne ?","Aspirant élève-officier",["Sous-lieutenant","Élève-gendarme","Major"],"La boucle or est l'insigne de l'aspirant élève-officier, appelé « mon lieutenant ».",[{sub:"gd",boucle:true}]],
+["R","Qui porte cet insigne ?","Un adjudant de la départementale",["Un adjudant-chef de la mobile","Un adjudant-chef de la départementale","Un major de la mobile"],"Le galon or fait penser à la mobile, mais la grenade argent indique la départementale : c'est l'adjudant, qui porte l'autre métal.",[{sub:"gd",filet:"or"}]],
+["R","Qui porte cet insigne ?","Un adjudant-chef de la mobile",["Un adjudant de la départementale","Un adjudant de la mobile","Un major de la mobile"],"Galon or à filet rouge et grenade or : l'adjudant-chef porte le métal de sa subdivision.",[{sub:"gm",filet:"or"}]],
+["R","Qui porte cet insigne ?","Un adjudant de la mobile",["Un adjudant-chef de la départementale","Un adjudant-chef de la mobile","Un major de la départementale"],"Galon argent mais grenade or : on est dans la mobile, et seul l'adjudant porte l'autre métal.",[{sub:"gm",filet:"ar"}]],
+["R","Quel grade correspond à cet insigne ?","Major",["Adjudant-chef","Adjudant","Maréchal des logis-chef"],"Le galon fin au-dessus du galon à filet rouge distingue le major, le plus haut grade de sous-officier.",[{sub:"gd",major:"ar"}]],
+["R","Quel grade correspond à cet insigne ?","Maréchal des logis-chef",["Gendarme de carrière","Gendarme sous contrat","Brigadier-chef"],"Trois chevrons = maréchal des logis-chef, appelé « chef » en pratique.",[{sub:"gd",chev:_qa(3)}]],
+["R","Qui porte cet insigne ?","Un gendarme de carrière de la mobile",["Un gendarme sous contrat de la mobile","Un maréchal des logis-chef de la mobile","Un brigadier volontaire"],"Deux chevrons or = gendarme de carrière de la mobile.",[{sub:"gm",chev:_qo(2)}]],
+["R","Qui porte cet insigne ?","Un gendarme sous contrat ou réserviste",["Un élève-gendarme","Un gendarme de carrière","Un brigadier volontaire"],"Un seul chevron : le « monogalon », gendarme sous contrat ou réserviste.",[{sub:"gd",chev:["ar"]}]],
+["R","Qui porte cet insigne ?","Un élève-gendarme",["Un gendarme sous contrat","Un aspirant","Un gendarme adjoint volontaire"],"Le chevron fin or, surnommé « la frite », est celui de l'élève-gendarme.",[{sub:"gd",gren:"or",eleve:true}]],
+["R","Quel grade correspond à cet insigne ?","Général de division",["Général de brigade","Général de corps d'armée","Général d'armée"],"Trois étoiles = général de division. Deux pour le général de brigade, quatre pour le corps d'armée, cinq pour le général d'armée.",[{sub:"gen",stars:3}]],
+["R","Quel grade correspond à cet insigne ?","Général de corps d'armée",["Général d'armée","Général de division","Général de brigade"],"Quatre étoiles = général de corps d'armée.",[{sub:"gen",stars:4}]],
+["R","Quel grade correspond à cet insigne ?","Brigadier-chef",["Brigadier","Maréchal des logis-chef","Gendarme de carrière"],"Fourreau bleu = volontaire. Un chevron argent au-dessus de deux chevrons bleus = brigadier-chef.",[{sub:"vol",chev:["bleu","bleu","ar"]}]],
+["R","Quel grade correspond à cet insigne ?","Brigadier",["Brigadier-chef","Gendarme de carrière","Gendarme adjoint volontaire"],"Deux chevrons bleus sur fourreau bleu = brigadier, l'équivalent du caporal.",[{sub:"vol",chev:["bleu","bleu"]}]],
+["R","Qui porte cet insigne ?","Un gendarme adjoint volontaire",["Un élève-gendarme","Un brigadier","Un aspirant"],"Fourreau bleu sans marque de grade = gendarme adjoint volontaire.",[{sub:"vol",vide:true}]],
+["R","Ces deux insignes désignent le même grade. Lequel ?","Lieutenant-colonel",["Colonel","Chef d'escadron","Commandant"],"Cinq galons dont le 2e et le 4e de l'autre métal, en départementale comme en mobile.",[{sub:"gd",galons:["ar","or","ar","or","ar"],cap:"Départementale"},{sub:"gm",galons:["or","ar","or","ar","or"],cap:"Mobile"}]],
+["R","Ces deux insignes désignent le même grade. Lequel ?","Adjudant",["Adjudant-chef","Major","Maréchal des logis-chef"],"Galon de l'autre métal dans les deux cas : or en départementale, argent en mobile.",[{sub:"gd",filet:"or",cap:"Départementale"},{sub:"gm",filet:"ar",cap:"Mobile"}]],
+["R","Range ces deux insignes : lequel est le plus élevé ?","Celui de gauche (adjudant-chef)",["Celui de droite (adjudant)","Ils sont de même grade","On ne peut pas savoir"],"Les deux sont de la départementale (grenade argent). Galon argent à filet rouge = adjudant-chef ; galon or = adjudant.",[{sub:"gd",filet:"ar",cap:"Gauche"},{sub:"gd",filet:"or",cap:"Droite"}]],
+["R","Qui est le plus élevé en grade ?","Celui de droite (chef d'escadron)",["Celui de gauche (capitaine)","Ils sont de même grade","On ne peut pas savoir"],"Trois galons = capitaine ; quatre galons = chef d'escadron, au-dessus. La subdivision ne change pas le rang.",[{sub:"gm",galons:_qo(3),cap:"Gauche"},{sub:"gd",galons:_qa(4),cap:"Droite"}]]
+];
+
+RAW.push(...RAW_ADD, ...RAW_INS);
 const counters = {};
-const QUESTIONS = RAW.map(r => { counters[r[0]] = (counters[r[0]]||0)+1; return {id:r[0]+counters[r[0]], cat:r[0], q:r[1], ok:r[2], ko:r[3], ex:r[4]}; });
+const QUESTIONS = RAW.map(r => { counters[r[0]] = (counters[r[0]]||0)+1; return {id:r[0]+counters[r[0]], cat:r[0], q:r[1], ok:r[2], ko:r[3], ex:r[4], img:r[5]}; });
 
 const ORAL = {
   cg:["Liberté et sécurité sont-elles conciliables ?","L'autorité est-elle en crise ?","Faut-il avoir peur de l'intelligence artificielle ?","La laïcité est-elle menacée ?","Le travail a-t-il encore une valeur ?","Les réseaux sociaux menacent-ils la démocratie ?","Peut-on encore parler de nation ?","L'Europe est-elle une puissance ?","La jeunesse est-elle désengagée ?","Faut-il punir plus sévèrement ?","Le mérite est-il une illusion ?","La vérité a-t-elle encore une place en politique ?","L'engagement","La mémoire peut-elle diviser une nation ?","L'égalité entre les femmes et les hommes est-elle acquise ?","Le sport, facteur de cohésion sociale ?","L'eau, enjeu géopolitique du XXIe siècle","Les frontières ont-elles encore un sens ?","La démocratie peut-elle se passer des partis ?","Faut-il rétablir un service national obligatoire ?"],
@@ -1509,7 +1549,7 @@ Ils occupent des fonctions administratives, techniques et de soutien.
 
 > À retenir : GAV, sous-officiers, officiers, réservistes et civils. L'officier est formé à l'EOGN de Melun et commande des sous-officiers souvent plus expérimentés que lui : le jury testera ta capacité à t'imposer avec humilité.
 `},
-{id:"g6", t:"Découvrir et apprendre la hiérarchie militaire", min:35, lvl:3, xp:220, b:`
+{id:"g6", t:"Découvrir et apprendre la hiérarchie militaire", min:35, lvl:3, xp:220, qcat:"R", b:`
 La hiérarchie militaire fixe la place et le niveau de responsabilité de chacun. Elle repose d'abord sur le **grade**, puis, à grade égal, sur l'**ancienneté** dans ce grade. Savoir reconnaître un grade d'un coup d'œil montre au jury que tu t'es réellement projeté dans l'institution, et t'évitera des maladresses dès ton arrivée à l'école.
 
 ## Où lire le grade d'un gendarme ?
@@ -2812,7 +2852,7 @@ const VIDEOS = {
 const CAT_STYLE = {
   H:{bg:"rgba(217,119,6,.18)",fg:"#d97706"}, I:{bg:"rgba(124,58,237,.16)",fg:"#8b5cf6"}, P:{bg:"rgba(100,116,139,.2)",fg:"#64748b"},
   D:{bg:"rgba(37,99,235,.16)",fg:"#3b82f6"}, E:{bg:"rgba(16,185,129,.16)",fg:"#10b981"}, M:{bg:"rgba(6,182,212,.16)",fg:"#06b6d4"}, O:{bg:"rgba(236,72,153,.15)",fg:"#ec4899"},
-  G:{bg:"rgba(30,64,175,.16)",fg:"#2563eb"}, A:{bg:"rgba(168,85,247,.16)",fg:"#a855f7"}, V:{bg:"rgba(34,197,94,.16)",fg:"#16a34a"}
+  G:{bg:"rgba(30,64,175,.16)",fg:"#2563eb"}, R:{bg:"rgba(234,179,8,.18)",fg:"#ca8a04"}, A:{bg:"rgba(168,85,247,.16)",fg:"#a855f7"}, V:{bg:"rgba(34,197,94,.16)",fg:"#16a34a"}
 };
 const TIPS = [
   "Définis chaque mot du sujet avant d'écrire ton plan : c'est la première critique des jurys chaque année.",
@@ -3157,6 +3197,7 @@ function startQuiz(cat, opts={}){
   $("quizSetup").hidden = true; $("quizEnd").hidden = true; $("quizRun").hidden = false;
   showQ();
 }
+function setImg(el, q){ if(!el) return; if(q.img && typeof tuile==="function"){ el.innerHTML = q.img.map(s=>`<figure>${tuile(s)}${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join(""); el.hidden = false; } else { el.innerHTML = ""; el.hidden = true; } }
 function showQ(){
   const q = run.qs[run.i];
   $("qCount").textContent = (run.i+1)+" / "+run.qs.length;
@@ -3164,7 +3205,7 @@ function showQ(){
   $("qXp").textContent = "+"+run.xp+" XP";
   $("qCombo").textContent = run.combo>=3 ? "Série ×"+run.combo : "";
   $("qCat").textContent = CATS[q.cat]; $("qCat").style.color = CAT_STYLE[q.cat].fg;
-  $("qText").textContent = q.q;
+  $("qText").textContent = q.q; setImg($("qImg"), q);
   $("qAnswers").innerHTML = shuffle([q.ok].concat(q.ko)).map((o,i)=>`<button class="ans" data-v="${esc(o)}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("");
   $("qExplain").hidden = true; $("nextQ").hidden = true;
   retrigger($("qText"),"qslide"); retrigger($("qAnswers"),"qslide");
@@ -3218,7 +3259,7 @@ function showCard(){
   const q = fc.qs[fc.i];
   $("fcCount").textContent = (fc.i+1)+" / "+fc.qs.length; $("fcProg").style.width = (fc.i/fc.qs.length*100)+"%"; $("fcXp").textContent = "+"+fc.xp+" XP";
   $("fcCat").textContent = CATS[q.cat]; $("fcCat").style.color = CAT_STYLE[q.cat].fg;
-  $("fcFront").textContent = q.q; $("fcAns").textContent = q.ok; $("fcEx").textContent = q.ex;
+  $("fcFront").textContent = q.q; setImg($("fcImg"), q); $("fcAns").textContent = q.ok; $("fcEx").textContent = q.ex;
   $("fcBack").hidden = true; $("fcRates").hidden = true; $("fcShowRow").hidden = false;
   retrigger(document.querySelector(".fcard"),"qslide");
 }
@@ -3798,7 +3839,7 @@ function renderLesson(){
   const e = LSN[curLesson]; if(!e) return;
   const {l, c, li} = e, done = lessonDone(l.id), st = chapStats(c);
   const nextId = LSN_ORDER[LSN_ORDER.indexOf(l.id)+1], prevId = LSN_ORDER[LSN_ORDER.indexOf(l.id)-1];
-  const hasQ = QUESTIONS.some(q=>q.cat===c.cat);
+  const qc = l.qcat || c.cat, hasQ = QUESTIONS.some(q=>q.cat===qc);
   $("coursLesson").innerHTML = `<article class="lesson">
     <button class="crumb" data-cback>${ico("i-prev","i","width:15px;height:15px")}Cours · ${esc(c.t)} · leçon ${li+1}/${c.lessons.length}</button>
     <h1>${esc(l.t)}</h1>
@@ -3808,8 +3849,8 @@ function renderLesson(){
     ${videoBlock(l.id)}
     <div class="lnav">
       ${done?`<span class="ldone">${ico("i-checkc")}Leçon terminée</span>`:`<button class="btn amber" data-ldone="${l.id}">${ico("i-check")}J'ai terminé cette leçon · +${l.xp} XP</button>`}
-      ${hasQ?`<button class="btn ghost" data-lquiz="${c.cat}">${ico("i-quiz")}Quiz ${esc(CATS[c.cat])}</button>`:""}
-      ${hasQ?`<button class="btn ghost" data-lcards="${c.cat}">${ico("i-cards")}Flashcards</button>`:""}
+      ${hasQ?`<button class="btn ghost" data-lquiz="${qc}">${ico("i-quiz")}Quiz ${esc(CATS[qc])}</button>`:""}
+      ${hasQ?`<button class="btn ghost" data-lcards="${qc}">${ico("i-cards")}Flashcards</button>`:""}
       <span class="sp"></span>
       ${prevId?`<button class="btn ghost" data-lesson="${prevId}" aria-label="Leçon précédente">${ico("i-prev")}</button>`:""}
       ${nextId?`<button class="btn" data-lesson="${nextId}">Leçon suivante${ico("i-next")}</button>`:`<button class="btn" data-cback>Retour aux cours</button>`}
