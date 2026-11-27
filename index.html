@@ -456,6 +456,64 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .docform{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
 .meter{height:8px;background:var(--card-3);border-radius:99px;overflow:hidden;margin-top:6px}
 .meter b{display:block;height:100%;background:var(--blue-2)}
+/* ===== Cours ===== */
+.cfil{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cfil .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:4px}
+.resume{display:flex;gap:20px;align-items:center;background:linear-gradient(110deg,#1e3a8a,#1d4ed8 60%,#2563eb);color:#fff;border-radius:var(--r);padding:22px 26px;box-shadow:var(--shadow)}
+.resume .ring{flex:none}
+.resume .rc{min-width:0}
+.resume small{opacity:.85;font-size:13px;display:block}
+.resume h3{font-size:19px;margin:3px 0 6px;color:#fff;line-height:1.3}
+.resume .rm{font-size:13px;opacity:.9;display:flex;gap:14px;flex-wrap:wrap}
+.resume .btn{background:#fff;color:#1d4ed8;margin-top:14px;border:0;display:inline-flex;align-items:center;gap:8px}
+.chaps{display:grid;gap:14px}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.chap>button.ch{width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;background:none;border:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.chap .cic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.chap .cic .i{width:24px;height:24px}
+.chap .ct{flex:1;min-width:0}
+.chap .ct h3{font-size:16.5px;margin:0 0 3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chap .ct p{margin:0 0 9px;font-size:13.5px;color:var(--muted)}
+.chap .cnt{font-size:11.5px;font-weight:700;background:var(--card-3);color:var(--muted);border-radius:99px;padding:2px 9px;font-family:var(--font-body)}
+.chap .chev{flex:none;color:var(--dim);transition:transform .2s}
+.chap.open .chev{transform:rotate(180deg)}
+.lessons{display:grid;gap:8px;padding:0 16px 18px}
+.lessons .lh{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:2px 4px 2px}
+.lsn{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card-2);text-align:left;color:var(--ink);font:inherit;cursor:pointer;width:100%;transition:border-color .15s,transform .15s}
+.lsn:hover{border-color:var(--blue);transform:translateX(2px)}
+.lsn.next{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.lsn .lic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(37,99,235,.12);color:var(--blue-2)}
+.lsn .lt{flex:1;min-width:0}
+.lsn .lt b{display:block;font-size:14.5px;font-weight:650;line-height:1.35}
+.lmeta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-top:4px;align-items:center}
+.lmeta span{display:inline-flex;align-items:center;gap:4px}
+.lmeta .i{width:13px;height:13px}
+.lvl{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px}
+.lvl1{background:rgba(22,163,74,.14);color:#16a34a}.lvl2{background:rgba(217,119,6,.15);color:#d97706}.lvl3{background:rgba(220,38,38,.13);color:#dc2626}
+.lsn .st{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card-3);color:var(--dim)}
+.lsn .st .i{width:15px;height:15px}
+.lsn .st.done{background:#16a34a;color:#fff}
+.lsn .st.go{background:var(--blue);color:#fff}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 34px 30px;max-width:820px;margin:0 auto;width:100%}
+.lesson .crumb{font-size:13px;color:var(--dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+.lesson .crumb:hover{color:var(--blue-2)}
+.lesson h1{font-size:27px;margin:10px 0 8px;line-height:1.25}
+.lesson .lmeta{font-size:13px;margin-bottom:6px}
+.lprog{height:4px;background:var(--card-3);border-radius:99px;margin:14px 0 4px;overflow:hidden}
+.lprog b{display:block;height:100%;background:var(--blue);width:0}
+.lbody{line-height:1.72;font-size:16px;color:var(--ink)}
+.lbody p{margin:12px 0}
+.lbody h3{font-size:18.5px;margin:26px 0 8px;color:var(--blue-2)}
+.lbody ul,.lbody ol{padding-left:22px;margin:8px 0 14px}
+.lbody li{margin:6px 0}
+.lbody li ul{margin:4px 0}
+.lbody .key{background:rgba(37,99,235,.08);border-left:4px solid var(--blue);border-radius:10px;padding:14px 18px;margin:22px 0 6px}
+.lbody .key .k{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-2);margin-bottom:4px}
+.lnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);align-items:center}
+.lnav .btn{display:inline-flex;align-items:center;gap:8px}
+.lnav .sp{flex:1}
+.ldone{display:inline-flex;align-items:center;gap:8px;color:#16a34a;font-weight:700;font-size:14px}
+@media (max-width:700px){.lesson{padding:20px 18px 24px}.lesson h1{font-size:21.5px}.lbody{font-size:15.5px}.resume{flex-direction:column;align-items:flex-start;padding:20px}.chap>button.ch{padding:16px}.lessons{padding:0 10px 14px}.lnav .sp{display:none}}
 /* Lecteur de documents intégré */
 .readbg{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:70;display:flex;justify-content:center;align-items:stretch;padding:24px}
 .reader{background:var(--card);border-radius:18px;width:100%;max-width:920px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rdin .22s ease-out}
@@ -519,6 +577,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <symbol id="i-cat-E" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 17v-5M11 17V7M16 17v-8M21 17V4"/></symbol>
     <symbol id="i-cat-M" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
     <symbol id="i-cat-O" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-cat-G" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M12 9V7M10 5c1-1 3-1 4 0M12 2c-1 1.5 0 2.5 0 3"/></symbol>
+    <symbol id="i-cat-A" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-cat-V" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   </defs>
 </svg>
 
@@ -534,6 +598,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <button data-tab="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Accueil</button>
     <button class="cta" data-go="quick"><svg class="i"><use href="#i-bolt"/></svg>Révision rapide</button>
     <button data-tab="quiz"><svg class="i"><use href="#i-quiz"/></svg>Quiz</button>
+    <button data-tab="cours"><svg class="i"><use href="#i-book"/></svg>Cours</button>
     <button data-tab="cards"><svg class="i"><use href="#i-cards"/></svg>Flashcards</button>
     <button data-tab="oral"><svg class="i"><use href="#i-mic"/></svg>Oral</button>
     <button data-tab="sport"><svg class="i"><use href="#i-run"/></svg>Préparation sportive</button>
@@ -647,6 +712,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   </div>
 
   <!-- FLASHCARDS -->
+  <div class="wide" id="view-cours" hidden>
+    <div id="coursList" class="wide" style="max-width:none;width:100%">
+      <section class="hero"><h1>Cours</h1><p>Des fiches claires pour chaque épreuve, reliées aux quiz et aux flashcards.</p><div class="pills" id="coursPills"></div></section>
+      <div class="cfil" id="coursFil"></div>
+      <div id="coursResume"></div>
+      <div class="chaps" id="coursChaps"></div>
+    </div>
+    <div id="coursLesson" hidden></div>
+  </div>
   <div class="wide" id="view-cards" hidden>
     <div id="fcSetup" class="wide" style="max-width:none;width:100%">
       <section class="hero"><h1>Flashcards</h1><p>Lis la question, réponds dans ta tête, retourne la carte et note-toi honnêtement.</p></section>
@@ -825,6 +899,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="sh">Menu<button id="closePlus" aria-label="Fermer"><svg class="i" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div>
     <nav>
+      <button data-tab="cours"><svg class="i"><use href="#i-book"/></svg>Cours et fiches</button>
       <button data-tab="oral"><svg class="i"><use href="#i-mic"/></svg>Simulateur d'oral</button>
       <button data-tab="sport"><svg class="i"><use href="#i-run"/></svg>Préparation sportive</button>
       <button data-tab="docs"><svg class="i"><use href="#i-folder"/></svg>Documents du concours</button>
@@ -846,7 +921,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 "use strict";
 const CATS = {
   H:"Histoire XXe-XXIe", I:"Idées et auteurs", P:"Institutions", D:"Défense et sécurité",
-  E:"Économie et gestion", M:"Méthode du concours", O:"Orthographe"
+  E:"Économie et gestion", M:"Méthode du concours", O:"Orthographe",
+  G:"Gendarmerie", A:"IA et numérique", V:"Environnement et climat"
 };
 const RAW = [
 ["H","En quelle année est votée la loi de séparation des Églises et de l'État ?","1905",["1882","1914","1946"],"Loi du 9 décembre 1905 : la République ne reconnaît ni ne salarie aucun culte."],
@@ -1017,6 +1093,175 @@ const RAW = [
 ["O","« ___ tu fasses, fais-le bien. »","Quoi que",["Quoique","Quoi-que","Quoiqu'"],"Quoi que = quelle que soit la chose que ; quoique = bien que."],
 ["O","« Il ___ le problème rapidement. »","résout",["résoud","résous","résoue"],"Résoudre fait « il résout », sans d."]
 ];
+/* Nouvelles questions originales, reliées aux fiches de cours */
+const RAW_ADD = [
+/* ---------- G : Gendarmerie ---------- */
+["G","Selon le code de la sécurité intérieure, la gendarmerie nationale est :","Une force armée instituée pour veiller à l'exécution des lois",["Un service de police civil à statut spécial","Une direction du ministère de la Justice","Une composante de l'armée de Terre"],"Article L. 421-1 du code de la sécurité intérieure."],
+["G","Depuis quelle loi la gendarmerie est-elle rattachée au ministère de l'Intérieur ?","La loi du 3 août 2009",["La loi du 16 février 1791","Le décret du 20 mai 1903","La loi de programmation militaire de 2023"],"Rattachement organique et budgétaire, avec maintien du statut militaire."],
+["G","Quelle part du territoire national la zone gendarmerie couvre-t-elle environ ?","95 %",["50 %","70 %","35 %"],"Elle couvre aussi un peu plus de la moitié de la population."],
+["G","Qui est le directeur général de la gendarmerie nationale en 2025-2026 ?","Le général d'armée Hubert Bonneau",["Le général d'armée Christian Rodriguez","Le général Richard Lizurey","Le général André Petillot"],"Il a succédé au général Rodriguez."],
+["G","Où se trouve la direction générale de la gendarmerie nationale ?","À Issy-les-Moulineaux",["À Melun","À Versailles","À Paris, place Beauvau"],"La place Beauvau est le siège du ministère de l'Intérieur."],
+["G","Quelle unité la gendarmerie a-t-elle créée le 1er septembre 2025 ?","L'Unité nationale de police judiciaire",["Le GIGN","La gendarmerie mobile","L'Office central de lutte contre les atteintes à l'environnement"],"Elle renforce les capacités d'enquête de la gendarmerie."],
+["G","Quelle date marque la naissance de la gendarmerie nationale ?","Le 16 février 1791",["Le 14 juillet 1790","Le 17 avril 1798","Le 20 mai 1903"],"La maréchaussée devient la gendarmerie nationale. C'est aujourd'hui la journée d'hommage de l'institution."],
+["G","En 1720, la maréchaussée est réorganisée :","En brigades réparties le long des routes",["En régiments de cavalerie","En compagnies urbaines","En légions départementales"],"C'est l'ancêtre du maillage territorial des brigades."],
+["G","Quel texte a longtemps défini les missions et le service de la gendarmerie au XXe siècle ?","Le décret du 20 mai 1903",["L'ordonnance de 1945","La loi du 28 germinal an VI","Le statut général des militaires de 2005"],"Ce décret organique est resté une référence jusqu'à la réforme de 2009."],
+["G","En quelle année le GIGN est-il créé ?","1974",["1958","1968","1983"],"Après la prise d'otages des Jeux olympiques de Munich en 1972."],
+["G","Les pelotons mobiles, ancêtres de la gendarmerie mobile, apparaissent en :","1921",["1871","1945","1968"],"Ils sont spécialisés dans le maintien de l'ordre."],
+["G","Quelle bataille n'est PAS inscrite sur le drapeau de la gendarmerie de 1913 ?","Austerlitz",["Hondschoote","Villodrigo","Sébastopol"],"Les quatre batailles sont Hondschoote 1793, Villodrigo 1812, Taguin 1843 et Sébastopol 1855."],
+["G","La gendarmerie départementale reçoit son drapeau le :","14 juillet 1913",["11 novembre 1918","14 juillet 1880","16 février 1791"],"La garde républicaine avait reçu le sien dès 1880."],
+["G","Quelle est la patronne des gendarmes ?","Sainte Geneviève",["Sainte Jeanne d'Arc","Sainte Barbe","Sainte Thérèse"],"Sainte Barbe est la patronne des pompiers et des artilleurs."],
+["G","De quelle couleur sont les galons dans la gendarmerie départementale ?","Argent",["Or","Bleu","Rouge"],"Ils sont or dans la gendarmerie mobile."],
+["G","Quel est l'insigne traditionnel de la gendarmerie ?","La grenade enflammée",["L'ancre de marine","Le glaive ailé","La fleur de lys"],"On la retrouve sur l'uniforme et le képi."],
+["G","Le lieutenant-colonel Arnaud Beltrame est mort après l'attaque terroriste de :","Trèbes (2018)",["Nice (2016)","Strasbourg (2018)","Magnanville (2016)"],"Il avait pris la place d'une otage. Il a été promu colonel à titre posthume."],
+["G","Quelle est l'unité de base au contact de la population ?","La brigade",["Le groupement","La région","L'escadron"],"Brigades territoriales autonomes et communautés de brigades."],
+["G","À quel échelon correspond en général un groupement de gendarmerie départementale ?","Au département",["À la région","À l'arrondissement","À la commune"],"Les compagnies correspondent souvent aux arrondissements."],
+["G","Que signifie le sigle PSIG ?","Peloton de surveillance et d'intervention de la gendarmerie",["Pôle spécialisé d'investigation générale","Poste de sécurité et d'information de garde","Peloton spécial d'intervention en groupe"],"Il intervient en renfort des brigades, notamment la nuit."],
+["G","Quelle unité est spécialisée dans le maintien et le rétablissement de l'ordre ?","La gendarmerie mobile",["La garde républicaine","La gendarmerie de l'air","La brigade de recherches"],"Ses escadrons sont projetables partout, y compris outre-mer."],
+["G","La garde républicaine est notamment chargée :","Des honneurs et de la protection des palais nationaux",["Des enquêtes financières","De la sécurité des aéroports","De la police des mines"],"Elle est basée à Paris."],
+["G","Les sections de recherches sont chargées :","Des enquêtes judiciaires les plus complexes",["Du maintien de l'ordre","Des honneurs militaires","De la sécurité routière"],"Les brigades de recherches traitent les affaires de niveau départemental."],
+["G","Où sont formés les officiers de gendarmerie ?","À l'École des officiers de la gendarmerie nationale, à Melun",["À Saint-Cyr Coëtquidan uniquement","À l'École nationale supérieure de la police","À l'École de guerre"],"Les épreuves d'admission du concours se déroulent aussi à Melun."],
+["G","Quel grade de la gendarmerie équivaut à celui de commandant ?","Chef d'escadron",["Major","Capitaine","Chef de bataillon"],"On s'adresse pourtant à lui en disant « mon commandant »."],
+["G","Quel est le premier grade d'officier général ?","Général de brigade",["Général de division","Colonel","Général d'armée"],"Puis général de division, de corps d'armée et d'armée."],
+["G","Quel est le grade le plus élevé chez les sous-officiers ?","Major",["Adjudant-chef","Maréchal des logis-chef","Adjudant"],"Ordre : gendarme, maréchal des logis-chef, adjudant, adjudant-chef, major."],
+["G","Range ces grades : lequel est le plus élevé ?","Lieutenant-colonel",["Chef d'escadron","Capitaine","Lieutenant"],"Ordre : lieutenant, capitaine, chef d'escadron, lieutenant-colonel."],
+["G","Selon l'article L. 4111-1 du code de la défense, l'état militaire exige notamment :","Esprit de sacrifice, discipline, disponibilité, loyalisme et neutralité",["Rentabilité, mobilité et polyvalence","Obéissance absolue en toute circonstance","Neutralité religieuse uniquement"],"L'esprit de sacrifice peut aller jusqu'au sacrifice suprême."],
+["G","Quel office rattaché à la gendarmerie lutte contre les atteintes à l'environnement ?","L'OCLAESP",["L'OCRTIS","La DGSI","L'IGGN"],"Office central de lutte contre les atteintes à l'environnement et à la santé publique."],
+["G","Quel organe contrôle les unités et mène les enquêtes internes de la gendarmerie ?","L'Inspection générale de la gendarmerie nationale",["Le Conseil d'État","La Cour des comptes","Le Défenseur des droits"],"Le Défenseur des droits contrôle la déontologie de toutes les forces de sécurité, de l'extérieur."],
+["G","Les gendarmes adjoints volontaires sont :","Des jeunes recrutés sous contrat qui épaulent les gendarmes",["Des officiers de réserve","Des agents civils de police municipale","Des magistrats détachés"],"Ils sont agents de police judiciaire adjoints."],
+
+/* ---------- P : Institutions ---------- */
+["P","Quand la Constitution de la Ve République est-elle approuvée par référendum ?","Le 28 septembre 1958",["Le 4 octobre 1958","Le 13 mai 1958","Le 28 octobre 1962"],"Elle est promulguée le 4 octobre 1958."],
+["P","Selon l'article 1er, la France est une République :","Indivisible, laïque, démocratique et sociale",["Fédérale, laïque et démocratique","Une et indivisible, chrétienne et sociale","Unitaire, libérale et parlementaire"],"Son organisation est décentralisée depuis la révision de 2003."],
+["P","Quel article fait du président de la République le chef des armées ?","L'article 15",["L'article 5","L'article 16","L'article 21"],"Il préside les conseils et comités supérieurs de la défense nationale."],
+["P","Quel article de la Constitution confie au Premier ministre la responsabilité de la défense nationale ?","L'article 21",["L'article 20","L'article 34","L'article 15"],"L'article 20 précise que le Gouvernement dispose de la force armée."],
+["P","Quel article permet au Président d'exercer des pouvoirs exceptionnels ?","L'article 16",["L'article 49","L'article 11","L'article 89"],"En cas de menace grave et immédiate sur les institutions ou l'intégrité du territoire."],
+["P","Combien la France a-t-elle connu de cohabitations sous la Ve République ?","Trois",["Deux","Quatre","Une"],"1986-1988, 1993-1995 et 1997-2002."],
+["P","Le quinquennat présidentiel a été adopté par référendum en :","2000",["1995","2002","2008"],"Il s'applique pour la première fois à l'élection de 2002."],
+["P","Depuis 2008, le président de la République ne peut exercer :","Plus de deux mandats consécutifs",["Plus d'un mandat","Plus de trois mandats au total","Un mandat après 70 ans"],"Révision constitutionnelle du 23 juillet 2008."],
+["P","Combien de députés compte l'Assemblée nationale ?","577",["348","500","600"],"Les sénateurs sont 348."],
+["P","Les sénateurs sont élus :","Pour six ans au suffrage universel indirect",["Pour cinq ans au suffrage universel direct","Pour neuf ans par le Président","Pour six ans au suffrage universel direct"],"Le Sénat est renouvelé par moitié tous les trois ans."],
+["P","Quel article fixe le domaine de la loi ?","L'article 34",["L'article 37","L'article 55","L'article 66"],"L'article 37 attribue le reste au pouvoir réglementaire."],
+["P","Au-delà de quelle durée une intervention armée à l'étranger doit-elle être autorisée par le Parlement ?","Quatre mois",["Trois jours","Un mois","Un an"],"Article 35 : le Gouvernement informe le Parlement dans les trois jours."],
+["P","Combien de membres nommés compte le Conseil constitutionnel ?","Neuf",["Douze","Sept","Quinze"],"Nommés pour neuf ans, renouvelés par tiers tous les trois ans."],
+["P","Depuis 1974, le Conseil constitutionnel peut être saisi par :","60 députés ou 60 sénateurs",["Tout citoyen","Le Conseil d'État uniquement","Un groupe parlementaire"],"Cette réforme a donné un pouvoir de saisine à l'opposition."],
+["P","La question prioritaire de constitutionnalité existe depuis :","2010",["1958","1971","2002"],"Elle a été créée par la révision de 2008 et est entrée en vigueur en 2010."],
+["P","Quelle décision de 1971 fonde le bloc de constitutionnalité ?","La décision « Liberté d'association »",["L'arrêt Blanco","L'arrêt Nicolo","La décision « Loi sur l'IVG »"],"Le Conseil reconnaît la valeur constitutionnelle du préambule."],
+["P","Quelle juridiction est au sommet de l'ordre administratif ?","Le Conseil d'État",["La Cour de cassation","Le Conseil constitutionnel","La Cour des comptes"],"La Cour de cassation est au sommet de l'ordre judiciaire."],
+["P","Selon l'article 66 de la Constitution, l'autorité judiciaire est :","Gardienne de la liberté individuelle",["Indépendante du Parlement","Soumise au Gouvernement","Chargée de la défense nationale"],"Un argument clé pour les sujets sécurité et libertés."],
+["P","Quelle autorité contrôle notamment la déontologie des forces de sécurité ?","Le Défenseur des droits",["La CNIL","Le Conseil économique, social et environnemental","Le Sénat"],"Il a été créé par la révision de 2008."],
+["P","Combien de régions compte la France métropolitaine depuis 2016 ?","13",["22","18","12"],"La réforme a fusionné plusieurs régions."],
+["P","Les lois qui lancent la décentralisation en 1982 portent le nom de :","Gaston Defferre",["Pierre Mendès France","Michel Debré","Jean-Pierre Chevènement"],"Gaston Defferre était ministre de l'Intérieur et de la Décentralisation."],
+["P","Le texte « 49.3 » permet au Gouvernement :","De faire adopter un texte sans vote, sauf motion de censure",["De dissoudre l'Assemblée","De suspendre la Constitution","D'organiser un référendum"],"Depuis 2008, son usage est limité à un texte par session en plus des lois financières."],
+
+/* ---------- D : Défense et sécurité ---------- */
+["D","Quand la Revue nationale stratégique 2025 a-t-elle été publiée ?","Le 14 juillet 2025",["Le 11 novembre 2025","Le 1er août 2023","Le 24 février 2022"],"Elle retient l'hypothèse d'un risque de guerre majeure à l'horizon 2030."],
+["D","Quel montant la LPM 2024-2030 prévoyait-elle initialement ?","413 milliards d'euros",["295 milliards d'euros","500 milliards d'euros","36 milliards d'euros"],"La loi du 16 août 2026 y ajoute 36 milliards d'euros sur 2026-2030."],
+["D","Combien de milliards d'euros l'actualisation de la LPM de 2026 ajoute-t-elle sur 2026-2030 ?","36",["13","100","413"],"Priorités : munitions et capacités critiques."],
+["D","Quelle est la durée du nouveau service national lancé en 2026 ?","Dix mois",["Un mois","Douze jours","Deux ans"],"Il est militaire, volontaire et sélectif, pour les 18-25 ans."],
+["D","Combien de volontaires la première cohorte du nouveau service national compte-t-elle environ ?","3 000",["30 000","300","50 000"],"Objectif : 10 000 volontaires en 2030."],
+["D","Quelle fonction stratégique a été ajoutée par la Revue nationale stratégique de 2022 ?","L'influence",["La dissuasion","La protection","L'intervention"],"Elle porte à six le nombre de fonctions stratégiques."],
+["D","Quelles sont les deux composantes de la dissuasion nucléaire française ?","Océanique et aéroportée",["Terrestre et océanique","Spatiale et aéroportée","Terrestre et aéroportée"],"Sous-marins nucléaires lanceurs d'engins et avions Rafale."],
+["D","Qui décide de l'emploi de l'arme nucléaire ?","Le président de la République",["Le Premier ministre","Le chef d'état-major des armées","Le Parlement"],"La dissuasion repose sur sa seule décision."],
+["D","Quel organisme assiste le Premier ministre en matière de défense et de sécurité nationale ?","Le SGDSN",["La DGSE","Le CEMA","L'IGGN"],"Secrétariat général de la défense et de la sécurité nationale."],
+["D","Qui commande les opérations militaires sous l'autorité du Président et du Gouvernement ?","Le chef d'état-major des armées",["Le ministre de l'Intérieur","Le préfet de zone","Le directeur général de la gendarmerie"],"Le CEMA est le premier conseiller militaire du Gouvernement."],
+["D","En quelle année la France a-t-elle réintégré le commandement intégré de l'OTAN ?","2009",["1966","1995","2003"],"Elle l'avait quitté en 1966 sous de Gaulle."],
+["D","Quel engagement les alliés de l'OTAN ont-ils pris au sommet de La Haye en 2025 ?","Consacrer 5 % du PIB à la défense et à la sécurité d'ici 2035",["Doubler leurs effectifs d'ici 2030","Créer une armée européenne","Abandonner la dissuasion"],"Une part pour la défense au sens strict, une part pour la sécurité et la résilience."],
+["D","Quand la France a-t-elle invoqué l'article 42-7 du traité sur l'Union européenne ?","Après les attentats du 13 novembre 2015",["Après le 11 septembre 2001","En 2022, après l'invasion de l'Ukraine","Jamais"],"C'est la clause d'assistance mutuelle entre États membres."],
+["D","Quels pays ont rejoint l'OTAN après l'invasion de l'Ukraine ?","La Finlande et la Suède",["La Suisse et l'Autriche","L'Irlande et Malte","L'Ukraine et la Géorgie"],"En 2023 pour la Finlande et en 2024 pour la Suède."],
+["D","Depuis quand l'opération Sentinelle déploie-t-elle les armées sur le territoire national ?","2015",["2001","2012","2020"],"Elle a été lancée après les attentats de janvier 2015."],
+["D","Quel Livre blanc a introduit la notion de sécurité nationale ?","Le Livre blanc de 2008",["Le Livre blanc de 1972","Le Livre blanc de 1994","La Revue stratégique de 2017"],"L'approche englobe toutes les menaces et tous les risques."],
+["D","Que désigne le continuum sécurité-défense ?","L'effacement de la frontière entre menaces intérieures et extérieures",["La fusion de la police et de la gendarmerie","Le service militaire obligatoire","La coopération entre l'OTAN et l'ONU"],"La gendarmerie, force armée chargée de la sécurité intérieure, l'incarne."],
+["D","Quelle loi de 2025 crée un parquet national anti-criminalité organisée ?","La loi contre le narcotrafic du 13 juin 2025",["La loi de programmation militaire","La loi Climat et résilience","La loi relative aux Jeux olympiques"],"Elle renforce la lutte contre la criminalité organisée."],
+["D","Quel plan organise la vigilance face au terrorisme ?","Le plan Vigipirate",["Le plan Orsec","Le plan blanc","Le plan Neptune"],"Le plan Orsec organise les secours en cas de catastrophe."],
+["D","Que désigne la résilience ?","La capacité de la Nation à résister à un choc et à se rétablir",["Une doctrine nucléaire","Une opération extérieure","Un service de renseignement"],"Elle repose sur l'État, les collectivités, les entreprises et les citoyens."],
+
+/* ---------- H : Dates clés ---------- */
+["H","Quand les femmes obtiennent-elles le droit de vote en France ?","Par l'ordonnance du 21 avril 1944",["En 1936","En 1946","En 1958"],"Elles votent pour la première fois en 1945."],
+["H","La rafle du Vél' d'Hiv a lieu les :","16 et 17 juillet 1942",["6 et 7 juin 1944","10 et 11 mai 1940","25 et 26 août 1944"],"Jacques Chirac reconnaît la responsabilité de l'État français en 1995."],
+["H","En quelle année les accords d'Évian sont-ils signés ?","1962",["1954","1958","1968"],"Ils ouvrent la voie à l'indépendance de l'Algérie."],
+["H","Le traité de l'Élysée, signé en 1963, scelle :","La réconciliation franco-allemande",["L'adhésion du Royaume-Uni à la CEE","La création de l'OTAN","La fin de la guerre d'Algérie"],"Signé par de Gaulle et Adenauer."],
+["H","La majorité civile passe à 18 ans en :","1974",["1968","1981","1958"],"Sous la présidence de Valéry Giscard d'Estaing."],
+["H","Quelle loi de 1975 dépénalise l'interruption volontaire de grossesse ?","La loi Veil",["La loi Neuwirth","La loi Badinter","La loi Debré"],"Simone Veil était ministre de la Santé."],
+["H","La peine de mort est abolie en France par la loi du :","9 octobre 1981",["14 juillet 1789","1er janvier 1958","10 mai 1981"],"Défendue par Robert Badinter, garde des Sceaux."],
+["H","Le mur de Berlin tombe le :","9 novembre 1989",["3 octobre 1990","13 août 1961","25 décembre 1991"],"La réunification allemande a lieu le 3 octobre 1990."],
+["H","Le traité de Maastricht, qui crée l'Union européenne, est signé en :","1992",["1957","1986","2007"],"Il prépare aussi la monnaie unique."],
+["H","Quand l'euro entre-t-il en circulation sous forme de pièces et de billets ?","2002",["1999","1992","2008"],"La monnaie scripturale existe depuis 1999."],
+["H","La Russie envahit l'Ukraine le :","24 février 2022",["24 février 2014","11 mars 2020","7 octobre 2023"],"La Crimée avait été annexée en 2014."],
+["H","En quelle année la conscription est-elle suspendue en France ?","Les derniers appelés sont libérés en 2001 après la loi de 1997",["1981","1962","2010"],"La décision est annoncée par Jacques Chirac en 1996."],
+["H","Le premier essai nucléaire français, Gerboise bleue, a lieu en :","1960",["1945","1958","1974"],"Dans le Sahara algérien."],
+["H","La Déclaration universelle des droits de l'homme est adoptée le :","10 décembre 1948",["26 août 1789","26 juin 1945","4 novembre 1950"],"Par l'Assemblée générale des Nations unies, à Paris."],
+["H","Les attentats du 13 novembre 2015 visent notamment :","Le Bataclan et le Stade de France",["La rédaction de Charlie Hebdo","La promenade des Anglais","Le marché de Noël de Strasbourg"],"Ce sont les attentats les plus meurtriers commis en France."],
+
+/* ---------- I : Culture générale ---------- */
+["I","Qui définit l'État comme détenteur du monopole de la violence physique légitime ?","Max Weber",["Thomas Hobbes","Karl Marx","Émile Durkheim"],"Dans Le Savant et le Politique (1919)."],
+["I","Quel auteur écrit que « le pouvoir arrête le pouvoir » ?","Montesquieu",["Rousseau","Voltaire","Tocqueville"],"De l'esprit des lois (1748) : c'est le fondement de la séparation des pouvoirs."],
+["I","Pour Ernest Renan, la nation est :","Un plébiscite de tous les jours",["Une communauté de sang","Une construction de l'État","Une illusion bourgeoise"],"Conférence « Qu'est-ce qu'une nation ? » (1882)."],
+["I","Quel ouvrage de Hobbes décrit la « guerre de tous contre tous » ?","Léviathan (1651)",["Du contrat social","Le Prince","Second Traité du gouvernement civil"],"Les hommes renoncent à une part de liberté pour obtenir la sécurité."],
+["I","Qui a écrit Des délits et des peines (1764) ?","Cesare Beccaria",["Michel Foucault","Jeremy Bentham","Montesquieu"],"Il défend des peines certaines et proportionnées plutôt que cruelles."],
+["I","Surveiller et punir (1975) est l'œuvre de :","Michel Foucault",["Pierre Bourdieu","Raymond Aron","Jean-Paul Sartre"],"Il y analyse la naissance de la prison."],
+["I","Qui a inventé le mot « méritocratie » dans une satire de 1958 ?","Michael Young",["Pierre Bourdieu","John Rawls","Alexis de Tocqueville"],"Une référence utile pour le sujet 2025 sur le mérite."],
+["I","Les Héritiers (1964) est un ouvrage de :","Pierre Bourdieu et Jean-Claude Passeron",["Raymond Aron","Simone de Beauvoir et Jean-Paul Sartre","Émile Durkheim"],"Il montre le poids de l'origine sociale dans la réussite scolaire."],
+["I","Quel penseur redoute un « despotisme doux » dans les démocraties ?","Alexis de Tocqueville",["Karl Marx","Hannah Arendt","John Locke"],"De la démocratie en Amérique (1835-1840)."],
+["I","Le Principe responsabilité (1979), sur notre devoir envers les générations futures, est de :","Hans Jonas",["Ulrich Beck","Bruno Latour","Edgar Morin"],"Une référence clé pour les sujets sur l'environnement."],
+["I","La loi de 1905 impose la neutralité :","De l'État et de ses agents",["De tous les citoyens dans l'espace public","Des élèves uniquement","Des associations"],"Les citoyens restent libres de manifester leur religion, dans le respect de l'ordre public."],
+["I","Quel article de la Déclaration de 1789 cite la sûreté parmi les droits naturels ?","L'article 2",["L'article 1er","L'article 11","L'article 17"],"Liberté, propriété, sûreté et résistance à l'oppression."],
+
+/* ---------- A : IA et numérique ---------- */
+["A","Quand le règlement européen sur l'intelligence artificielle est-il entré en vigueur ?","Le 1er août 2024",["Le 1er janvier 2023","Le 2 août 2026","Le 25 mai 2018"],"Son application est progressive."],
+["A","Sur quel principe repose le règlement européen sur l'IA ?","Une classification des systèmes selon leur niveau de risque",["Une interdiction générale de l'IA","Une simple charte volontaire","Une taxe sur les algorithmes"],"Inacceptable, haut risque, risque limité, risque minimal."],
+["A","Quel usage est interdit par le règlement européen sur l'IA ?","La notation sociale des citoyens",["La traduction automatique","Les filtres anti-spam","Les jeux vidéo"],"Ces pratiques interdites s'appliquent depuis le 2 février 2025."],
+["A","Jusqu'à quelle date l'omnibus numérique de 2026 a-t-il reporté une grande partie des obligations pour l'IA à haut risque ?","Le 2 décembre 2027",["Le 2 août 2026","Le 1er janvier 2030","Le 2 février 2025"],"Règlement entré en vigueur le 27 juillet 2026."],
+["A","Que désigne un hypertrucage (deepfake) ?","Une image, une vidéo ou une voix falsifiée par l'IA de façon réaliste",["Un virus informatique","Un faux site bancaire","Un réseau de robots sur les réseaux sociaux"],"Utilisé pour l'escroquerie, le harcèlement ou la désinformation."],
+["A","En quelle année ChatGPT est-il lancé auprès du grand public ?","2022",["2016","2019","2024"],"Il popularise l'IA générative."],
+["A","Qui a proposé en 1950 un test pour savoir si une machine peut imiter l'humain ?","Alan Turing",["John von Neumann","Bill Gates","Steve Jobs"],"C'est le célèbre « test de Turing »."],
+["A","Qu'appelle-t-on une « hallucination » d'une IA générative ?","Une réponse fausse présentée avec assurance",["Une panne du serveur","Un piratage du modèle","Une réponse trop lente"],"D'où l'importance de vérifier les sources."],
+["A","À l'occasion de quel événement la vidéoprotection algorithmique a-t-elle été expérimentée en France ?","Les Jeux olympiques et paralympiques de Paris 2024",["La Coupe du monde de rugby 2023","L'Euro 2016","Le sommet du G7 de 2019"],"Sur le fondement de la loi du 19 mai 2023, sans reconnaissance faciale."],
+["A","Quelle autorité française veille à la protection des données personnelles ?","La CNIL",["L'ARCOM","L'ANSSI","Le CSA"],"L'ANSSI est l'agence nationale de la sécurité des systèmes d'information."],
+["A","En quel mois de 2025 Paris a-t-elle accueilli le Sommet pour l'action sur l'IA ?","Février",["Juin","Septembre","Décembre"],"Il a réuni chefs d'État, chercheurs et entreprises."],
+["A","Quelle conférence de 1956 consacre le terme d'intelligence artificielle ?","La conférence de Dartmouth",["La conférence de Yalta","La conférence de Bandung","La conférence de Genève"],"Elle se tient aux États-Unis."],
+
+/* ---------- V : Environnement ---------- */
+["V","En quelle année le GIEC est-il créé ?","1988",["1972","1992","2015"],"Il synthétise les travaux scientifiques sur le climat."],
+["V","Quel objectif fixe l'accord de Paris de 2015 ?","Contenir le réchauffement nettement en dessous de 2 °C et viser 1,5 °C",["Stopper toute émission dès 2020","Limiter le réchauffement à 3 °C","Interdire le charbon en 2025"],"Adopté lors de la COP21."],
+["V","Où s'est tenue la COP30 en novembre 2025 ?","À Belém, au Brésil",["À Dubaï","À Bakou","À Glasgow"],"Elle s'est conclue par un accord a minima."],
+["V","Quelle est une limite de l'accord de la COP30 ?","Il ne mentionne pas explicitement la sortie des énergies fossiles",["Il abandonne l'objectif de 1,5 °C","Il supprime l'accord de Paris","Il n'a été signé par aucun pays"],"Il appelle toutefois à tripler le financement de l'adaptation."],
+["V","Le protocole de Kyoto date de :","1997",["1992","2005","2015"],"Il fixe les premiers objectifs chiffrés de réduction pour les pays industrialisés."],
+["V","Le sommet de la Terre de Rio a eu lieu en :","1992",["1972","1987","2002"],"Il adopte la convention-cadre des Nations unies sur les changements climatiques."],
+["V","Quel texte consacre le principe de précaution au niveau constitutionnel ?","La Charte de l'environnement",["La Déclaration de 1789","Le préambule de 1946","Le code civil"],"Adoptée en 2004, intégrée au bloc de constitutionnalité en 2005."],
+["V","Quelle loi de 2021 crée un délit d'écocide pour les atteintes les plus graves ?","La loi Climat et résilience",["La loi Grenelle II","La loi Littoral","La loi de transition énergétique"],"Loi du 22 août 2021."],
+["V","Que signifie le principe pollueur-payeur ?","Celui qui pollue doit supporter le coût de la réparation",["L'État paie toutes les pollutions","Seules les entreprises paient des taxes","Les citoyens paient pour polluer"],"C'est l'un des grands principes du droit de l'environnement."],
+["V","Que distingue-t-on entre atténuation et adaptation ?","Réduire les émissions d'un côté, se préparer aux effets inévitables de l'autre",["Deux noms pour la même politique","Deux taxes différentes","Deux traités européens"],"Les deux sont indispensables."],
+["V","Dans quelle affaire le Conseil d'État a-t-il enjoint en 2021 au Gouvernement de renforcer son action climatique ?","L'affaire Grande-Synthe",["L'affaire Erika","L'affaire de Notre-Dame-des-Landes","L'affaire Lubrizol"],"La commune de Grande-Synthe est exposée à la montée des eaux."],
+["V","Les départs de feux de forêt sont majoritairement d'origine :","Humaine",["Volcanique","Exclusivement naturelle","Inconnue dans tous les cas"],"D'où le rôle des gendarmes dans les enquêtes."],
+
+/* ---------- M : Méthode ---------- */
+["M","Quelle est la première étape face à un sujet de dissertation ?","Définir chaque terme du sujet",["Rédiger la conclusion","Choisir des citations","Écrire le plan au propre"],"La moitié des copies faibles échouent à cette étape."],
+["M","Qu'est-ce qu'une problématique ?","La tension que la copie va résoudre",["Une reformulation du sujet","Le titre de la première partie","Une citation d'auteur"],"Elle prend souvent la forme d'une question directe."],
+["M","Quel type de plan convient le mieux à une question fermée comme « Doit-on… ? » ?","Le plan dialectique",["Le plan chronologique","Le plan catalogue","Aucun plan"],"Thèse, antithèse, dépassement."],
+["M","Combien de temps de relecture faut-il garder au minimum ?","Au moins 15 minutes",["Aucun","2 minutes","1 heure"],"L'orthographe est sanctionnée partout."],
+["M","Dans une note de synthèse, on peut :","Citer les documents entre parenthèses",["Donner son opinion","Ajouter des informations personnelles","Ignorer un document peu utile"],"Tous les documents doivent être exploités, sans avis personnel."],
+["M","Que faut-il éviter comme accroche ?","« De tout temps, les hommes… »",["Un fait d'actualité précis","Une citation expliquée","Un événement historique daté"],"L'accroche doit être en lien direct avec le sujet."],
+["M","La conclusion d'une dissertation doit d'abord :","Répondre clairement à la problématique",["Résumer chaque sous-partie","Poser une nouvelle problématique","Remercier le correcteur"],"L'ouverture vient ensuite, si elle est pertinente."],
+["M","À l'oral, si tu ne connais pas la réponse à une question :","Tu le dis simplement et tu proposes une piste de raisonnement",["Tu inventes une réponse","Tu refuses de répondre","Tu changes de sujet"],"Le jury apprécie l'honnêteté et la capacité à raisonner."],
+
+/* ---------- O : Orthographe ---------- */
+["O","Quelle phrase est correcte ?","Quelles que soient les difficultés, il réussira.",["Quelque soient les difficultés, il réussira.","Quels que soit les difficultés, il réussira.","Quelques soient les difficultés, il réussira."],"« Quel que » devant être, accordé avec le sujet."],
+["O","Quelle phrase est correcte ?","Les décisions que le ministre a prises.",["Les décisions que le ministre a pris.","Les décisions que le ministre a prise.","Les décisions que le ministre à prises."],"Le COD « que » (les décisions) est placé avant l'auxiliaire avoir."],
+["O","Quelle phrase est correcte ?","Si j'avais su, je serais venu.",["Si j'aurais su, je serais venu.","Si j'avais su, je serai venu.","Si j'aurais su, je serai venu."],"Jamais de conditionnel après « si »."],
+["O","Quelle forme est correcte ?","Pallier un problème",["Pallier à un problème","Palier un problème","Pallier au problème"],"« Pallier » est transitif direct."],
+["O","Quelle phrase est correcte ?","Je me rappelle cette journée.",["Je me rappelle de cette journée.","Je m'en rappelle de cette journée.","Je me rappelle à cette journée."],"On se rappelle quelque chose, mais on se souvient de quelque chose."],
+["O","Quelle phrase est correcte ?","Bien que la menace soit élevée, la vigilance baisse.",["Malgré que la menace soit élevée, la vigilance baisse.","Bien que la menace est élevée, la vigilance baisse.","Malgré que la menace est élevée, la vigilance baisse."],"« Bien que » + subjonctif ; « malgré que » est à proscrire."],
+["O","Quelle phrase est correcte ?","Les difficultés qu'il a fallu surmonter.",["Les difficultés qu'il a fallues surmonter.","Les difficultés qu'il a fallue surmonter.","Les difficultés qu'il à fallu surmonter."],"Le participe passé de « falloir » est toujours invariable."],
+["O","Comment écrit-on l'institution ?","L'État",["L'état","L'Etat","l'Êtat"],"Majuscule accentuée pour l'institution."],
+["O","Quelle phrase est correcte ?","Quant à la sécurité, elle reste prioritaire.",["Quand à la sécurité, elle reste prioritaire.","Qu'en à la sécurité, elle reste prioritaire.","Quand a la sécurité, elle reste prioritaire."],"« Quant à » signifie « en ce qui concerne »."],
+["O","Quelle phrase est correcte ?","Il faut davantage de moyens.",["Il faut d'avantage de moyens.","Il faut d'avantages de moyens.","Il faut davantages de moyens."],"« Davantage » signifie « plus »."],
+["O","Quelle phrase est correcte ?","Après qu'il est parti, la réunion a repris.",["Après qu'il soit parti, la réunion a repris.","Après qu'il fût parti, la réunion a repris.","Après qu'il serait parti, la réunion a repris."],"« Après que » se construit avec l'indicatif."],
+["O","Quelle phrase est correcte ?","Je leur ai donné leurs consignes.",["Je leurs ai donné leurs consignes.","Je leur ai donné leur consignes.","Je leurs ai donné leur consignes."],"« Leur » devant un verbe est invariable."],
+["O","Quelle forme est à préférer dans une copie ?","À la suite de l'attentat",["Suite à l'attentat","Suite de l'attentat","Suivant l'attentat"],"« Suite à » est déconseillé à l'écrit soutenu."],
+["O","Quelle phrase est correcte ?","Il s'est engagé dans la gendarmerie, c'est un choix réfléchi.",["Il c'est engagé dans la gendarmerie, s'est un choix réfléchi.","Il s'est engagé dans la gendarmerie, s'est un choix réfléchi.","Il c'est engagé dans la gendarmerie, c'est un choix réfléchi."],"« S'est » : verbe pronominal ; « c'est » : cela est."]
+];
+
+RAW.push(...RAW_ADD);
 const counters = {};
 const QUESTIONS = RAW.map(r => { counters[r[0]] = (counters[r[0]]||0)+1; return {id:r[0]+counters[r[0]], cat:r[0], q:r[1], ok:r[2], ko:r[3], ex:r[4]}; });
 
@@ -1041,10 +1286,1066 @@ function noteLess(v, arr){ if(v==null||isNaN(v)||v<=0) return null; for(let i=0;
 function noteTr(mode, v){ if(v==null||isNaN(v)) return null; return mode==="su" ? noteMore(v, BAREME.su, 4) : noteMore(v, BAREME.tr, 20); }
 
 
+/* Fiches de cours originales — partie 1 : gendarmerie, institutions, défense et sécurité */
+const COURS_1 = [
+{id:"gend", t:"Connaître la gendarmerie", ic:"i-cat-G", cat:"G", d:"Statut, histoire, symboles, organisation et carrières : ce que le jury attend que tu saches sur l'institution.", lessons:[
+{id:"g1", t:"La gendarmerie en bref : une force armée au service de la population", min:8, lvl:1, xp:50, b:`
+La gendarmerie nationale est **une force armée instituée pour veiller à l'exécution des lois** (article L. 421-1 du code de la sécurité intérieure). C'est sa singularité : des militaires qui assurent au quotidien des missions de sécurité intérieure, dans les campagnes, les zones périurbaines, en outre-mer et en mer.
+
+## Un double rattachement
+- Depuis la **loi du 3 août 2009**, la gendarmerie est rattachée **organiquement et budgétairement au ministère de l'Intérieur**. Elle était déjà placée sous l'autorité du ministre de l'Intérieur pour ses missions de sécurité intérieure depuis 2002.
+- Elle reste une **force armée** : ses personnels gardent le statut militaire, et le ministre des Armées demeure compétent pour ses missions militaires.
+
+## Ses grandes missions
+- **Police administrative** : prévenir les troubles, surveiller, sécuriser les routes, maintenir l'ordre public.
+- **Police judiciaire** : constater les infractions, rechercher les auteurs, enquêter sous la direction des magistrats.
+- **Missions militaires** : prévôté auprès des armées en opération, défense opérationnelle du territoire, protection des installations sensibles.
+- **Assistance et secours** aux personnes, en montagne, en mer, lors des catastrophes.
+
+## Quelques repères chiffrés
+- Une zone de compétence qui couvre **environ 95 % du territoire** et **un peu plus de la moitié de la population**. En juillet 2025, cela représentait 33 337 communes, 34,7 millions d'habitants et 3 109 brigades.
+- Environ **141 000 personnels**, civils et militaires, d'active et de réserve (rapport de l'Inspection générale publié en 2025).
+- Direction générale à **Issy-les-Moulineaux**. Le directeur général (DGGN) est le **général d'armée Hubert Bonneau**.
+- Le 1er septembre 2025, la gendarmerie a créé une **Unité nationale de police judiciaire (UNPJ)**.
+
+> À retenir : force armée, rattachée au ministère de l'Intérieur depuis 2009, la gendarmerie protège la moitié de la population sur 95 % du territoire. À l'oral, sache expliquer pourquoi ce statut militaire est un atout : disponibilité, capacité à monter en puissance en crise, continuum entre sécurité intérieure et défense.
+`},
+{id:"g2", t:"De la maréchaussée à la gendarmerie d'aujourd'hui", min:10, lvl:1, xp:50, b:`
+La gendarmerie revendique **plus de sept siècles d'histoire**. Connaître ses grandes étapes te permet de montrer au jury que tu comprends d'où vient sa culture militaire.
+
+## Les origines : la maréchaussée
+- Au Moyen Âge, les **prévôts des maréchaux** sont chargés de la police des gens de guerre, puis de la sécurité des routes et des campagnes.
+- **1720** : une grande réforme répartit la maréchaussée en **brigades** de quelques cavaliers installées le long des routes. C'est l'ancêtre direct du maillage territorial actuel.
+
+## La naissance de la gendarmerie nationale
+- **16 février 1791** : la maréchaussée devient la **gendarmerie nationale**. Cette date est devenue la journée d'hommage de l'institution à ses héros.
+- **Loi du 28 germinal an VI (17 avril 1798)** : première grande loi d'organisation.
+- Au XIXe siècle, les gendarmes combattent aussi aux côtés des armées : **Hondschoote (1793), Villodrigo (1812), Taguin (1843), Sébastopol (1855)**.
+- **Décret du 20 mai 1903** : texte organique qui définit longtemps les missions et le service.
+
+## Le XXe siècle
+- **1921** : création des **pelotons mobiles**, ancêtres de la gendarmerie mobile spécialisée dans le maintien de l'ordre.
+- Les deux guerres mondiales, l'Indochine et l'Algérie engagent fortement l'institution. Des gendarmes entrent en Résistance.
+- **1974** : création du **GIGN**, après la prise d'otages des Jeux olympiques de Munich (1972).
+
+## Le XXIe siècle
+- **2002** : emploi sous l'autorité du ministre de l'Intérieur pour la sécurité intérieure.
+- **2009** : rattachement au ministère de l'Intérieur, avec maintien du statut militaire.
+- **23 mars 2018** : le lieutenant-colonel **Arnaud Beltrame** prend la place d'une otage lors de l'attaque terroriste de Trèbes. Il meurt de ses blessures et est promu colonel à titre posthume. Il incarne l'esprit de sacrifice.
+- **2025** : création de l'Unité nationale de police judiciaire.
+
+> À retenir : 1720 (brigades), 16 février 1791 (naissance), 1903 (décret organique), 1921 (mobiles), 1974 (GIGN), 2009 (Intérieur), 2018 (Beltrame).
+`},
+{id:"g3", t:"Le drapeau, les symboles et les traditions", min:8, lvl:1, xp:50, b:`
+Les symboles comptent dans une institution militaire : ils rappellent les valeurs et les sacrifices des anciens. Le jury peut t'interroger sur eux, surtout lors de l'entretien.
+
+## Le drapeau de la gendarmerie
+- La gendarmerie départementale reçoit son drapeau le **14 juillet 1913**.
+- Le **4 novembre 1913**, il est décidé d'y inscrire quatre batailles : **Hondschoote 1793, Villodrigo 1812, Taguin 1843 et Sébastopol 1855**.
+- La garde républicaine avait reçu un drapeau et un étendard dès le **14 juillet 1880**, avec l'inscription « Valeur et Discipline ». La gendarmerie mobile et l'École des officiers ont ensuite reçu leurs propres emblèmes dans les années 1930.
+- Aujourd'hui, les drapeaux remis aux groupements portent aussi d'autres inscriptions, comme Indochine 1945-1954.
+
+## Les autres symboles
+- **La grenade enflammée** : l'insigne de la gendarmerie, porté sur l'uniforme et le képi.
+- **Les galons** : argent dans la gendarmerie départementale, or dans la gendarmerie mobile.
+- **Sainte Geneviève**, patronne des gendarmes, célébrée chaque année à la fin du mois de novembre.
+- **Le 16 février** : journée d'hommage aux gendarmes morts en service et aux héros de l'institution.
+
+## Pourquoi c'est utile au concours
+À l'oral, une question simple (« Que représente pour vous le drapeau ? ») permet au jury de mesurer ton adhésion aux valeurs militaires. Réponds sans réciter : le drapeau rappelle que le gendarme sert la Nation, et que d'autres ont donné leur vie avant lui.
+
+> À retenir : drapeau remis le 14 juillet 1913, quatre batailles (Hondschoote, Villodrigo, Taguin, Sébastopol), grenade, galons argent ou or, sainte Geneviève, 16 février.
+`},
+{id:"g4", t:"Comment la gendarmerie est organisée", min:15, lvl:2, xp:100, b:`
+Le jury attend d'un futur officier qu'il sache situer chaque unité dans la chaîne de commandement.
+
+## Le niveau central
+- **La direction générale (DGGN)**, à Issy-les-Moulineaux, dirigée par un général d'armée.
+- **L'Inspection générale (IGGN)** contrôle les unités et mène les enquêtes internes.
+
+## La gendarmerie départementale : le maillage territorial
+- **Régions de gendarmerie** : elles coordonnent l'action à l'échelle d'une région, en lien avec la zone de défense.
+- **Groupements** : un par département, commandés par un colonel en général.
+- **Compagnies** : souvent à l'échelle d'un arrondissement.
+- **Brigades** : l'unité de contact avec la population. On distingue les brigades territoriales autonomes et les **communautés de brigades (COB)**, qui regroupent plusieurs brigades de proximité.
+- Des unités d'appui complètent ce maillage : **PSIG** (pelotons de surveillance et d'intervention), **brigades de recherches** et **sections de recherches** pour les enquêtes complexes, brigades motorisées et escadrons de sécurité routière.
+
+## La gendarmerie mobile
+Des **escadrons** spécialisés dans le maintien et le rétablissement de l'ordre, projetables partout en métropole et en outre-mer, y compris en renfort lors des crises.
+
+## Les formations spécialisées
+- **Garde républicaine** : honneurs, protection des palais nationaux à Paris.
+- Gendarmeries **maritime**, **de l'air**, **des transports aériens** et **de l'armement**, mises pour emploi auprès des armées ou de l'aviation civile.
+- Gendarmerie de la **sécurité des armements nucléaires**.
+
+## Les unités nationales
+- **GIGN** : intervention spécialisée, avec des antennes en région et outre-mer.
+- **Pôle judiciaire (PJGN)**, dont l'Institut de recherche criminelle (IRCGN).
+- **Offices centraux**, par exemple l'OCLAESP pour les atteintes à l'environnement et à la santé publique.
+- Un commandement dédié au **cyberespace**, et depuis 2025 l'**Unité nationale de police judiciaire**.
+
+> À retenir : DGGN → région → groupement → compagnie → brigade. À côté : gendarmerie mobile, formations spécialisées, GIGN et unités nationales.
+`},
+{id:"g5", t:"Les femmes et les hommes de la gendarmerie", min:8, lvl:1, xp:50, b:`
+La gendarmerie emploie plusieurs catégories de personnels. Savoir qui fait quoi t'aidera à parler de ton futur rôle d'officier.
+
+## Les gendarmes adjoints volontaires (GAV)
+Des jeunes recrutés sous contrat, qui épaulent les gendarmes sur le terrain. Ils sont agents de police judiciaire adjoints. C'est souvent une première porte d'entrée dans l'institution.
+
+## Les sous-officiers
+- Le cœur de l'institution : ce sont les **gendarmes** des brigades, des escadrons et des unités spécialisées.
+- Ils sont formés dans des **écoles de gendarmerie**, par exemple à Chaumont.
+- Ils peuvent devenir officiers de police judiciaire (OPJ) et évoluer vers des spécialités : enquête, montagne, plongée, cyber, motocycliste…
+- Un corps de soutien technique et administratif assure les fonctions de soutien.
+
+## Les officiers
+- Ils commandent, décident et répondent de leurs unités.
+- Ils sont formés à l'**École des officiers de la gendarmerie nationale (EOGN)**, à **Melun**.
+- Plusieurs voies d'accès : grandes écoles militaires, **concours universitaire** (le tien), recrutements internes.
+
+## Les réservistes
+- La **réserve opérationnelle** renforce les unités (été, grands événements, crises).
+- La **réserve citoyenne** rassemble des bénévoles qui contribuent au rayonnement de l'institution.
+
+## Les personnels civils
+Ils occupent des fonctions administratives, techniques et de soutien.
+
+> À retenir : GAV, sous-officiers, officiers, réservistes et civils. L'officier est formé à l'EOGN de Melun et commande des sous-officiers souvent plus expérimentés que lui : le jury testera ta capacité à t'imposer avec humilité.
+`},
+{id:"g6", t:"La hiérarchie militaire et les grades", min:15, lvl:2, xp:100, b:`
+Connaître les grades est indispensable : c'est la base de la vie militaire, et une erreur à l'entretien fait mauvaise impression.
+
+## Les officiers
+- **Officiers généraux** : général de brigade, général de division, général de corps d'armée, général d'armée.
+- **Officiers supérieurs** : chef d'escadron (équivalent de commandant), lieutenant-colonel, colonel.
+- **Officiers subalternes** : sous-lieutenant, lieutenant, capitaine.
+
+## Les sous-officiers
+Gendarme (maréchal des logis), maréchal des logis-chef, adjudant, adjudant-chef, major.
+
+## Les particularités de la gendarmerie
+- On dit **chef d'escadron** et non commandant, car le grade vient de la cavalerie. On s'adresse pourtant à lui en disant « mon commandant ».
+- On s'adresse à un officier par « mon » suivi du grade : « mon lieutenant », « mon capitaine », « mon colonel », « mon général ».
+- Les galons sont **argent** dans la gendarmerie départementale et **or** dans la gendarmerie mobile.
+
+## Les principes de l'état militaire
+Le code de la défense (article L. 4111-1) rappelle que l'état militaire exige **esprit de sacrifice, pouvant aller jusqu'au sacrifice suprême, discipline, disponibilité, loyalisme et neutralité**. Les militaires sont aussi tenus à un devoir de réserve.
+
+## Exercice
+Range dans l'ordre croissant : capitaine, colonel, lieutenant, chef d'escadron, sous-lieutenant, lieutenant-colonel. Réponse : sous-lieutenant, lieutenant, capitaine, chef d'escadron, lieutenant-colonel, colonel.
+
+> À retenir : chef d'escadron = commandant ; galons argent (départementale) ou or (mobile) ; les cinq exigences de l'état militaire de l'article L. 4111-1.
+`},
+{id:"g7", t:"Devenir officier de gendarmerie : ce que le jury veut voir", min:10, lvl:1, xp:50, b:`
+Le concours ne recrute pas seulement des têtes bien faites : il recrute des chefs. Le jury cherche dans tes réponses les qualités d'un futur commandant d'unité.
+
+## Le métier
+- Un jeune officier peut commander rapidement une unité : peloton d'escadron de gendarmerie mobile, PSIG, communauté de brigades ou unité spécialisée.
+- Il est **officier de police judiciaire**, travaille avec les magistrats, les élus et les préfets, et gère des situations de crise.
+- Il est responsable de la sécurité, de la formation et du moral de ses personnels.
+
+## Les qualités attendues
+- **Sens des responsabilités** et capacité à **décider** sous contrainte.
+- **Exemplarité** : tenue, ponctualité, respect des règles.
+- **Humilité** et écoute : tu commanderas des sous-officiers plus expérimentés que toi.
+- **Ouverture d'esprit** et culture générale : comprendre la société que tu protèges.
+- **Condition physique** : le sport élimine chaque année des candidats admissibles.
+
+## Préparer ton discours de motivation
+1. Explique ce qui t'attire dans la gendarmerie en particulier, pas seulement dans l'uniforme.
+2. Appuie-toi sur des faits concrets : une expérience d'encadrement, un engagement associatif ou sportif, un stage.
+3. Montre que tu connais la réalité du métier : horaires, mobilité, logement en caserne, vie de famille.
+4. Prépare une réponse honnête à « Et si vous échouez ? ».
+
+> À retenir : le jury évalue un futur chef. Chaque réponse doit montrer que tu sais décider, assumer et fédérer.
+`}
+]},
+
+{id:"inst", t:"Les institutions de la Ve République", ic:"i-cat-P", cat:"P", d:"Constitution, pouvoirs, Parlement, juges : les bases indispensables pour les écrits et l'oral.", lessons:[
+{id:"p1", t:"La Constitution de 1958 : naissance et grands principes", min:10, lvl:1, xp:50, b:`
+## Une naissance dans la crise
+- En mai 1958, la crise algérienne fait tomber la IVe République. Le général de Gaulle est rappelé au pouvoir.
+- La nouvelle Constitution est approuvée par **référendum le 28 septembre 1958** et promulguée le **4 octobre 1958**.
+- Elle veut corriger l'instabilité de la IVe République en renforçant l'exécutif : c'est le **parlementarisme rationalisé**.
+
+## Les grands principes (article 1er)
+La France est une **République indivisible, laïque, démocratique et sociale**. Elle assure l'égalité devant la loi de tous les citoyens sans distinction d'origine, de race ou de religion. Son organisation est décentralisée.
+
+## Les révisions majeures
+- **1962** : élection du président de la République au **suffrage universel direct** (référendum).
+- **1974** : saisine du Conseil constitutionnel ouverte à **60 députés ou 60 sénateurs**.
+- **2000** : passage au **quinquennat** (référendum), appliqué dès 2002.
+- **2008** : grande révision, avec la **question prioritaire de constitutionnalité (QPC)** et la limite de deux mandats présidentiels consécutifs.
+- **2024** : inscription de la liberté de recourir à l'interruption volontaire de grossesse (loi constitutionnelle du 8 mars 2024).
+
+## Le bloc de constitutionnalité
+La Constitution intègre dans son préambule la **Déclaration des droits de l'homme et du citoyen de 1789**, le **préambule de 1946** (droits économiques et sociaux) et la **Charte de l'environnement de 2004**.
+
+> À retenir : 28 septembre et 4 octobre 1958 ; République indivisible, laïque, démocratique et sociale ; révisions de 1962, 1974, 2000, 2008 et 2024.
+`},
+{id:"p2", t:"Le président de la République", min:10, lvl:1, xp:50, b:`
+## Élection et mandat
+- Élu au **suffrage universel direct** depuis 1962, pour **cinq ans** depuis le quinquennat.
+- Nul ne peut exercer plus de **deux mandats consécutifs** (révision de 2008).
+
+## Son rôle (article 5)
+Il veille au respect de la Constitution, assure par son arbitrage le fonctionnement régulier des pouvoirs publics et la continuité de l'État. Il est le **garant de l'indépendance nationale, de l'intégrité du territoire et du respect des traités**.
+
+## Ses pouvoirs propres, sans contreseing
+- Nommer le Premier ministre (article 8).
+- Recourir au **référendum** (article 11), sur proposition du Gouvernement ou des deux assemblées.
+- **Dissoudre l'Assemblée nationale** (article 12).
+- Exercer les **pouvoirs exceptionnels** (article 16) en cas de menace grave et immédiate.
+- Nommer trois membres du Conseil constitutionnel et le saisir.
+
+## Le chef des armées
+- **Article 15** : le Président est le **chef des armées**. Il préside les conseils et comités supérieurs de la défense nationale.
+- Il décide de l'emploi de la **dissuasion nucléaire**.
+
+## La cohabitation
+Quand la majorité de l'Assemblée est opposée au Président, le Premier ministre gouverne. Il y en a eu trois : 1986-1988, 1993-1995 et 1997-2002.
+
+> À retenir : article 5 (arbitre et garant), article 15 (chef des armées), article 16 (pouvoirs exceptionnels), dissolution (article 12).
+`},
+{id:"p3", t:"Le Gouvernement et le Premier ministre", min:8, lvl:1, xp:50, b:`
+## Le Gouvernement (article 20)
+Il **détermine et conduit la politique de la Nation**. Il dispose de l'administration et de la **force armée**. Il est **responsable devant le Parlement**.
+
+## Le Premier ministre (article 21)
+- Il **dirige l'action du Gouvernement**.
+- Il est **responsable de la défense nationale**.
+- Il assure l'exécution des lois et exerce le **pouvoir réglementaire** (décrets).
+
+## La responsabilité du Gouvernement
+- **Article 49 alinéa 1** : le Gouvernement engage sa responsabilité sur son programme ou une déclaration de politique générale.
+- **Motion de censure** (article 49 alinéa 2) : elle doit être votée à la majorité absolue des députés.
+- **Article 49 alinéa 3** : le Gouvernement engage sa responsabilité sur un texte. Celui-ci est adopté sans vote, sauf si une motion de censure est votée. Depuis 2008, son usage est limité à un texte par session, en plus des lois de finances et de financement de la sécurité sociale.
+
+## Les ministres
+Ils sont nommés par le Président sur proposition du Premier ministre. Leurs fonctions sont incompatibles avec un mandat parlementaire (article 23).
+
+> À retenir : article 20 (le Gouvernement conduit la politique de la Nation et dispose de la force armée), article 21 (le Premier ministre responsable de la défense nationale), article 49 (responsabilité et 49.3).
+`},
+{id:"p4", t:"Le Parlement et la fabrication de la loi", min:12, lvl:2, xp:100, b:`
+## Deux chambres (bicamérisme)
+- **Assemblée nationale** : 577 députés élus pour cinq ans au suffrage universel direct. Elle a le dernier mot en cas de désaccord et peut renverser le Gouvernement.
+- **Sénat** : 348 sénateurs élus pour six ans au **suffrage universel indirect**, renouvelés par moitié tous les trois ans. Il représente les collectivités territoriales.
+
+## Les missions (article 24)
+Le Parlement **vote la loi, contrôle l'action du Gouvernement et évalue les politiques publiques**.
+
+## Le domaine de la loi
+- **Article 34** : il énumère les matières réservées à la loi (droits civiques, crimes et délits, procédure pénale, impôts…).
+- **Article 37** : tout le reste relève du **règlement**, c'est-à-dire du Gouvernement.
+
+## Le parcours d'une loi
+1. Un **projet de loi** (Gouvernement) ou une **proposition de loi** (parlementaire) est déposé.
+2. Examen en commission, puis en séance dans chaque assemblée.
+3. Navette jusqu'à un texte identique. En cas de désaccord, une **commission mixte paritaire** peut être réunie, puis l'Assemblée peut statuer définitivement.
+4. Contrôle éventuel du **Conseil constitutionnel**, puis **promulgation** par le Président dans les quinze jours.
+
+## Défense et Parlement
+**Article 35** : la déclaration de guerre est autorisée par le Parlement. Le Gouvernement informe le Parlement d'une intervention armée à l'étranger dans les trois jours. Au-delà de **quatre mois**, la prolongation doit être autorisée par le Parlement.
+
+> À retenir : 577 députés, 348 sénateurs ; articles 34 et 37 ; article 35 pour les interventions militaires.
+`},
+{id:"p5", t:"Le Conseil constitutionnel et la hiérarchie des normes", min:10, lvl:2, xp:100, b:`
+## La hiérarchie des normes
+Une norme inférieure doit respecter les normes supérieures. De haut en bas : **Constitution et bloc de constitutionnalité**, **traités et droit de l'Union européenne**, **lois**, **règlements** (décrets, arrêtés), puis actes administratifs individuels.
+
+## Le Conseil constitutionnel
+- **Neuf membres** nommés pour **neuf ans**, renouvelés par tiers tous les trois ans : trois par le Président de la République, trois par le président de l'Assemblée nationale, trois par le président du Sénat. Les anciens présidents de la République en sont membres de droit.
+- Il contrôle la conformité des lois à la Constitution :
+  - **avant promulgation** (contrôle a priori), sur saisine du Président, du Premier ministre, des présidents des assemblées ou de **60 députés ou 60 sénateurs** ;
+  - **après promulgation**, par la **question prioritaire de constitutionnalité** (article 61-1, depuis 2010), transmise par le Conseil d'État ou la Cour de cassation.
+- Il veille aussi à la régularité des élections nationales et des référendums.
+
+## Une décision célèbre
+En **1971**, la décision « Liberté d'association » reconnaît la valeur constitutionnelle du préambule. C'est la naissance du bloc de constitutionnalité.
+
+> À retenir : neuf membres, neuf ans ; contrôle a priori et QPC ; 1971, décision Liberté d'association.
+`},
+{id:"p6", t:"La justice, les droits et les collectivités territoriales", min:12, lvl:2, xp:100, b:`
+## Deux ordres de juridiction
+- **Ordre judiciaire** : litiges entre personnes privées et infractions pénales. Au sommet : la **Cour de cassation**.
+- **Ordre administratif** : litiges avec l'administration. Au sommet : le **Conseil d'État**, qui conseille aussi le Gouvernement.
+- **Article 66** : l'autorité judiciaire est **gardienne de la liberté individuelle**.
+
+## Les juridictions pénales
+Tribunal de police (contraventions), tribunal correctionnel (délits), cour d'assises et cour criminelle départementale (crimes). Le **procureur de la République** dirige la police judiciaire et décide des poursuites.
+
+## Les autorités de protection des droits
+- Le **Défenseur des droits** (créé par la révision de 2008) : droits des usagers, des enfants, discriminations, déontologie des forces de sécurité.
+- La **CNIL** protège les données personnelles.
+- Le **Contrôleur général des lieux de privation de liberté** visite les prisons, les locaux de garde à vue et les centres de rétention.
+
+## Les collectivités territoriales (article 72)
+- **Communes**, **départements** et **régions** s'administrent librement par des conseils élus.
+- Les **lois Defferre de 1982** lancent la décentralisation. La révision de **2003** inscrit dans la Constitution que l'organisation de la République est décentralisée.
+- Depuis **2016**, la métropole compte **13 régions**.
+- Le **préfet** représente l'État dans le département et dirige la sécurité publique avec la police et la gendarmerie.
+
+> À retenir : Cour de cassation et Conseil d'État ; article 66 ; Défenseur des droits ; 1982 et 2003 pour la décentralisation ; rôle du préfet.
+`}
+]},
+
+{id:"dsi", t:"Défense et sécurité intérieure", ic:"i-cat-D", cat:"D", d:"Notions, acteurs, stratégie, alliances et menaces : le socle de l'oral défense et sécurité.", lessons:[
+{id:"d1", t:"Défense, sécurité nationale, sécurité intérieure : les notions", min:10, lvl:1, xp:50, b:`
+## De la défense nationale à la sécurité nationale
+- La défense nationale protège le territoire et la population contre une agression armée.
+- Depuis le Livre blanc de 2008, la France raisonne en **sécurité nationale** : identifier toutes les menaces et risques (terrorisme, cyberattaques, pandémies, catastrophes, ingérences) et y répondre avec tous les moyens de l'État.
+- Le code de la défense définit la **stratégie de sécurité nationale** (article L. 1111-1).
+
+## Le continuum sécurité-défense
+La frontière entre l'intérieur et l'extérieur s'efface : un attentat peut être préparé à l'étranger, une cyberattaque frappe sans franchir de frontière, les armées interviennent sur le territoire national (opération Sentinelle depuis 2015). La gendarmerie, **force armée chargée de la sécurité intérieure**, incarne ce continuum.
+
+## La résilience
+C'est la capacité de la Nation à résister à un choc majeur et à revenir à un fonctionnement normal. Elle repose sur l'État, mais aussi sur les collectivités, les entreprises et les citoyens.
+
+## L'esprit de défense
+L'adhésion des citoyens à la défense de leur pays. Il est entretenu par la Journée défense et citoyenneté, les réserves, et depuis septembre 2026 par le **nouveau service national volontaire**.
+
+> À retenir : sécurité nationale (approche globale), continuum sécurité-défense, résilience, esprit de défense. Utilise ces mots à l'oral, en les définissant.
+`},
+{id:"d2", t:"Qui décide ? Les acteurs de la défense", min:12, lvl:2, xp:100, b:`
+## Le président de la République
+- **Chef des armées** (article 15). Il préside le **Conseil de défense et de sécurité nationale**.
+- Il décide de l'engagement de la **dissuasion nucléaire**.
+
+## Le Premier ministre et le Gouvernement
+- Le Gouvernement dispose de la **force armée** (article 20).
+- Le Premier ministre est **responsable de la défense nationale** (article 21). Il s'appuie sur le **SGDSN** (secrétariat général de la défense et de la sécurité nationale).
+
+## Les ministres
+- **Ministre des Armées** : préparation et emploi des forces, avec le **chef d'état-major des armées (CEMA)** qui commande les opérations.
+- **Ministre de l'Intérieur** : sécurité intérieure, ordre public, sécurité civile. Il a autorité sur la police et la gendarmerie pour ces missions.
+- Les autres ministres sont responsables de la défense dans leur domaine (santé, énergie, transports…).
+
+## Le Parlement
+Il vote les **lois de programmation militaire** et le budget, autorise la déclaration de guerre et la prolongation des interventions au-delà de quatre mois (article 35).
+
+## Sur le territoire
+- Le **préfet de zone de défense et de sécurité** coordonne la gestion des crises majeures.
+- Le **préfet de département** dirige l'action de l'État et la sécurité publique.
+
+> À retenir : Président (chef des armées), Premier ministre (responsable de la défense nationale, appuyé par le SGDSN), ministres des Armées et de l'Intérieur, CEMA, Parlement, préfets.
+`},
+{id:"d3", t:"Les fonctions stratégiques et la dissuasion", min:12, lvl:2, xp:100, b:`
+## Les fonctions stratégiques
+La stratégie française s'organise autour de grandes fonctions. Depuis la Revue nationale stratégique de 2022, on en compte six :
+1. **Connaissance et anticipation** : renseignement, veille, prospective.
+2. **Dissuasion** : la clé de voûte de la défense.
+3. **Protection et résilience** : protéger la population et le territoire.
+4. **Prévention** : agir en amont des crises.
+5. **Intervention** : engager les forces, seules ou en coalition.
+6. **Influence** : défendre nos intérêts dans la compétition informationnelle, diplomatique et économique.
+
+## La dissuasion nucléaire
+- Elle vise à protéger les **intérêts vitaux** de la France contre toute agression étatique.
+- Elle est **strictement défensive** et repose sur la décision du président de la République.
+- Deux composantes : **océanique** (sous-marins nucléaires lanceurs d'engins) et **aéroportée** (avions Rafale).
+- La gendarmerie participe à sa sécurité avec une formation spécialisée.
+
+## Les armées
+L'armée de Terre, la Marine nationale, l'armée de l'Air et de l'Espace (nom adopté en 2020), et des services interarmées (santé, commissariat, énergie…). La gendarmerie est la quatrième force armée.
+
+> À retenir : six fonctions stratégiques, dont l'influence ajoutée en 2022 ; dissuasion défensive à deux composantes, décidée par le Président.
+`},
+{id:"d4", t:"Revue nationale stratégique 2025 et loi de programmation militaire", min:12, lvl:3, xp:100, b:`
+## La Revue nationale stratégique 2025
+- Publiée le **14 juillet 2025**, elle actualise celle de 2022.
+- Elle retient l'hypothèse d'un risque élevé de **guerre majeure de haute intensité** dans le voisinage de l'Europe, à l'horizon 2030.
+- Elle appelle à une économie qui se prépare à la guerre et à un renforcement de la résilience de la Nation.
+
+## La loi de programmation militaire 2024-2030
+- La LPM fixe pour plusieurs années les moyens et les priorités des armées.
+- La LPM 2024-2030 (loi du 1er août 2023) prévoyait **413 milliards d'euros**.
+- La **loi du 16 août 2026** l'actualise : elle ajoute **36 milliards d'euros** sur 2026-2030, notamment pour les munitions et les capacités critiques.
+
+## Le nouveau service national
+- Annoncé par le président de la République le 27 novembre 2025, après la suppression du SNU.
+- Service **militaire, volontaire et sélectif**, de **dix mois**, pour les jeunes de 18 à 25 ans.
+- Premières incorporations entre **septembre et novembre 2026**, avec environ **3 000 volontaires**, et un objectif de **10 000 en 2030**.
+
+## Comment l'utiliser à l'oral
+Montre que tu suis l'actualité : cite la RNS 2025, l'actualisation de la LPM et le service national, puis fais le lien avec la gendarmerie (résilience du territoire, réserve, protection des sites sensibles).
+
+> À retenir : RNS 14 juillet 2025 ; LPM 2024-2030 à 413 Md€, actualisée en août 2026 (+36 Md€) ; service national volontaire de dix mois depuis septembre 2026.
+`},
+{id:"d5", t:"Les alliances : OTAN et Europe de la défense", min:10, lvl:2, xp:100, b:`
+## L'OTAN
+- Créée par le **traité de Washington (1949)**.
+- **Article 5** : une attaque contre un allié est une attaque contre tous. Il n'a été invoqué qu'une fois, après le 11 septembre 2001.
+- La France quitte le commandement intégré en **1966** (de Gaulle) et le réintègre en **2009**.
+- Au sommet de **La Haye (juin 2025)**, les alliés se sont engagés à porter leur effort de défense à **5 % du PIB d'ici 2035**, dont une part pour la défense au sens strict et une part pour la sécurité et la résilience.
+- La guerre en Ukraine (depuis le 24 février 2022) a conduit la Finlande (2023) et la Suède (2024) à rejoindre l'Alliance.
+
+## L'Europe de la défense
+- **Article 42-7 du traité sur l'Union européenne** : clause d'assistance mutuelle. La France l'a invoquée après les attentats du **13 novembre 2015**.
+- La **Boussole stratégique (2022)** fixe les ambitions de l'Union.
+- Des outils financent l'industrie de défense européenne et les achats en commun.
+
+## La position française
+La France défend une **autonomie stratégique européenne** complémentaire de l'OTAN. Elle est la seule puissance nucléaire de l'Union et membre permanent du Conseil de sécurité de l'ONU.
+
+> À retenir : 1949, article 5, 1966 et 2009 ; La Haye 2025 et les 5 % ; article 42-7 invoqué en 2015.
+`},
+{id:"d6", t:"Sécurité intérieure : menaces et réponses", min:15, lvl:3, xp:200, b:`
+## Les grandes menaces
+- **Terrorisme**, surtout d'inspiration djihadiste, avec des auteurs de plus en plus jeunes et isolés.
+- **Criminalité organisée et narcotrafic**, qui gagnent les villes moyennes et les zones rurales. La **loi du 13 juin 2025** contre le narcotrafic crée notamment un **parquet national anti-criminalité organisée**.
+- **Cybermenace** : rançongiciels contre les hôpitaux et les collectivités, escroqueries en ligne.
+- **Atteintes à l'ordre public** : violences urbaines, manifestations violentes.
+- **Ingérences étrangères** et menaces hybrides : désinformation, sabotages.
+- **Atteintes à l'environnement** et crises liées au climat.
+
+## Les acteurs
+- **Police nationale** (villes) et **gendarmerie nationale** (campagnes et périurbain), sous l'autorité du ministre de l'Intérieur.
+- **Polices municipales**, sécurité privée : c'est le **continuum de sécurité**.
+- **Renseignement intérieur** (DGSI) et services de renseignement territorial.
+- **Sécurité civile** : sapeurs-pompiers, associations agréées.
+
+## Les dispositifs
+- **Plan Vigipirate** : vigilance, prévention et protection face au terrorisme.
+- **Opération Sentinelle** : déploiement des armées sur le territoire depuis 2015.
+- Gestion des grands événements : les Jeux de Paris 2024 ont mobilisé massivement police et gendarmerie.
+
+## Le regard du futur officier
+Le jury attend une analyse équilibrée : protéger la population **sans sacrifier les libertés**. Cite le contrôle du juge, de la CNIL et du Défenseur des droits.
+
+> À retenir : terrorisme, narcotrafic, cyber, ordre public, ingérences ; continuum de sécurité ; Vigipirate et Sentinelle ; équilibre sécurité-libertés.
+`}
+]}
+];
+
+/* Fiches de cours originales — partie 2 : dates clés, culture générale, IA, environnement */
+const COURS_2 = [
+{id:"dates", t:"Les dates clés", ic:"i-cat-H", cat:"H", d:"Les repères chronologiques depuis 1900 à connaître par cœur pour les écrits et l'oral.", lessons:[
+{id:"h1", t:"1900-1945 : guerres et crises", min:10, lvl:1, xp:50, b:`
+- **1905** : loi de séparation des Églises et de l'État (9 décembre).
+- **1914-1918** : Première Guerre mondiale. Armistice le **11 novembre 1918**.
+- **1917** : révolutions russes, entrée en guerre des États-Unis.
+- **1919** : traité de Versailles (28 juin). Création de la Société des Nations.
+- **1929** : krach de Wall Street (24 octobre), début de la Grande Dépression.
+- **1933** : Hitler devient chancelier en Allemagne.
+- **1936** : Front populaire, congés payés et semaine de 40 heures.
+- **1939** : invasion de la Pologne, début de la Seconde Guerre mondiale.
+- **1940** : défaite française, appel du 18 juin, pleins pouvoirs à Pétain (10 juillet).
+- **1942** : rafle du Vél' d'Hiv (16 et 17 juillet).
+- **1944** : débarquement en Normandie (6 juin), libération de Paris (25 août). Ordonnance du 21 avril 1944 : **droit de vote des femmes**.
+- **1945** : capitulation allemande (8 mai), bombardements d'Hiroshima et Nagasaki (août), création de l'**ONU** (charte signée à San Francisco), création de la Sécurité sociale.
+
+> Méthode : apprends ces dates par paires « événement + conséquence ». Par exemple, 1929 (crise) explique en partie 1933 (Hitler au pouvoir).
+`},
+{id:"h2", t:"1945-1991 : guerre froide, décolonisation, construction européenne", min:10, lvl:1, xp:50, b:`
+- **1946** : IVe République. Préambule de 1946.
+- **1947** : doctrine Truman et plan Marshall, début de la guerre froide.
+- **1948** : Déclaration universelle des droits de l'homme (10 décembre).
+- **1949** : création de l'**OTAN** et de la RFA et de la RDA.
+- **1951** : CECA, première communauté européenne.
+- **1954** : défaite de Diên Biên Phu, début de la guerre d'Algérie (1er novembre).
+- **1957** : traités de Rome (CEE).
+- **1958** : Ve République.
+- **1962** : accords d'Évian, indépendance de l'Algérie ; crise des missiles de Cuba ; élection du Président au suffrage universel direct.
+- **1963** : traité de l'Élysée (réconciliation franco-allemande).
+- **1966** : la France quitte le commandement intégré de l'OTAN.
+- **1968** : mai 68.
+- **1974** : majorité à 18 ans.
+- **1975** : loi Veil sur l'interruption volontaire de grossesse.
+- **1981** : abolition de la peine de mort (loi du 9 octobre 1981).
+- **1986** : première cohabitation.
+- **1989** : chute du mur de Berlin (9 novembre).
+- **1991** : fin de l'URSS (décembre) ; guerre du Golfe.
+`},
+{id:"h3", t:"De 1992 à aujourd'hui", min:10, lvl:2, xp:100, b:`
+- **1992** : traité de Maastricht (Union européenne).
+- **1995** : entrée en vigueur des accords de Schengen.
+- **1996** : fin de la conscription annoncée (loi de 1997, suspension effective en 2001).
+- **2001** : attentats du 11 septembre aux États-Unis.
+- **2002** : l'euro en pièces et billets.
+- **2005** : rejet par référendum du traité constitutionnel européen.
+- **2008** : crise financière (faillite de Lehman Brothers).
+- **2009** : retour de la France dans le commandement intégré de l'OTAN ; loi rattachant la gendarmerie au ministère de l'Intérieur.
+- **2015** : attentats de janvier (*Charlie Hebdo*, Hyper Cacher) et du **13 novembre** ; accord de Paris sur le climat (COP21).
+- **2016** : vote du Brexit (sortie effective en 2020).
+- **2020** : pandémie de covid-19.
+- **2022** : invasion de l'Ukraine par la Russie (**24 février**).
+- **2023** : attaque terroriste du Hamas contre Israël (7 octobre).
+- **2024** : Jeux olympiques et paralympiques de Paris ; IVG inscrite dans la Constitution.
+- **2025** : Revue nationale stratégique (juillet), COP30 à Belém (novembre).
+- **2026** : actualisation de la loi de programmation militaire, lancement du nouveau service national.
+`},
+{id:"h4", t:"Les dates de la gendarmerie et de la défense", min:8, lvl:1, xp:50, b:`
+- **1720** : réforme de la maréchaussée, répartie en brigades.
+- **16 février 1791** : naissance de la gendarmerie nationale.
+- **17 avril 1798** (28 germinal an VI) : loi d'organisation de la gendarmerie.
+- **20 mai 1903** : décret organique sur la gendarmerie.
+- **14 juillet 1913** : remise du drapeau à la gendarmerie départementale.
+- **1921** : création des pelotons mobiles.
+- **1960** : premier essai nucléaire français (Gerboise bleue).
+- **1974** : création du GIGN.
+- **1995** : renforcement du plan Vigipirate après les attentats.
+- **2002** : la gendarmerie est placée pour emploi sous l'autorité du ministre de l'Intérieur.
+- **3 août 2009** : loi relative à la gendarmerie nationale.
+- **2015** : lancement de l'opération Sentinelle.
+- **23 mars 2018** : mort du colonel Arnaud Beltrame.
+- **1er août 2023** : loi de programmation militaire 2024-2030.
+- **1er septembre 2025** : création de l'Unité nationale de police judiciaire.
+- **16 août 2026** : actualisation de la loi de programmation militaire.
+`}
+]},
+
+{id:"cg", t:"Culture générale", ic:"i-cat-I", cat:"I", d:"Ce que le jury attend, les auteurs incontournables et les grands débats de société.", lessons:[
+{id:"c1", t:"Ce que le jury attend en culture générale", min:8, lvl:1, xp:50, b:`
+L'épreuve de culture générale porte sur les idées et les faits depuis le début du XXe siècle. Les rapports de jury, que tu peux lire dans l'onglet Documents, répètent chaque année les mêmes critiques.
+
+## Les sujets récents
+- 2021 : un sujet autour d'Ibn Khaldûn.
+- 2022 : les frontières.
+- 2023 : le rôle de l'État dans l'Histoire.
+- 2024 : la violence.
+- 2025 : « Doit-on encore croire au mérite ? »
+- 2026 : la fin de vie, entre culture, serment d'Hippocrate et législation.
+
+## Les attentes
+- **Définir tous les termes du sujet** avant de construire la problématique.
+- Une **problématique** réelle, pas une simple reformulation.
+- Un **plan annoncé** et des parties équilibrées.
+- Des **références précises** : un auteur avec son œuvre et sa date, un chiffre, une loi, un événement.
+- Une **langue correcte** : l'orthographe est sanctionnée.
+
+## Les erreurs à éviter
+- Réciter un cours sans répondre au sujet.
+- Accumuler des citations sans les expliquer.
+- Donner son opinion sans argumenter.
+- Négliger la conclusion.
+
+> À retenir : définir, problématiser, annoncer, illustrer précisément, relire.
+`},
+{id:"c2", t:"Les penseurs de l'État et du pouvoir", min:15, lvl:2, xp:100, b:`
+Ces auteurs reviennent dans presque tous les sujets sur l'État, la sécurité, la liberté ou la violence.
+
+- **Thomas Hobbes**, *Léviathan* (1651) : sans État, les hommes vivent dans la peur et la « guerre de tous contre tous ». Ils renoncent à une partie de leur liberté pour obtenir la sécurité.
+- **John Locke**, *Second Traité du gouvernement civil* (1690) : l'État doit protéger les droits naturels, la vie, la liberté et la propriété. S'il les viole, le peuple peut résister.
+- **Montesquieu**, *De l'esprit des lois* (1748) : pour éviter les abus, « il faut que, par la disposition des choses, le pouvoir arrête le pouvoir ». C'est la séparation des pouvoirs.
+- **Jean-Jacques Rousseau**, *Du contrat social* (1762) : la loi doit exprimer la volonté générale.
+- **Cesare Beccaria**, *Des délits et des peines* (1764) : la peine doit être certaine et proportionnée plutôt que cruelle.
+- **Alexis de Tocqueville**, *De la démocratie en Amérique* (1835-1840) : la passion de l'égalité peut conduire à un « despotisme doux ».
+- **Ernest Renan**, « Qu'est-ce qu'une nation ? » (1882) : la nation est « un plébiscite de tous les jours ».
+- **Max Weber**, *Le Savant et le Politique* (1919) : l'État revendique le **monopole de la violence physique légitime**.
+- **Hannah Arendt**, *Les Origines du totalitarisme* (1951) : comment les régimes totalitaires détruisent l'espace politique.
+- **Michel Foucault**, *Surveiller et punir* (1975) : la naissance de la prison et des sociétés de surveillance.
+
+> Méthode : pour chaque auteur, retiens une idée, une œuvre, une date et un sujet où l'utiliser. Weber, par exemple, sert pour la violence (2024), l'État (2023) et toute question sur la gendarmerie.
+`},
+{id:"c3", t:"Liberté et sécurité : le grand débat", min:12, lvl:2, xp:100, b:`
+C'est le thème le plus probable à l'oral comme à l'écrit pour un futur officier de gendarmerie.
+
+## Les termes
+- La **sûreté** figure parmi les droits naturels de l'article 2 de la Déclaration de 1789 : c'est la protection contre l'arbitraire.
+- La **sécurité** est devenue une attente forte des citoyens et une mission de l'État.
+
+## Les arguments pour un renforcement de la sécurité
+- Sans sécurité, aucune liberté n'est réellement exercée (Hobbes).
+- Les menaces ont changé : terrorisme, criminalité organisée, cybermenace.
+- Les outils numériques peuvent rendre les enquêtes plus efficaces.
+
+## Les risques
+- L'état d'urgence (2015-2017) a fait entrer certaines mesures d'exception dans le droit commun (loi de 2017 renforçant la sécurité intérieure).
+- La surveillance de masse menace la vie privée.
+- Le risque d'un « despotisme doux » décrit par Tocqueville.
+
+## Les garde-fous
+Le juge judiciaire (article 66 de la Constitution), le Conseil constitutionnel, le Conseil d'État, la CNIL, le Défenseur des droits, la Cour européenne des droits de l'homme.
+
+## Une piste de problématique
+Comment l'État peut-il garantir la sécurité sans sacrifier les libertés qu'il est chargé de protéger ?
+
+> À retenir : la sécurité est la condition des libertés, pas leur adversaire, à condition que des contre-pouvoirs contrôlent son exercice.
+`},
+{id:"c4", t:"Nation, République et laïcité", min:12, lvl:2, xp:100, b:`
+## La nation
+- Conception **française**, élective : la nation est une adhésion volontaire (Renan, 1882).
+- Conception **allemande**, culturelle et ethnique, associée à Fichte et Herder.
+- Questions actuelles : identité nationale, mémoire, place de l'Europe.
+
+## La République
+- Ses valeurs : **Liberté, Égalité, Fraternité** (devise inscrite dans la Constitution, article 2).
+- Ses symboles : drapeau tricolore, Marseillaise, Marianne, 14 juillet.
+- L'**égalité devant la loi** et l'indivisibilité : la République ne reconnaît pas de communautés.
+
+## La laïcité
+- **Loi du 9 décembre 1905** : la République assure la liberté de conscience et ne reconnaît, ne salarie ni ne subventionne aucun culte.
+- La laïcité impose la **neutralité de l'État et de ses agents**, pas celle des citoyens.
+- **2004** : interdiction des signes religieux ostensibles à l'école publique.
+- **2021** : loi confortant le respect des principes de la République.
+
+## Le lien avec ton futur métier
+Le gendarme est un agent de l'État : il doit une **stricte neutralité** dans le service, tout en protégeant la liberté de culte de chacun.
+
+> À retenir : Renan (1882), 1905, neutralité de l'État et non des citoyens, devise de l'article 2.
+`},
+{id:"c5", t:"Construire ta banque de références", min:10, lvl:1, xp:50, b:`
+Une bonne copie se reconnaît à ses exemples précis. Constitue-toi un carnet de références classées par thème.
+
+## Comment faire
+1. Ouvre une fiche par grand thème : État, violence, travail, mérite, jeunesse, Europe, environnement, numérique, mémoire, santé.
+2. Pour chaque thème, note : **deux auteurs** (œuvre et date), **deux faits historiques**, **deux chiffres récents** et sourcés, **une loi**, **une œuvre culturelle** (film, roman).
+3. Relis tes fiches chaque semaine et teste-toi avec les flashcards.
+
+## Quelques exemples utiles
+- **Mérite** : Michael Young invente le mot « méritocratie » dans une satire de 1958 ; Pierre Bourdieu et Jean-Claude Passeron, *Les Héritiers* (1964).
+- **Travail** : Simone Weil, *La Condition ouvrière* ; les débats sur le télétravail depuis 2020.
+- **Violence** : Weber (monopole de la violence légitime) ; Arendt, *Du mensonge à la violence*.
+- **Mémoire** : discours de Jacques Chirac au Vél' d'Hiv (16 juillet 1995) reconnaissant la responsabilité de l'État français.
+- **Environnement** : Hans Jonas, *Le Principe responsabilité* (1979) ; Ulrich Beck, *La Société du risque* (1986).
+
+## Où trouver tes exemples
+Vie-publique.fr, les rapports du Sénat et de l'Assemblée, la presse de qualité, les sites des ministères. Vérifie toujours une date avant de l'écrire.
+
+> À retenir : une référence précise et bien expliquée vaut mieux que trois noms cités au hasard.
+`}
+]},
+
+{id:"ia", t:"Intelligence artificielle et numérique", ic:"i-cat-A", cat:"A", d:"Comprendre l'IA, son encadrement et ses enjeux pour la sécurité.", lessons:[
+{id:"a1", t:"Comprendre l'intelligence artificielle", min:10, lvl:1, xp:50, b:`
+## Définition
+L'intelligence artificielle désigne des systèmes informatiques capables de réaliser des tâches qui exigeaient jusqu'ici l'intelligence humaine : reconnaître une image, traduire, prédire, rédiger.
+
+## Quelques repères
+- **1950** : Alan Turing propose un test pour savoir si une machine peut imiter l'humain.
+- **1956** : conférence de Dartmouth, où le terme d'« intelligence artificielle » est adopté.
+- **1997** : l'ordinateur Deep Blue bat le champion d'échecs Garry Kasparov.
+- **Années 2010** : essor de l'**apprentissage profond** grâce aux grandes quantités de données et à la puissance de calcul.
+- **Novembre 2022** : lancement de ChatGPT, qui popularise l'**IA générative**.
+
+## Comment ça marche, simplement
+Un modèle apprend à partir de très nombreux exemples. Il ne « comprend » pas comme un humain : il calcule des probabilités. D'où ses limites : erreurs présentées avec assurance (on parle d'« hallucinations »), biais hérités des données, opacité des décisions.
+
+## Les grands enjeux
+- **Économiques** : productivité, transformation des métiers.
+- **Démocratiques** : désinformation, hypertrucages (deepfakes).
+- **Souveraineté** : dépendance aux grands acteurs américains et chinois.
+- **Environnementaux** : consommation d'énergie et d'eau des centres de données.
+
+> À retenir : IA = calcul statistique à partir de données ; puissante mais faillible ; enjeux économiques, démocratiques, de souveraineté et d'environnement.
+`},
+{id:"a2", t:"Encadrer l'IA : le règlement européen", min:12, lvl:2, xp:100, b:`
+## Le règlement européen sur l'IA (AI Act)
+- Premier cadre juridique complet au monde sur l'IA, entré en vigueur le **1er août 2024**.
+- Il classe les systèmes selon leur **niveau de risque** :
+  - **risque inacceptable** : interdit (notation sociale des citoyens, manipulation, certaines utilisations de la reconnaissance biométrique) ;
+  - **haut risque** : obligations strictes (recrutement, crédit, éducation, justice, biométrie…) ;
+  - **risque limité** : obligations de transparence (indiquer qu'on parle à une machine, signaler les contenus générés) ;
+  - **risque minimal** : pas d'obligation particulière.
+
+## Un calendrier progressif
+- **2 février 2025** : les pratiques interdites s'appliquent.
+- **2 août 2025** : règles pour les modèles d'IA à usage général.
+- **2 août 2026** : obligations de transparence.
+- Le règlement dit « omnibus numérique », entré en vigueur le **27 juillet 2026**, a **reporté au 2 décembre 2027** les obligations pour une grande partie des systèmes à haut risque.
+
+## En France
+- La **CNIL** veille à la protection des données personnelles.
+- Paris a accueilli en **février 2025** le Sommet pour l'action sur l'intelligence artificielle.
+
+> À retenir : approche par les risques ; entrée en vigueur en 2024 ; application progressive, avec un report en 2026 pour le haut risque.
+`},
+{id:"a3", t:"IA, sécurité et libertés", min:12, lvl:3, xp:100, b:`
+## Les menaces nouvelles
+- **Hypertrucages** utilisés pour l'escroquerie (fausse voix d'un dirigeant), le harcèlement ou la manipulation électorale.
+- **Cyberattaques** automatisées et hameçonnage plus crédible.
+- **Ingérences étrangères** et campagnes de désinformation à grande échelle.
+
+## Les usages au service de la sécurité
+- Analyse de grandes masses de données dans les enquêtes (téléphonie, images, documents saisis).
+- Aide à la décision pour déployer les patrouilles.
+- **Vidéoprotection algorithmique** : expérimentée à l'occasion des Jeux de Paris 2024, sur le fondement de la loi du 19 mai 2023, pour détecter certains événements (mouvement de foule, objet abandonné), sans reconnaissance faciale.
+
+## Les garde-fous
+- Le règlement européen interdit ou encadre fortement l'identification biométrique à distance dans l'espace public.
+- La CNIL, le juge et le Parlement contrôlent ces usages.
+- Le principe : l'IA **aide** l'enquêteur, elle ne **décide** pas à sa place.
+
+## Un sujet possible
+« L'intelligence artificielle est-elle une menace pour la sécurité ou un outil à son service ? » Réponds par un plan qui montre à la fois les risques, les opportunités et les conditions d'un usage légitime.
+
+> À retenir : l'IA est à la fois une arme pour les délinquants et un outil pour les enquêteurs ; tout dépend de l'encadrement juridique et du contrôle humain.
+`}
+]},
+
+{id:"env", t:"Environnement et climat", ic:"i-cat-V", cat:"V", d:"Climat, diplomatie, droit de l'environnement et rôle de la gendarmerie.", lessons:[
+{id:"v1", t:"Le changement climatique : les bases", min:10, lvl:1, xp:50, b:`
+## Le constat scientifique
+- Le **GIEC** (groupe d'experts intergouvernemental sur l'évolution du climat), créé en **1988**, synthétise les travaux scientifiques.
+- Le réchauffement est dû principalement aux **émissions de gaz à effet de serre** d'origine humaine (dioxyde de carbone, méthane).
+- La planète s'est déjà réchauffée d'environ **1,2 à 1,3 °C** en moyenne sur la dernière décennie par rapport à l'ère préindustrielle, et la France métropolitaine davantage.
+
+## Les conséquences
+- Canicules, sécheresses, incendies de forêt, inondations plus fréquentes et plus intenses.
+- Montée du niveau de la mer, menace sur les littoraux et les outre-mer.
+- Perte de biodiversité.
+- Migrations et tensions géopolitiques autour de l'eau et des terres.
+
+## Atténuation et adaptation
+- **Atténuer** : réduire les émissions (énergies bas carbone, sobriété, transports).
+- **S'adapter** : se préparer aux effets déjà inévitables (aménagement, secours, agriculture).
+
+> À retenir : GIEC (1988), origine humaine du réchauffement, environ +1,2 à 1,3 °C, atténuation et adaptation.
+`},
+{id:"v2", t:"La diplomatie climatique, de Rio à Belém", min:10, lvl:2, xp:100, b:`
+- **1992** : sommet de la Terre à **Rio**, convention-cadre des Nations unies sur les changements climatiques.
+- **1997** : protocole de **Kyoto**, premiers objectifs chiffrés pour les pays industrialisés.
+- **2015** : **accord de Paris** (COP21) : contenir le réchauffement **nettement en dessous de 2 °C** et poursuivre l'effort pour le limiter à **1,5 °C**. Chaque État présente ses engagements nationaux.
+- **2023** : la COP28 de Dubaï appelle pour la première fois à une transition hors des énergies fossiles.
+- **2025** : la **COP30 de Belém** (Brésil, 10 au 22 novembre) aboutit à un accord a minima : l'objectif de 1,5 °C est réaffirmé et le financement de l'adaptation doit être triplé, mais le texte ne mentionne pas explicitement la sortie des énergies fossiles.
+
+## Les débats
+- Responsabilité historique des pays du Nord et besoins de financement des pays du Sud.
+- Retrait des États-Unis de l'accord de Paris.
+- Efficacité des engagements volontaires.
+
+> À retenir : Rio 1992, Kyoto 1997, Paris 2015 (2 °C et 1,5 °C), Belém 2025 (accord a minima).
+`},
+{id:"v3", t:"Le droit de l'environnement en France", min:10, lvl:2, xp:100, b:`
+## Les grands textes
+- **Charte de l'environnement** (2004), intégrée au bloc de constitutionnalité en **2005**. Elle consacre le droit de vivre dans un environnement équilibré et le **principe de précaution**.
+- **Lois Grenelle** (2009-2010).
+- **Loi Climat et résilience** du **22 août 2021** : elle renforce les sanctions pénales contre les atteintes graves à l'environnement et crée un délit d'**écocide** pour les cas les plus graves.
+
+## Les principes
+- **Prévention** et **précaution**.
+- **Pollueur-payeur** : celui qui pollue répare.
+- Information et participation du public.
+
+## Les juges et l'environnement
+- En 2021, le Conseil d'État a enjoint au Gouvernement de renforcer son action pour respecter ses objectifs climatiques (affaire *Grande-Synthe*). La même année, le tribunal administratif de Paris a reconnu la responsabilité de l'État (« l'Affaire du siècle »).
+- Des juridictions spécialisées traitent les atteintes graves à l'environnement.
+
+> À retenir : Charte de 2004 (constitutionnelle en 2005), principe de précaution, loi Climat et résilience de 2021 et délit d'écocide.
+`},
+{id:"v4", t:"La gendarmerie face aux atteintes à l'environnement", min:8, lvl:2, xp:50, b:`
+La gendarmerie couvre 95 % du territoire : forêts, littoraux, zones agricoles et montagnes. Elle est donc en première ligne.
+
+## La police de l'environnement
+- Lutte contre les **dépôts sauvages**, les **trafics de déchets**, les pollutions, le braconnage et le trafic d'espèces protégées.
+- L'**Office central de lutte contre les atteintes à l'environnement et à la santé publique (OCLAESP)**, rattaché à la gendarmerie, traite les affaires les plus complexes.
+- Coopération avec l'Office français de la biodiversité, les douanes et les parquets.
+
+## Les crises climatiques
+- **Incendies de forêt** : surveillance, enquêtes sur les départs de feu (souvent d'origine humaine), évacuations.
+- **Inondations, tempêtes, sécheresses** : secours, sécurisation, maintien de l'ordre lors des conflits d'usage de l'eau.
+
+## Une piste pour l'oral
+Montre que la protection de l'environnement est devenue une mission de **sécurité** à part entière, et que la gendarmerie, grâce à son maillage, est l'acteur de proximité le mieux placé.
+
+> À retenir : OCLAESP, police de l'environnement, rôle dans les crises climatiques.
+`}
+]}
+];
+
+/* Fiches de cours originales — partie 3 : méthode des écrits, oraux, français */
+const COURS_3 = [
+{id:"ecrit", t:"Méthode de la dissertation et de la synthèse", ic:"i-cat-M", cat:"M", d:"Analyser un sujet, problématiser, bâtir un plan, rédiger et gérer son temps.", lessons:[
+{id:"m1", t:"Analyser le sujet", min:10, lvl:1, xp:50, b:`
+La moitié des copies faibles échouent dès cette étape : elles traitent un sujet voisin de celui qui est posé.
+
+## La méthode en cinq étapes
+1. **Recopie le sujet** et souligne chaque mot, y compris les petits mots (« encore », « doit-on », « peut-on »).
+2. **Définis chaque terme** : sens courant, sens précis, éventuellement étymologie. Note les mots proches et opposés.
+3. **Repère le type de sujet** : question fermée (« Doit-on… ? »), notion seule (« La violence »), citation à discuter, mise en relation de deux notions.
+4. **Délimite le sujet** : dans le temps (depuis 1900), dans l'espace (France, Europe, monde), dans le champ (politique, social, moral).
+5. **Cherche le paradoxe** : qu'est-ce qui rend la question difficile ? C'est là que naît la problématique.
+
+## Exemple
+Sujet 2025 : « Doit-on encore croire au mérite ? »
+- « Doit-on » : obligation morale ou nécessité pratique ?
+- « Encore » : le mérite a-t-il été une croyance partagée qui s'effrite aujourd'hui ?
+- « Croire » : le mérite serait-il une croyance plutôt qu'une réalité ?
+- « Mérite » : récompense proportionnée aux efforts et aux talents.
+
+> À retenir : un sujet bien analysé, c'est la moitié de la copie. Prends 30 à 45 minutes pour cette étape.
+`},
+{id:"m2", t:"Construire la problématique et le plan", min:12, lvl:2, xp:100, b:`
+## La problématique
+- Ce n'est pas une reformulation du sujet. C'est la **tension** que ta copie va résoudre.
+- Elle peut prendre la forme d'une question directe. Exemple : « Le mérite, idéal fondateur de la République, peut-il encore justifier les inégalités alors que la réussite dépend largement de l'origine sociale ? »
+
+## Les trois grands types de plan
+- **Dialectique** : thèse, antithèse, dépassement. Idéal pour les questions fermées.
+- **Thématique** : plusieurs aspects d'une notion (politique, social, moral).
+- **Analytique** : constat, causes, conséquences ou solutions. Utile pour les sujets d'actualité.
+
+## Les règles d'un bon plan
+- **Deux ou trois parties**, chacune avec deux ou trois sous-parties.
+- Chaque partie répond à la problématique, et la dernière apporte une réponse plus nuancée.
+- Les parties sont **équilibrées**.
+- Chaque sous-partie contient **un argument et un exemple précis**.
+
+## Le plan détaillé au brouillon
+Rédige au brouillon les titres de parties sous forme de phrases, la liste des exemples et les transitions. N'écris jamais la copie entière au brouillon : tu manquerais de temps.
+
+> À retenir : une problématique est une tension ; le plan y répond pas à pas ; un argument, un exemple.
+`},
+{id:"m3", t:"Rédiger l'introduction et la conclusion", min:10, lvl:2, xp:100, b:`
+## L'introduction, en cinq temps
+1. **Accroche** : un fait, une citation ou un événement en lien direct avec le sujet. Évite « De tout temps, les hommes… ».
+2. **Définition des termes** et délimitation du sujet.
+3. **Enjeux** : pourquoi la question se pose aujourd'hui.
+4. **Problématique**.
+5. **Annonce du plan**, claire et sans lourdeur.
+
+L'introduction doit tenir en 15 à 25 lignes. Rédige-la au brouillon, c'est la seule partie qu'on peut écrire entièrement à l'avance.
+
+## La conclusion, en deux temps
+1. **Réponse à la problématique** : un bilan net, pas un résumé du plan.
+2. **Ouverture** pertinente, vers une question voisine. Évite l'ouverture artificielle.
+
+## Les transitions
+Entre deux parties, une ou deux phrases font le bilan de la partie qui se termine et annoncent la suivante. Elles montrent au correcteur que tu maîtrises ton raisonnement.
+
+> À retenir : l'introduction donne la première impression, la conclusion la dernière. Soigne les deux.
+`},
+{id:"m4", t:"Gérer son temps et relire", min:8, lvl:1, xp:50, b:`
+## Pour une épreuve de cinq heures
+- **0h00 à 0h45** : analyse du sujet, définitions, recherche d'idées.
+- **0h45 à 1h30** : problématique et plan détaillé au brouillon, introduction rédigée.
+- **1h30 à 4h30** : rédaction au propre, partie par partie.
+- **4h30 à 5h00** : relecture.
+
+## Pour une épreuve de quatre heures
+Réduis chaque phase d'un cinquième, mais garde toujours **au moins 15 minutes de relecture**.
+
+## Comment relire efficacement
+1. Une première lecture pour le **sens** : chaque paragraphe répond-il à la problématique ?
+2. Une deuxième pour l'**orthographe** : accords sujet-verbe, participes passés, homophones.
+3. Vérifie les noms propres, les dates et les chiffres.
+
+## La présentation
+Écris lisiblement, saute une ligne entre les parties, fais des alinéas. Une copie aérée met le correcteur dans de bonnes dispositions.
+
+> À retenir : une copie inachevée est lourdement sanctionnée. Surveille ta montre à chaque étape.
+`},
+{id:"m5", t:"La note de synthèse : méthode", min:15, lvl:3, xp:200, b:`
+La note de synthèse consiste à présenter de façon **objective, ordonnée et concise** les informations d'un dossier de documents. Elle est limitée à environ **600 mots** : au-delà de la marge tolérée, la pénalité tombe.
+
+## Les règles d'or
+- **Aucune opinion personnelle** et aucune information extérieure au dossier.
+- **Tous les documents** doivent être exploités, en citant leur source entre parenthèses (Doc. 1, Doc. 3).
+- **Un plan apparent** en deux parties et deux sous-parties, mais sans titres : le plan se lit dans les phrases d'introduction et dans l'organisation des paragraphes.
+- Le **nombre de mots** est indiqué à la fin.
+
+## La méthode
+1. **Lis le sujet** puis survole les documents (titres, sources, dates).
+2. **Lis chaque document** en notant ses idées principales dans un tableau : une ligne par idée, une colonne par document.
+3. **Regroupe** les idées par thème : ce sont les futures sous-parties.
+4. **Construis le plan** et une problématique simple.
+5. **Rédige** directement au propre si tu es à l'aise, sinon l'introduction au brouillon.
+6. **Compte tes mots** et coupe ce qui est redondant.
+
+## Ce qui fait perdre des points
+Paraphraser les documents un par un, oublier un document, dépasser le nombre de mots, donner son avis.
+
+> À retenir : objectivité, exhaustivité, concision. Entraîne-toi en chronométrant chaque étape.
+`}
+]},
+
+{id:"oral", t:"Préparer les oraux avec le jury", ic:"i-mic", cat:"M", d:"Oral d'aptitude, oral défense et sécurité, entretien et posture.", lessons:[
+{id:"o1", t:"L'oral d'aptitude : l'exposé et l'entretien", min:12, lvl:2, xp:100, b:`
+## Le déroulement
+Tu tires un sujet, tu disposes d'un temps de préparation, puis tu présentes un **exposé d'environ dix minutes** avant un échange avec le jury. Le simulateur d'oral de l'application reproduit ce format.
+
+## Pendant la préparation
+1. Analyse le sujet comme à l'écrit : définitions, enjeux, problématique.
+2. Construis un plan simple en deux parties, annoncé clairement.
+3. Note seulement des **mots-clés** sur ta feuille, jamais de phrases entières.
+4. Prépare une introduction et une conclusion soignées.
+
+## Pendant l'exposé
+- Regarde **tous les membres du jury**, pas seulement le président.
+- Parle lentement, avec des phrases courtes.
+- Utilise tout le temps imparti, sans le dépasser.
+- Annonce les transitions : « J'en viens à ma deuxième partie ».
+
+## Pendant les questions
+- Écoute la question jusqu'au bout, prends deux secondes pour réfléchir.
+- Si tu ne sais pas, dis-le simplement, puis propose une piste de raisonnement.
+- **Prends position** quand on te le demande : une réponse tiède est pénalisée.
+- Ne te braque pas si le jury te contredit : il teste ta solidité.
+
+> À retenir : un plan clair, un regard partagé, des réponses franches et argumentées.
+`},
+{id:"o2", t:"L'oral défense et sécurité intérieure", min:12, lvl:3, xp:200, b:`
+Cette épreuve vérifie que tu connais l'organisation de la défense et de la sécurité, et que tu suis l'actualité.
+
+## Les connaissances de base
+- Les **acteurs** : Président, Premier ministre, ministres, CEMA, SGDSN, préfets.
+- Les **notions** : sécurité nationale, continuum sécurité-défense, résilience, esprit de défense.
+- Les **documents** : Revue nationale stratégique 2025, loi de programmation militaire et son actualisation de 2026.
+- Les **forces** : armées, police nationale, gendarmerie nationale, sécurité civile.
+- Les **alliances** : OTAN, Union européenne.
+
+## Le livret de référence
+Le livret OGDSI est indiqué comme indispensable par les rapports de jury. Lis-le chapitre par chapitre et fais une fiche par chapitre. Tu peux l'importer dans l'onglet Documents.
+
+## Suivre l'actualité
+- Chaque semaine, lis au moins deux articles sur la défense et deux sur la sécurité intérieure.
+- Pour chaque actualité, note : les faits, les acteurs, l'enjeu, ton analyse en une phrase.
+
+## Pendant l'épreuve
+Structure tes réponses en trois temps : **définir**, **expliquer** avec un exemple récent, **conclure** avec ton analyse. Fais le lien avec la gendarmerie dès que possible.
+
+> À retenir : connaissances institutionnelles solides, actualité précise et lien constant avec le métier d'officier de gendarmerie.
+`},
+{id:"o3", t:"Se présenter et parler de sa motivation", min:10, lvl:1, xp:50, b:`
+## Une présentation de deux minutes
+1. Qui tu es : formation, expériences marquantes.
+2. Ce qui t'a conduit vers la gendarmerie : un déclic, une rencontre, une expérience.
+3. Ce que tu apporteras : tes qualités, appuyées par des exemples concrets.
+4. Ton projet : le type d'unité qui t'attire et pourquoi.
+
+## Les questions classiques
+- Pourquoi la gendarmerie plutôt que la police ou l'armée ?
+- Que ferez-vous si vous échouez ?
+- Quelle est votre plus grande qualité ? Votre principal défaut ?
+- Comment réagiriez-vous si un subordonné refusait d'obéir ?
+- Que savez-vous du métier de commandant de brigade ?
+
+## Les pièges
+- Réciter un discours appris par cœur : le jury le sent immédiatement.
+- Donner un défaut qui est une qualité déguisée (« je suis trop perfectionniste »).
+- Méconnaître les contraintes du métier : mobilité, disponibilité, logement en caserne.
+
+> À retenir : sois sincère, concret et cohérent. Ton parcours doit raconter une histoire qui mène logiquement à la gendarmerie.
+`},
+{id:"o4", t:"La posture et la gestion du stress", min:8, lvl:1, xp:50, b:`
+## La tenue
+Une tenue sobre et soignée. Arrive en avance, salue le jury, attends qu'on t'invite à t'asseoir.
+
+## Le langage du corps
+- Dos droit, mains posées sur la table, regard franc.
+- Évite de croiser les bras, de jouer avec ton stylo ou de regarder le plafond.
+
+## La voix
+- Parle fort et distinctement, sans précipitation.
+- Supprime les tics de langage (« du coup », « en fait », « voilà »).
+
+## Gérer le stress
+1. **Respiration** : inspire sur quatre temps, bloque quatre temps, expire sur quatre temps, avant d'entrer.
+2. **Préparation** : fais au moins dix simulations d'oral, dont plusieurs devant des personnes qui ne te connaissent pas.
+3. **Réécoute** tes enregistrements dans l'application pour repérer tes tics.
+4. Accepte un blanc : boire une gorgée d'eau ou reformuler la question te laisse le temps de réfléchir.
+
+> À retenir : le jury évalue aussi l'attitude d'un futur chef. Le calme et la clarté rassurent.
+`}
+]},
+
+{id:"fr", t:"Remise à niveau en français", ic:"i-cat-O", cat:"O", d:"Les fautes que le jury sanctionne le plus souvent, et comment les éviter.", lessons:[
+{id:"f1", t:"Les homophones les plus piégeux", min:10, lvl:1, xp:50, b:`
+- **a / à** : remplace par « avait ». Si ça marche, écris « a ». *Il a pris la décision.* *Il va à Melun.*
+- **ou / où** : « où » indique le lieu ou le temps. *Le jour où il est arrivé.*
+- **ces / ses / c'est / s'est** : « ces » (démonstratif), « ses » (possessif), « c'est » (cela est), « s'est » (verbe pronominal). *Il s'est engagé, c'est un choix.*
+- **leur / leurs** : « leur » devant un verbe est invariable. *Je leur ai donné leurs consignes.*
+- **quel que / quelque** : « quel que » devant le verbe être, accordé avec le sujet. *Quelles que soient les difficultés.* « Quelque » devant un nom. *Quelques heures.*
+- **quand / quant / qu'en** : *Quant à la sécurité…* *Quand il viendra…* *Qu'en pensez-vous ?*
+- **sans / s'en / c'en** : *Il s'en est allé sans un mot.*
+- **davantage / d'avantage** : « davantage » signifie « plus ». *Il faut davantage de moyens.*
+- **près / prêt** : « près de » (à côté de), « prêt à » (préparé à). *Être prêt à servir.*
+
+> Astuce : relis ta copie en cherchant spécifiquement ces mots. Une faute de ce type coûte cher dans une copie de concours.
+`},
+{id:"f2", t:"L'accord du participe passé", min:12, lvl:2, xp:100, b:`
+## Avec l'auxiliaire être
+Le participe passé s'accorde avec le **sujet**. *Les mesures sont appliquées.*
+
+## Avec l'auxiliaire avoir
+- Il ne s'accorde **pas avec le sujet**.
+- Il s'accorde avec le **complément d'objet direct (COD)** s'il est placé **avant** le verbe. *Les décisions que le ministre a prises.* (« que » remplace « les décisions », placé avant.)
+- Si le COD est placé après, pas d'accord. *Le ministre a pris des décisions.*
+
+## Avec les verbes pronominaux
+Le plus souvent, ils suivent la règle de l'auxiliaire avoir. *Elle s'est lavée.* (elle a lavé elle-même) mais *Elle s'est lavé les mains.* (le COD « les mains » est après.)
+
+## Les cas fréquents en copie
+- *La réforme qu'ils ont votée.*
+- *Les difficultés qu'il a fallu surmonter* : « fallu » est toujours invariable.
+- *Les années qu'il a vécu* (pendant lesquelles) : pas de COD, pas d'accord.
+
+> À retenir : avec avoir, cherche le COD et sa place. S'il est avant, accorde.
+`},
+{id:"f3", t:"La conjugaison qui trahit", min:8, lvl:1, xp:50, b:`
+- **Futur ou conditionnel** : « je serai » (futur, certitude) et « je serais » (conditionnel, hypothèse). Remplace par « il » : « il sera » ou « il serait ».
+- **Infinitif ou participe** : « -er » ou « -é » ? Remplace par « prendre » ou « pris ». *Il faut agir. Il a agi.* *Il veut changer. Il a changé.*
+- **Après « si »** : jamais de conditionnel. *Si j'avais su* (et non « si j'aurais su »).
+- **Après « après que »** : l'indicatif. *Après qu'il est parti.*
+- **Avant que** : le subjonctif. *Avant qu'il ne parte* ou *avant qu'il parte*.
+- **Bien que** : le subjonctif. *Bien que la menace soit élevée.*
+- **Les verbes en -dre** : *il prend, il répond*, mais *il résout, il peint*.
+
+> À retenir : remplace par un verbe du troisième groupe ou par « il » pour lever le doute.
+`},
+{id:"f4", t:"Majuscules, ponctuation et accents", min:8, lvl:1, xp:50, b:`
+## Les majuscules
+- On écrit **l'État** (l'institution) mais « un état d'esprit ».
+- On écrit **le président de la République** et **le Premier ministre**.
+- Les noms de peuples prennent une majuscule (*les Français*), pas les adjectifs (*le peuple français*).
+- Les majuscules s'accentuent : **À**, **É**, **État**.
+
+## La ponctuation
+- En français, on met une espace avant les signes doubles : **; : ! ?**
+- Pas de virgule entre le sujet et le verbe.
+- Les guillemets français s'écrivent « ainsi ».
+
+## Les accents à surveiller
+*Événement, réfléchir, intérêt, dû (participe de devoir), sûr (certain), mûr, crû (participe de croître)*.
+
+> À retenir : l'État, le président de la République, des majuscules accentuées.
+`},
+{id:"f5", t:"Les tournures fautives à bannir", min:8, lvl:2, xp:50, b:`
+- « Malgré que » → **bien que**.
+- « Pallier à un problème » → **pallier un problème**.
+- « Se rappeler de quelque chose » → **se rappeler quelque chose** (mais *se souvenir de*).
+- « Au jour d'aujourd'hui » → **aujourd'hui**.
+- « Au niveau de » employé à tout propos → **en matière de**, **pour ce qui est de**.
+- « Solutionner » → **résoudre**.
+- « Impacter » : à éviter en copie, préfère **affecter** ou **avoir des conséquences sur**.
+- « Suite à » → **à la suite de**.
+- « Par contre » est admis, mais **en revanche** est préférable dans une copie.
+- « Pire » et « plus mauvais » : *une situation pire* est correct, « plus pire » ne l'est pas.
+- « Au temps pour moi » est l'orthographe traditionnelle.
+
+> À retenir : en copie de concours, préfère toujours la forme la plus sobre et la plus correcte.
+`},
+{id:"f6", t:"Écrire avec style : clarté et précision", min:10, lvl:2, xp:100, b:`
+## Des phrases claires
+- **Une idée par phrase**, vingt à vingt-cinq mots en moyenne.
+- Préfère la voix active : *Le Parlement a voté la loi* plutôt que *La loi a été votée par le Parlement*.
+- Évite les répétitions en variant le vocabulaire : « l'État », « les pouvoirs publics », « la puissance publique ».
+
+## Les connecteurs logiques
+Ils montrent ton raisonnement :
+- **Addition** : de plus, en outre, par ailleurs.
+- **Opposition** : cependant, toutefois, en revanche, néanmoins.
+- **Cause** : en effet, car, puisque, dans la mesure où.
+- **Conséquence** : ainsi, dès lors, par conséquent.
+- **Conclusion** : en définitive, en somme.
+
+## Le registre
+- Proscris le « je » dans la dissertation : utilise « nous » ou des tournures impersonnelles.
+- Pas de langage familier ni d'abréviations.
+- Pas de questions rhétoriques en série.
+
+> À retenir : clarté, connecteurs logiques, registre soutenu. Le correcteur doit comprendre ton raisonnement à la première lecture.
+`}
+]}
+];
+const COURS = COURS_1.concat(COURS_2, COURS_3);
+
 
 const CAT_STYLE = {
   H:{bg:"rgba(217,119,6,.18)",fg:"#d97706"}, I:{bg:"rgba(124,58,237,.16)",fg:"#8b5cf6"}, P:{bg:"rgba(100,116,139,.2)",fg:"#64748b"},
-  D:{bg:"rgba(37,99,235,.16)",fg:"#3b82f6"}, E:{bg:"rgba(16,185,129,.16)",fg:"#10b981"}, M:{bg:"rgba(6,182,212,.16)",fg:"#06b6d4"}, O:{bg:"rgba(236,72,153,.15)",fg:"#ec4899"}
+  D:{bg:"rgba(37,99,235,.16)",fg:"#3b82f6"}, E:{bg:"rgba(16,185,129,.16)",fg:"#10b981"}, M:{bg:"rgba(6,182,212,.16)",fg:"#06b6d4"}, O:{bg:"rgba(236,72,153,.15)",fg:"#ec4899"},
+  G:{bg:"rgba(30,64,175,.16)",fg:"#2563eb"}, A:{bg:"rgba(168,85,247,.16)",fg:"#a855f7"}, V:{bg:"rgba(34,197,94,.16)",fg:"#16a34a"}
 };
 const TIPS = [
   "Définis chaque mot du sujet avant d'écrire ton plan : c'est la première critique des jurys chaque année.",
@@ -1097,6 +2398,10 @@ const BADGES = [
   {id:"D",n:"Stratège",d:"40 bonnes réponses en défense",t:s=>((s.cat.D||{}).c||0)>=40},
   {id:"E",n:"Économiste",d:"40 bonnes réponses en économie",t:s=>((s.cat.E||{}).c||0)>=40},
   {id:"O",n:"Plume sans tache",d:"30 bonnes réponses en orthographe",t:s=>((s.cat.O||{}).c||0)>=30},
+  {id:"G",n:"Esprit de corps",d:"30 bonnes réponses sur la gendarmerie",t:s=>((s.cat.G||{}).c||0)>=30},
+  {id:"cours5",n:"Studieux",d:"Terminer 5 leçons de cours",t:s=>Object.keys(s.lessons||{}).length>=5},
+  {id:"cours25",n:"Érudit",d:"Terminer 25 leçons de cours",t:s=>Object.keys(s.lessons||{}).length>=25},
+  {id:"coursAll",n:"Bibliothèque vivante",d:"Terminer toutes les leçons",t:s=>Object.keys(s.lessons||{}).length>=COURS.reduce((a,c)=>a+c.lessons.length,0)},
   {id:"master25",n:"Maîtrise",d:"25 questions maîtrisées",t:s=>Object.values(s.q).filter(x=>x.b>=4).length>=25},
   {id:"rankLt",n:"Deux galons",d:"Atteindre Lieutenant",t:s=>s.xp>=1000},
   {id:"rankCne",n:"Capitaine",d:"Atteindre Capitaine",t:s=>s.xp>=1800},
@@ -1105,7 +2410,7 @@ const BADGES = [
 
 /* ===================== ÉTAT ET SAUVEGARDE ===================== */
 const LS_KEY = "og-univ-2027-state";
-function blankState(){ return {v:1, updatedAt:0, name:"Mathieu", theme:"auto", xp:0, days:{}, q:{}, cat:{}, tot:{answered:0,correct:0,sessions:0,perfect:0,bestCombo:0,bestStreak:0,orals:0,oralPerfect:0,cards:0,challenges:0}, sport:[], badges:{}, orals:[], logo:1, favDocs:{}}; }
+function blankState(){ return {v:1, updatedAt:0, name:"Mathieu", theme:"auto", xp:0, days:{}, q:{}, cat:{}, tot:{answered:0,correct:0,sessions:0,perfect:0,bestCombo:0,bestStreak:0,orals:0,oralPerfect:0,cards:0,challenges:0}, sport:[], badges:{}, orals:[], logo:1, favDocs:{}, lessons:{}, lastLesson:null}; }
 function hydrate(p){ const s = Object.assign(blankState(), p); s.tot = Object.assign(blankState().tot, p.tot||{}); return s; }
 let S = blankState();
 try { const raw = localStorage.getItem(LS_KEY); if(raw){ const p = JSON.parse(raw); if(p && p.v===1) S = hydrate(p); } } catch(e){}
@@ -1948,6 +3253,123 @@ async function deleteDoc(id){
   MYDOCS.splice(MYDOCS.indexOf(d),1); saveDocsLocal(); renderDocs(); renderUsage();
 }
 
+/* ===================== COURS ===================== */
+const LSN = {}; COURS.forEach((c,ci)=>c.lessons.forEach((l,li)=>{ LSN[l.id] = {l, c, ci, li}; }));
+const LSN_ORDER = COURS.flatMap(c=>c.lessons.map(l=>l.id));
+const LVL = ["","Facile","Moyen","Difficile"];
+let coursLvl = 0, coursOpen = null, curLesson = null, lessonT0 = 0;
+function mdInline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g,"<i>$1</i>"); }
+function md(src){
+  const out = []; let para = [], list = null;
+  const flushP = ()=>{ if(para.length){ out.push("<p>"+mdInline(para.join(" "))+"</p>"); para = []; } };
+  const flushL = ()=>{ if(list){ out.push("<"+list.t+">"+list.items.map(it=>"<li>"+mdInline(it.x)+(it.sub.length?"<ul>"+it.sub.map(x=>"<li>"+mdInline(x)+"</li>").join("")+"</ul>":"")+"</li>").join("")+"</"+list.t+">"); list = null; } };
+  src.replace(/\r/g,"").trim().split("\n").forEach(raw=>{
+    const ln = raw.replace(/\s+$/,"");
+    let m;
+    if(!ln.trim()){ flushP(); flushL(); return; }
+    if((m = ln.match(/^\s{2,}[-•]\s+(.*)$/)) && list && list.items.length){ list.items[list.items.length-1].sub.push(m[1]); return; }
+    if((m = ln.match(/^##\s+(.*)$/))){ flushP(); flushL(); out.push("<h3>"+mdInline(m[1])+"</h3>"); return; }
+    if((m = ln.match(/^>\s?(.*)$/))){ flushP(); flushL();
+      const t = m[1], k = t.match(/^([^:]{2,22})\s:\s(.*)$/);
+      out.push('<div class="key">'+(k?'<span class="k">'+esc(k[1])+'</span>'+mdInline(k[2]):mdInline(t))+'</div>'); return; }
+    if((m = ln.match(/^-\s+(.*)$/))){ flushP(); if(!list || list.t!=="ul"){ flushL(); list = {t:"ul", items:[]}; } list.items.push({x:m[1], sub:[]}); return; }
+    if((m = ln.match(/^\d+\.\s+(.*)$/))){ flushP(); if(!list || list.t!=="ol"){ flushL(); list = {t:"ol", items:[]}; } list.items.push({x:m[1], sub:[]}); return; }
+    flushL(); para.push(ln.trim());
+  });
+  flushP(); flushL();
+  return out.join("");
+}
+const lessonDone = id => !!(S.lessons||{})[id];
+function chapStats(c){ const n = c.lessons.length, d = c.lessons.filter(l=>lessonDone(l.id)).length; return {n, d, pct: n ? Math.round(d/n*100) : 0}; }
+function nextLessonId(){
+  if(S.lastLesson && LSN[S.lastLesson] && !lessonDone(S.lastLesson)) return S.lastLesson;
+  const start = S.lastLesson && LSN[S.lastLesson] ? LSN_ORDER.indexOf(S.lastLesson) : -1;
+  for(let k=1;k<=LSN_ORDER.length;k++){ const id = LSN_ORDER[(start+k+LSN_ORDER.length)%LSN_ORDER.length]; if(!lessonDone(id)) return id; }
+  return null;
+}
+function ring(pct, size=58, col="#fff", bg="rgba(255,255,255,.25)"){
+  const r = (size-8)/2, c = 2*Math.PI*r;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${bg}" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="${col}" font-size="${Math.round(size/4.3)}" font-weight="700">${pct}%</text></svg>`;
+}
+function chapIcon(c){ const cs = CAT_STYLE[c.cat]||CAT_STYLE.M; return `<div class="cic" style="background:${cs.bg};color:${cs.fg}">${ico(c.ic)}</div>`; }
+function lessonRow(l, nextId){
+  const done = lessonDone(l.id), nx = !done && l.id===nextId;
+  return `<button class="lsn${nx?" next":""}" data-lesson="${l.id}"><span class="lic">${ico("i-file")}</span><span class="lt"><b>${esc(l.t)}</b><span class="lmeta"><span>${ico("i-clock")}${l.min} min</span><span>${ico("i-bolt")}+${l.xp} XP</span><span class="lvl lvl${l.lvl}">${LVL[l.lvl]}</span></span></span><span class="st${done?" done":nx?" go":""}" aria-label="${done?"Terminée":"À lire"}">${ico(done?"i-check":"i-play")}</span></button>`;
+}
+function renderCours(){
+  if(!$("coursChaps")) return;
+  const total = LSN_ORDER.length, done = LSN_ORDER.filter(lessonDone).length;
+  const xpC = LSN_ORDER.filter(lessonDone).reduce((a,id)=>a+LSN[id].l.xp,0), chDone = COURS.filter(c=>chapStats(c).d===c.lessons.length).length;
+  $("coursPills").innerHTML =
+    `<div class="pill">${ico("i-book","i","color:#bfdbfe")}<div><b>${done} / ${total}</b><span>Leçons terminées</span></div></div>`+
+    `<div class="pill">${ico("i-bolt","i","color:#fde047")}<div><b>${fr(xpC)} XP</b><span>Gagnés en cours</span></div></div>`+
+    `<div class="pill">${ico("i-trophy","i","color:#fdba74")}<div><b>${chDone} / ${COURS.length}</b><span>Chapitres complets</span></div></div>`;
+  $("coursFil").innerHTML = `<span class="lbl">Difficulté</span>`+[[0,"Toutes"],[1,"Facile"],[2,"Moyen"],[3,"Difficile"]].map(([v,t])=>`<button class="dchip" data-clvl="${v}" aria-pressed="${coursLvl===v}">${t}</button>`).join("");
+  const nid = nextLessonId();
+  if(nid){
+    const {l, c} = LSN[nid], cs = chapStats(c);
+    $("coursResume").innerHTML = `<div class="resume">${ring(cs.pct)}<div class="rc"><small>${S.lastLesson?"Reprendre là où tu en étais":"Commencer par"} · ${esc(c.t)}</small><h3>${esc(l.t)}</h3><div class="rm"><span>${l.min} min</span><span>+${l.xp} XP</span><span>${LVL[l.lvl]}</span></div><button class="btn" data-lesson="${l.id}">${ico("i-play")}${S.lastLesson?"Continuer la leçon":"Commencer"}</button></div></div>`;
+  } else $("coursResume").innerHTML = `<div class="resume">${ring(100)}<div class="rc"><small>Bravo</small><h3>Tu as terminé toutes les leçons.</h3><div class="rm"><span>Relis les fiches avant chaque épreuve et entraîne-toi en quiz.</span></div></div></div>`;
+  if(coursOpen===null) coursOpen = nid ? LSN[nid].c.id : COURS[0].id;
+  $("coursChaps").innerHTML = COURS.map(c=>{
+    const ls = c.lessons.filter(l=>!coursLvl || l.lvl===coursLvl); if(!ls.length) return "";
+    const st = chapStats(c), cs = CAT_STYLE[c.cat]||CAT_STYLE.M, open = coursOpen===c.id || coursLvl>0;
+    return `<div class="chap${open?" open":""}"><button class="ch" data-chap="${c.id}" aria-expanded="${open}">${chapIcon(c)}<span class="ct"><h3>${esc(c.t)}<span class="cnt">${st.d}/${st.n} complétées</span></h3><p>${esc(c.d)}</p><span class="bar" style="display:block"><b style="width:${st.pct}%;background:${st.pct===100?"#16a34a":cs.fg}"></b></span></span><svg class="i chev"><use href="#i-chev"/></svg></button>${open?`<div class="lessons"><div class="lh">Toutes les leçons</div>${ls.map(l=>lessonRow(l, nid)).join("")}</div>`:""}</div>`;
+  }).join("");
+}
+function openLesson(id){
+  const e = LSN[id]; if(!e) return;
+  if(run) backToThemes(); if(fc) backToDecks();
+  showTab("cours");
+  curLesson = id; lessonT0 = Date.now(); S.lastLesson = id; save();
+  renderLesson();
+  $("coursList").hidden = true; $("coursLesson").hidden = false;
+  window.scrollTo({top:0});
+}
+function renderLesson(){
+  const e = LSN[curLesson]; if(!e) return;
+  const {l, c, li} = e, done = lessonDone(l.id), st = chapStats(c);
+  const nextId = LSN_ORDER[LSN_ORDER.indexOf(l.id)+1], prevId = LSN_ORDER[LSN_ORDER.indexOf(l.id)-1];
+  const hasQ = QUESTIONS.some(q=>q.cat===c.cat);
+  $("coursLesson").innerHTML = `<article class="lesson">
+    <button class="crumb" data-cback>${ico("i-prev","i","width:15px;height:15px")}Cours · ${esc(c.t)} · leçon ${li+1}/${c.lessons.length}</button>
+    <h1>${esc(l.t)}</h1>
+    <div class="lmeta"><span>${ico("i-clock")}${l.min} min</span><span>${ico("i-bolt")}+${l.xp} XP</span><span class="lvl lvl${l.lvl}">${LVL[l.lvl]}</span>${done?`<span class="ldone">${ico("i-checkc")}Terminée</span>`:""}</div>
+    <div class="lprog" title="Progression du chapitre"><b style="width:${st.pct}%"></b></div>
+    <div class="lbody">${md(l.b)}</div>
+    <div class="lnav">
+      ${done?`<span class="ldone">${ico("i-checkc")}Leçon terminée</span>`:`<button class="btn amber" data-ldone="${l.id}">${ico("i-check")}J'ai terminé cette leçon · +${l.xp} XP</button>`}
+      ${hasQ?`<button class="btn ghost" data-lquiz="${c.cat}">${ico("i-quiz")}Quiz ${esc(CATS[c.cat])}</button>`:""}
+      ${hasQ?`<button class="btn ghost" data-lcards="${c.cat}">${ico("i-cards")}Flashcards</button>`:""}
+      <span class="sp"></span>
+      ${prevId?`<button class="btn ghost" data-lesson="${prevId}" aria-label="Leçon précédente">${ico("i-prev")}</button>`:""}
+      ${nextId?`<button class="btn" data-lesson="${nextId}">Leçon suivante${ico("i-next")}</button>`:`<button class="btn" data-cback>Retour aux cours</button>`}
+    </div></article>`;
+}
+function completeLesson(id){
+  const e = LSN[id]; if(!e || lessonDone(id)) return;
+  trackTime();
+  if(!S.lessons) S.lessons = {};
+  S.lessons[id] = dayKey();
+  const d = today(); d.act = (d.act||0)+1; d.lessons = (d.lessons||0)+1;
+  d.sec = (d.sec||0) + Math.min(e.l.min*60*2, Math.max(0, Math.round((Date.now()-lessonT0)/1000)));
+  addXP(e.l.xp);
+  const st = chapStats(e.c);
+  toast({title: st.d===st.n ? "Chapitre terminé !" : "Leçon terminée", msg: e.l.t, xp:e.l.xp, type: st.d===st.n ? "warning" : undefined});
+  afterAction(); renderLesson();
+  if(st.d===st.n) try{ const el = $("coursLesson").querySelector(".ldone"); if(el) confetti(el, 28); }catch(err){}
+}
+function closeLesson(){ curLesson = null; $("coursLesson").hidden = true; $("coursList").hidden = false; renderCours(); window.scrollTo({top:0}); }
+document.addEventListener("click", e=>{
+  const ls = e.target.closest("[data-lesson]"); if(ls){ openLesson(ls.dataset.lesson); return; }
+  const ch = e.target.closest("[data-chap]"); if(ch){ coursOpen = coursOpen===ch.dataset.chap ? "" : ch.dataset.chap; renderCours(); return; }
+  const lv = e.target.closest("[data-clvl]"); if(lv){ coursLvl = +lv.dataset.clvl; renderCours(); return; }
+  const dn = e.target.closest("[data-ldone]"); if(dn){ completeLesson(dn.dataset.ldone); return; }
+  const lq = e.target.closest("[data-lquiz]"); if(lq){ startQuiz(lq.dataset.lquiz); return; }
+  const lc = e.target.closest("[data-lcards]"); if(lc){ startCards(lc.dataset.lcards); return; }
+  const cb = e.target.closest("[data-cback]"); if(cb){ closeLesson(); return; }
+});
+
 /* ===================== LECTEUR INTÉGRÉ ===================== */
 let TEXTS = null, RD = null, rdMarks = [], rdCur = -1, rdTimer = 0, rdLast = null;
 function loadTexts(){
@@ -2093,7 +3515,7 @@ function renderBadges(){
 }
 
 /* ===================== NAVIGATION ===================== */
-const VIEWS = ["home","quiz","cards","oral","sport","docs","profile"];
+const VIEWS = ["home","quiz","cours","cards","oral","sport","docs","profile"];
 function showTab(t){
   all("[data-tab]").forEach(b=>{ if(b.closest(".sheet")) return; if(b.dataset.tab===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   VIEWS.forEach(v=>{ $("view-"+v).hidden = v!==t; });
@@ -2103,12 +3525,12 @@ function showTab(t){
 function go(a){
   if(a==="quick") startQuiz("mix"); else if(a==="review") startQuiz("review"); else if(a==="cards") startCards("mix"); else showTab(a);
 }
-function renderAll(){ renderLogos(); renderProfile(); renderHome(); renderQuizSetup(); renderOral(); renderSportHist(); renderBadges(); renderDocs(); }
+function renderAll(){ renderLogos(); renderProfile(); renderHome(); renderQuizSetup(); renderCours(); renderOral(); renderSportHist(); renderBadges(); renderDocs(); }
 
 document.addEventListener("click", e=>{
   const g = e.target.closest("[data-go]"); if(g){ $("plusSheet").hidden = true; go(g.dataset.go); return; }
   const dq = e.target.closest("[data-dq]"); if(dq){ startQuiz(dq.dataset.dq, {daily:true}); return; }
-  const tab = e.target.closest("[data-tab]"); if(tab){ if(run) backToThemes(); if(fc) backToDecks(); showTab(tab.dataset.tab); return; }
+  const tab = e.target.closest("[data-tab]"); if(tab){ if(run) backToThemes(); if(fc) backToDecks(); if(tab.dataset.tab==="cours" && curLesson) closeLesson(); showTab(tab.dataset.tab); return; }
   const qt = e.target.closest("[data-quiz]"); if(qt){ startQuiz(qt.dataset.quiz); return; }
   const ft = e.target.closest("[data-fc]"); if(ft){ startCards(ft.dataset.fc); return; }
   const th = e.target.closest("[data-theme-set]"); if(th){ S.theme = th.dataset.themeSet; applyTheme(); save(); return; }
