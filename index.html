@@ -514,6 +514,64 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .lnav .sp{flex:1}
 .ldone{display:inline-flex;align-items:center;gap:8px;color:#16a34a;font-weight:700;font-size:14px}
 @media (max-width:700px){.lesson{padding:20px 18px 24px}.lesson h1{font-size:21.5px}.lbody{font-size:15.5px}.resume{flex-direction:column;align-items:flex-start;padding:20px}.chap>button.ch{padding:16px}.lessons{padding:0 10px 14px}.lnav .sp{display:none}}
+/* Schémas et vidéos des fiches */
+.fig{margin:24px 0;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card-2)}
+.fig .ft{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue-2);margin-bottom:14px}
+.fig .node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;line-height:1.4}
+.fig .node b{display:block;font-size:14.5px}
+.fig .node small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.fig .node.acc{border-color:#2563eb;background:rgba(37,99,235,.08)}
+.fig .node.hl{border-color:#16a34a;background:rgba(22,163,74,.08)}
+.fig .chain{display:flex;flex-direction:column;gap:8px}
+.fig .ch-t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);text-align:center}
+.fig .arw{display:flex;flex-direction:column;align-items:center;color:var(--dim);font-size:12px;line-height:1;margin:-2px 0}
+.fig .arw::before{content:"";width:2px;height:14px;background:var(--dim);opacity:.6}
+.fig .arw::after{content:"";border:6px solid transparent;border-top-color:var(--dim);opacity:.8}
+.fig .arw span{order:1;margin-top:3px;font-style:italic}
+.fig .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.fig .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fig .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fig .nav2{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.fig .nav2 .sw{font-size:22px;color:var(--blue-2);text-align:center;line-height:1}
+.fig .nav2 .sw small{display:block;font-size:11px;color:var(--dim)}
+.fig .rel{margin:10px 0 0;padding-left:20px;font-size:14px}
+.fig .fnote,.vids .fnote{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+.tl{position:relative;padding-left:24px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),#16a34a)}
+.tl .ev{position:relative;display:grid;grid-template-columns:150px 1fr;gap:12px;padding:6px 0;font-size:14.5px;line-height:1.45}
+.tl .ev::before{content:"";position:absolute;left:-22px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
+.tl .y{font-weight:800;color:var(--blue-2)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pyr>div{width:var(--w);min-width:min(100%,220px);border-radius:10px;padding:9px 12px;text-align:center;color:#fff;line-height:1.35}
+.pyr b{display:block;font-size:14px}.pyr small{display:block;font-size:12px;opacity:.92}
+.pyr .p1{background:#1e3a8a}.pyr .p2{background:#1d4ed8}.pyr .p3{background:#2563eb}.pyr .p4{background:#3b82f6}.pyr .p5{background:#60a5fa;color:#0b1f4d}
+.pyr .r1{background:#dc2626}.pyr .r2{background:#ea580c}.pyr .r3{background:#ca8a04}.pyr .r4{background:#16a34a}
+.grades{display:grid;gap:6px}
+.grades .gr-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-top:6px}
+.grades .gr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.grades .gr b{min-width:190px}
+.grades .gr small{color:var(--muted);font-size:12px}
+.grades .so b{min-width:0;font-weight:600}
+.galons{display:inline-flex;flex-direction:column;gap:3px;padding:5px 7px;background:#0f172a;border-radius:5px}
+.galons i{display:block;width:34px;height:3px;border-radius:2px;background:#e2e8f0}
+.galons i.or{background:#fbbf24}
+.stars{color:#f59e0b;letter-spacing:2px;font-size:15px}
+.vids{margin:26px 0 4px}
+.vids h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 12px}
+.vcard{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:var(--card-2);color:var(--ink);text-decoration:none}
+a.vcard:hover{border-color:var(--blue)}
+.vth{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#1e3a8a,#0f172a);border:0;padding:0;cursor:pointer;width:100%}
+.vth img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:0;display:grid;place-items:center}
+.vplay .i{width:44px;height:44px;color:#fff;background:rgba(220,38,38,.92);border-radius:12px;padding:10px}
+.vin{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vin b{font-size:14.5px;line-height:1.35}
+.vin span{font-size:12.5px;color:var(--dim)}
+.vin a,.vin .vlk{font-size:13px;font-weight:700;color:var(--blue-2);display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.vframe{grid-column:1/-1;aspect-ratio:16/9;width:100%;border-radius:10px;overflow:hidden;background:#000}
+.vcard:has(.vframe){grid-template-columns:1fr}
+.vframe iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:700px){.fig{padding:14px 12px}.fig .cols,.fig .g2{grid-template-columns:1fr}.fig .g3{grid-template-columns:1fr 1fr}.tl .ev{grid-template-columns:1fr;gap:0}.grades .gr b{min-width:0;width:100%}.vcard{grid-template-columns:1fr}.fig .nav2{grid-template-columns:1fr}.fig .nav2 .sw{display:flex;align-items:center;justify-content:center;gap:6px}.fig .nav2 .sw small{display:inline}}
 /* Lecteur de documents intégré */
 .readbg{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:70;display:flex;justify-content:center;align-items:stretch;padding:24px}
 .reader{background:var(--card);border-radius:18px;width:100%;max-width:920px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rdin .22s ease-out}
@@ -1302,6 +1360,9 @@ La gendarmerie nationale est **une force armée instituée pour veiller à l'ex�
 - **Missions militaires** : prévôté auprès des armées en opération, défense opérationnelle du territoire, protection des installations sensibles.
 - **Assistance et secours** aux personnes, en montagne, en mer, lors des catastrophes.
 
+
+[[schema:gend-missions]]
+
 ## Quelques repères chiffrés
 - Une zone de compétence qui couvre **environ 95 % du territoire** et **un peu plus de la moitié de la population**. En juillet 2025, cela représentait 33 337 communes, 34,7 millions d'habitants et 3 109 brigades.
 - Environ **141 000 personnels**, civils et militaires, d'active et de réserve (rapport de l'Inspection générale publié en 2025).
@@ -1312,6 +1373,8 @@ La gendarmerie nationale est **une force armée instituée pour veiller à l'ex�
 `},
 {id:"g2", t:"De la maréchaussée à la gendarmerie d'aujourd'hui", min:10, lvl:1, xp:50, b:`
 La gendarmerie revendique **plus de sept siècles d'histoire**. Connaître ses grandes étapes te permet de montrer au jury que tu comprends d'où vient sa culture militaire.
+
+[[schema:gend-frise]]
 
 ## Les origines : la maréchaussée
 - Au Moyen Âge, les **prévôts des maréchaux** sont chargés de la police des gens de guerre, puis de la sécurité des routes et des campagnes.
@@ -1358,6 +1421,8 @@ Les symboles comptent dans une institution militaire : ils rappellent les valeur
 `},
 {id:"g4", t:"Comment la gendarmerie est organisée", min:15, lvl:2, xp:100, b:`
 Le jury attend d'un futur officier qu'il sache situer chaque unité dans la chaîne de commandement.
+
+[[schema:gend-orga]]
 
 ## Le niveau central
 - **La direction générale (DGGN)**, à Issy-les-Moulineaux, dirigée par un général d'armée.
@@ -1423,6 +1488,8 @@ Connaître les grades est indispensable : c'est la base de la vie militaire, et 
 ## Les sous-officiers
 Gendarme (maréchal des logis), maréchal des logis-chef, adjudant, adjudant-chef, major.
 
+[[schema:grades]]
+
 ## Les particularités de la gendarmerie
 - On dit **chef d'escadron** et non commandant, car le grade vient de la cavalerie. On s'adresse pourtant à lui en disant « mon commandant ».
 - On s'adresse à un officier par « mon » suivi du grade : « mon lieutenant », « mon capitaine », « mon colonel », « mon général ».
@@ -1467,6 +1534,8 @@ Le concours ne recrute pas seulement des têtes bien faites : il recrute des che
 - En mai 1958, la crise algérienne fait tomber la IVe République. Le général de Gaulle est rappelé au pouvoir.
 - La nouvelle Constitution est approuvée par **référendum le 28 septembre 1958** et promulguée le **4 octobre 1958**.
 - Elle veut corriger l'instabilité de la IVe République en renforçant l'exécutif : c'est le **parlementarisme rationalisé**.
+
+[[schema:institutions]]
 
 ## Les grands principes (article 1er)
 La France est une **République indivisible, laïque, démocratique et sociale**. Elle assure l'égalité devant la loi de tous les citoyens sans distinction d'origine, de race ou de religion. Son organisation est décentralisée.
@@ -1544,6 +1613,8 @@ Le Parlement **vote la loi, contrôle l'action du Gouvernement et évalue les po
 3. Navette jusqu'à un texte identique. En cas de désaccord, une **commission mixte paritaire** peut être réunie, puis l'Assemblée peut statuer définitivement.
 4. Contrôle éventuel du **Conseil constitutionnel**, puis **promulgation** par le Président dans les quinze jours.
 
+[[schema:loi]]
+
 ## Défense et Parlement
 **Article 35** : la déclaration de guerre est autorisée par le Parlement. Le Gouvernement informe le Parlement d'une intervention armée à l'étranger dans les trois jours. Au-delà de **quatre mois**, la prolongation doit être autorisée par le Parlement.
 
@@ -1552,6 +1623,8 @@ Le Parlement **vote la loi, contrôle l'action du Gouvernement et évalue les po
 {id:"p5", t:"Le Conseil constitutionnel et la hiérarchie des normes", min:10, lvl:2, xp:100, b:`
 ## La hiérarchie des normes
 Une norme inférieure doit respecter les normes supérieures. De haut en bas : **Constitution et bloc de constitutionnalité**, **traités et droit de l'Union européenne**, **lois**, **règlements** (décrets, arrêtés), puis actes administratifs individuels.
+
+[[schema:normes]]
 
 ## Le Conseil constitutionnel
 - **Neuf membres** nommés pour **neuf ans**, renouvelés par tiers tous les trois ans : trois par le Président de la République, trois par le président de l'Assemblée nationale, trois par le président du Sénat. Les anciens présidents de la République en sont membres de droit.
@@ -1570,6 +1643,8 @@ En **1971**, la décision « Liberté d'association » reconnaît la valeur cons
 - **Ordre judiciaire** : litiges entre personnes privées et infractions pénales. Au sommet : la **Cour de cassation**.
 - **Ordre administratif** : litiges avec l'administration. Au sommet : le **Conseil d'État**, qui conseille aussi le Gouvernement.
 - **Article 66** : l'autorité judiciaire est **gardienne de la liberté individuelle**.
+
+[[schema:juridictions]]
 
 ## Les juridictions pénales
 Tribunal de police (contraventions), tribunal correctionnel (délits), cour d'assises et cour criminelle départementale (crimes). Le **procureur de la République** dirige la police judiciaire et décide des poursuites.
@@ -1628,6 +1703,9 @@ Il vote les **lois de programmation militaire** et le budget, autorise la décla
 - Le **préfet de zone de défense et de sécurité** coordonne la gestion des crises majeures.
 - Le **préfet de département** dirige l'action de l'État et la sécurité publique.
 
+
+[[schema:defense-acteurs]]
+
 > À retenir : Président (chef des armées), Premier ministre (responsable de la défense nationale, appuyé par le SGDSN), ministres des Armées et de l'Intérieur, CEMA, Parlement, préfets.
 `},
 {id:"d3", t:"Les fonctions stratégiques et la dissuasion", min:12, lvl:2, xp:100, b:`
@@ -1639,6 +1717,8 @@ La stratégie française s'organise autour de grandes fonctions. Depuis la Revue
 4. **Prévention** : agir en amont des crises.
 5. **Intervention** : engager les forces, seules ou en coalition.
 6. **Influence** : défendre nos intérêts dans la compétition informationnelle, diplomatique et économique.
+
+[[schema:fonctions]]
 
 ## La dissuasion nucléaire
 - Elle vise à protéger les **intérêts vitaux** de la France contre toute agression étatique.
@@ -1685,6 +1765,8 @@ Montre que tu suis l'actualité : cite la RNS 2025, l'actualisation de la LPM et
 - La **Boussole stratégique (2022)** fixe les ambitions de l'Union.
 - Des outils financent l'industrie de défense européenne et les achats en commun.
 
+[[schema:alliances]]
+
 ## La position française
 La France défend une **autonomie stratégique européenne** complémentaire de l'OTAN. Elle est la seule puissance nucléaire de l'Union et membre permanent du Conseil de sécurité de l'ONU.
 
@@ -1709,6 +1791,8 @@ La France défend une **autonomie stratégique européenne** complémentaire de 
 - **Plan Vigipirate** : vigilance, prévention et protection face au terrorisme.
 - **Opération Sentinelle** : déploiement des armées sur le territoire depuis 2015.
 - Gestion des grands événements : les Jeux de Paris 2024 ont mobilisé massivement police et gendarmerie.
+
+[[schema:securite]]
 
 ## Le regard du futur officier
 Le jury attend une analyse équilibrée : protéger la population **sans sacrifier les libertés**. Cite le contrôle du juge, de la CNIL et du Défenseur des droits.
@@ -1939,6 +2023,8 @@ Un modèle apprend à partir de très nombreux exemples. Il ne « comprend » pa
   - **risque limité** : obligations de transparence (indiquer qu'on parle à une machine, signaler les contenus générés) ;
   - **risque minimal** : pas d'obligation particulière.
 
+[[schema:ia-risques]]
+
 ## Un calendrier progressif
 - **2 février 2025** : les pratiques interdites s'appliquent.
 - **2 août 2025** : règles pour les modèles d'IA à usage général.
@@ -1999,6 +2085,8 @@ Un modèle apprend à partir de très nombreux exemples. Il ne « comprend » pa
 - **2015** : **accord de Paris** (COP21) : contenir le réchauffement **nettement en dessous de 2 °C** et poursuivre l'effort pour le limiter à **1,5 °C**. Chaque État présente ses engagements nationaux.
 - **2023** : la COP28 de Dubaï appelle pour la première fois à une transition hors des énergies fossiles.
 - **2025** : la **COP30 de Belém** (Brésil, 10 au 22 novembre) aboutit à un accord a minima : l'objectif de 1,5 °C est réaffirmé et le financement de l'adaptation doit être triplé, mais le texte ne mentionne pas explicitement la sortie des énergies fossiles.
+
+[[schema:climat]]
 
 ## Les débats
 - Responsabilité historique des pays du Nord et besoins de financement des pays du Sud.
@@ -2082,6 +2170,8 @@ Sujet 2025 : « Doit-on encore croire au mérite ? »
 - Les parties sont **équilibrées**.
 - Chaque sous-partie contient **un argument et un exemple précis**.
 
+[[schema:dissert]]
+
 ## Le plan détaillé au brouillon
 Rédige au brouillon les titres de parties sous forme de phrases, la liste des exemples et les transitions. N'écris jamais la copie entière au brouillon : tu manquerais de temps.
 
@@ -2143,6 +2233,8 @@ La note de synthèse consiste à présenter de façon **objective, ordonnée et 
 5. **Rédige** directement au propre si tu es à l'aise, sinon l'introduction au brouillon.
 6. **Compte tes mots** et coupe ce qui est redondant.
 
+[[schema:synthese]]
+
 ## Ce qui fait perdre des points
 Paraphraser les documents un par un, oublier un document, dépasser le nombre de mots, donner son avis.
 
@@ -2154,6 +2246,8 @@ Paraphraser les documents un par un, oublier un document, dépasser le nombre de
 {id:"o1", t:"L'oral d'aptitude : l'exposé et l'entretien", min:12, lvl:2, xp:100, b:`
 ## Le déroulement
 Tu tires un sujet, tu disposes d'un temps de préparation, puis tu présentes un **exposé d'environ dix minutes** avant un échange avec le jury. Le simulateur d'oral de l'application reproduit ce format.
+
+[[schema:oral]]
 
 ## Pendant la préparation
 1. Analyse le sujet comme à l'écrit : définitions, enjeux, problématique.
@@ -2340,6 +2434,188 @@ Ils montrent ton raisonnement :
 ]}
 ];
 const COURS = COURS_1.concat(COURS_2, COURS_3);
+
+/* Schémas originaux en HTML (responsives), insérés dans les fiches par [[schema:clé]] */
+const _tl = evs => `<div class="tl">${evs.map(([y,t])=>`<div class="ev"><span class="y">${y}</span><span class="tx">${t}</span></div>`).join("")}</div>`;
+const _n = (t, s="", c="") => `<div class="node${c?" "+c:""}"><b>${t}</b>${s?`<small>${s}</small>`:""}</div>`;
+const _ar = (l="") => `<div class="arw">${l?`<span>${l}</span>`:""}</div>`;
+const _galons = (n, alt=false) => `<span class="galons" aria-label="${n} galons">${Array.from({length:n},(_,i)=>`<i class="${alt && i%2===1 ? "or" : ""}"></i>`).join("")}</span>`;
+const _stars = n => `<span class="stars" aria-label="${n} étoiles">${"★".repeat(n)}</span>`;
+
+const SCHEMAS = {
+"gend-missions": {t:"Les quatre grandes missions de la gendarmerie", h:`<div class="g2">
+  ${_n("Police administrative","Prévenir, surveiller, sécuriser les routes, maintenir l'ordre public","acc")}
+  ${_n("Police judiciaire","Constater les infractions, enquêter, interpeller sous l'autorité des magistrats","acc")}
+  ${_n("Missions militaires","Prévôté, défense opérationnelle du territoire, sites sensibles","acc")}
+  ${_n("Assistance et secours","Montagne, mer, catastrophes, aide aux personnes","acc")}</div>`},
+
+"gend-frise": {t:"Frise : de la maréchaussée à la gendarmerie d'aujourd'hui", h:_tl([
+  ["1720","Réforme de la maréchaussée : des brigades réparties le long des routes"],
+  ["16 février 1791","La maréchaussée devient la gendarmerie nationale"],
+  ["17 avril 1798","Loi du 28 germinal an VI : première grande loi d'organisation"],
+  ["20 mai 1903","Décret organique sur le service de la gendarmerie"],
+  ["1921","Création des pelotons mobiles, ancêtres de la gendarmerie mobile"],
+  ["1974","Création du GIGN"],
+  ["2002","Emploi sous l'autorité du ministre de l'Intérieur pour la sécurité intérieure"],
+  ["3 août 2009","Rattachement au ministère de l'Intérieur, statut militaire conservé"],
+  ["23 mars 2018","Le lieutenant-colonel Arnaud Beltrame meurt après l'attaque de Trèbes"],
+  ["1er septembre 2025","Création de l'Unité nationale de police judiciaire"]])},
+
+"gend-orga": {t:"Organisation de la gendarmerie", h:`<div class="cols">
+  <div class="chain"><div class="ch-t">La chaîne territoriale</div>
+    ${_n("Direction générale (DGGN)","Issy-les-Moulineaux · un général d'armée","acc")}${_ar()}
+    ${_n("Région de gendarmerie","Coordination régionale, lien avec la zone de défense")}${_ar()}
+    ${_n("Groupement","Un par département")}${_ar()}
+    ${_n("Compagnie","Souvent à l'échelle d'un arrondissement")}${_ar()}
+    ${_n("Brigade","Brigade territoriale autonome ou communauté de brigades (COB)","hl")}</div>
+  <div class="chain"><div class="ch-t">À côté de la chaîne territoriale</div>
+    ${_n("Unités d'appui départementales","PSIG, brigades et sections de recherches, sécurité routière")}
+    ${_n("Gendarmerie mobile","Escadrons de maintien et de rétablissement de l'ordre")}
+    ${_n("Formations spécialisées","Garde républicaine, gendarmeries maritime, de l'air, des transports aériens, de l'armement, sécurité des armements nucléaires")}
+    ${_n("Unités nationales","GIGN, pôle judiciaire (IRCGN), offices centraux, UNPJ, cyber")}</div></div>`},
+
+"grades": {t:"Les grades de la gendarmerie (galons de la gendarmerie départementale)", h:`<div class="grades">
+  <div class="gr-h">Officiers généraux</div>
+  <div class="gr"><b>Général d'armée</b>${_stars(5)}</div>
+  <div class="gr"><b>Général de corps d'armée</b>${_stars(4)}</div>
+  <div class="gr"><b>Général de division</b>${_stars(3)}</div>
+  <div class="gr"><b>Général de brigade</b>${_stars(2)}</div>
+  <div class="gr-h">Officiers supérieurs</div>
+  <div class="gr"><b>Colonel</b>${_galons(5)}</div>
+  <div class="gr"><b>Lieutenant-colonel</b>${_galons(5,true)}<small>dont deux d'un autre métal</small></div>
+  <div class="gr"><b>Chef d'escadron</b>${_galons(4)}<small>« mon commandant »</small></div>
+  <div class="gr-h">Officiers subalternes</div>
+  <div class="gr"><b>Capitaine</b>${_galons(3)}</div>
+  <div class="gr"><b>Lieutenant</b>${_galons(2)}</div>
+  <div class="gr"><b>Sous-lieutenant</b>${_galons(1)}</div>
+  <div class="gr-h">Sous-officiers</div>
+  <div class="gr so"><b>Major · Adjudant-chef · Adjudant · Maréchal des logis-chef · Gendarme</b></div></div>`},
+
+"institutions": {t:"Les pouvoirs sous la Ve République", h:`<div class="chain">
+  ${_n("Les citoyens","Élisent le président de la République et les députés au suffrage universel direct","acc")}${_ar()}
+  <div class="cols">
+    <div class="chain"><div class="ch-t">Exécutif</div>${_n("Président de la République","5 ans · chef des armées · arbitre")}${_ar("nomme")}${_n("Premier ministre et Gouvernement","Conduisent la politique de la Nation")}</div>
+    <div class="chain"><div class="ch-t">Législatif : le Parlement</div>${_n("Assemblée nationale","577 députés · 5 ans")}${_n("Sénat","348 sénateurs · 6 ans · suffrage indirect")}</div>
+  </div>
+  <ul class="rel"><li>Le Gouvernement est responsable devant l'Assemblée nationale : motion de censure (article 49).</li><li>Le Président peut dissoudre l'Assemblée nationale (article 12).</li><li>Le Conseil constitutionnel contrôle la conformité des lois à la Constitution.</li></ul></div>`},
+
+"loi": {t:"Le parcours d'une loi", h:`<div class="chain">
+  ${_n("1. Dépôt du texte","Projet de loi (Gouvernement, après avis du Conseil d'État) ou proposition de loi (parlementaire)","acc")}${_ar()}
+  ${_n("2. Examen en commission","Les députés ou sénateurs amendent le texte")}${_ar()}
+  <div class="nav2">${_n("Assemblée nationale","Débat et vote en séance")}<span class="sw">⇄<small>navette</small></span>${_n("Sénat","Débat et vote en séance")}</div>${_ar("jusqu'à un texte identique")}
+  ${_n("3. En cas de désaccord","Commission mixte paritaire (7 députés, 7 sénateurs), puis dernier mot possible pour l'Assemblée")}${_ar()}
+  ${_n("4. Contrôle éventuel","Saisine du Conseil constitutionnel avant promulgation")}${_ar()}
+  ${_n("5. Promulgation","Par le président de la République dans les 15 jours, puis publication au Journal officiel","hl")}</div>`},
+
+"normes": {t:"La hiérarchie des normes", h:`<div class="pyr">
+  <div style="--w:42%" class="p1"><b>Bloc de constitutionnalité</b><small>Constitution, DDHC 1789, préambule de 1946, Charte de l'environnement</small></div>
+  <div style="--w:56%" class="p2"><b>Traités et droit de l'Union européenne</b></div>
+  <div style="--w:70%" class="p3"><b>Lois</b><small>et ordonnances ratifiées</small></div>
+  <div style="--w:84%" class="p4"><b>Règlements</b><small>décrets, arrêtés</small></div>
+  <div style="--w:100%" class="p5"><b>Actes administratifs</b><small>circulaires, décisions individuelles</small></div></div>
+  <p class="fnote">Chaque norme doit respecter celles qui sont au-dessus d'elle. Le Conseil constitutionnel contrôle les lois, le juge administratif contrôle les règlements.</p>`},
+
+"juridictions": {t:"Les deux ordres de juridiction", h:`<div class="cols">
+  <div class="chain"><div class="ch-t">Ordre judiciaire</div>
+    ${_n("Cour de cassation","Juge le droit, pas les faits","acc")}${_ar()}
+    ${_n("Cours d'appel","Rejugent l'affaire en fait et en droit")}${_ar()}
+    ${_n("Premier degré","Civil : tribunal judiciaire, prud'hommes, tribunal de commerce… Pénal : tribunal de police (contraventions), tribunal correctionnel (délits), cour d'assises et cour criminelle départementale (crimes)")}</div>
+  <div class="chain"><div class="ch-t">Ordre administratif</div>
+    ${_n("Conseil d'État","Juge suprême de l'administration et conseiller du Gouvernement","acc")}${_ar()}
+    ${_n("Cours administratives d'appel")}${_ar()}
+    ${_n("Tribunaux administratifs","Litiges avec l'administration")}</div></div>
+  <p class="fnote">Le Tribunal des conflits tranche les conflits de compétence entre les deux ordres. Le Conseil constitutionnel n'appartient à aucun des deux : il contrôle la loi.</p>`},
+
+"defense-acteurs": {t:"Qui décide en matière de défense et de sécurité ?", h:`<div class="chain">
+  ${_n("Président de la République","Chef des armées (art. 15) · préside le Conseil de défense et de sécurité nationale · décide de la dissuasion","acc")}${_ar()}
+  ${_n("Premier ministre","Responsable de la défense nationale (art. 21) · appuyé par le SGDSN")}${_ar()}
+  <div class="cols">
+    <div class="chain">${_n("Ministre des Armées","Préparation et emploi des forces")}${_ar()}${_n("Chef d'état-major des armées","Commande les opérations : Terre, Marine, Air et Espace")}</div>
+    <div class="chain">${_n("Ministre de l'Intérieur","Sécurité intérieure, ordre public, sécurité civile")}${_ar()}${_n("Police, gendarmerie, sécurité civile","Avec les préfets de zone et de département")}</div>
+  </div>
+  ${_n("Parlement","Vote la loi de programmation militaire et le budget · autorise la prolongation des interventions au-delà de 4 mois (art. 35)","hl")}</div>`},
+
+"fonctions": {t:"Les six fonctions stratégiques", h:`<div class="g3">
+  ${_n("Connaissance et anticipation","Renseignement, veille, prospective")}
+  ${_n("Dissuasion","Clé de voûte, protège les intérêts vitaux","acc")}
+  ${_n("Protection et résilience","Population et territoire")}
+  ${_n("Prévention","Agir en amont des crises")}
+  ${_n("Intervention","Engager les forces, seules ou en coalition")}
+  ${_n("Influence","Ajoutée en 2022 : informationnelle, diplomatique, économique","hl")}</div>`},
+
+"alliances": {t:"Frise : la France, l'OTAN et l'Europe de la défense", h:_tl([
+  ["1949","Traité de Washington : naissance de l'OTAN et de l'article 5"],
+  ["1966","La France quitte le commandement intégré de l'OTAN"],
+  ["2001","Premier et seul recours à l'article 5, après le 11 septembre"],
+  ["2009","Retour de la France dans le commandement intégré"],
+  ["Novembre 2015","La France invoque l'article 42-7 du traité sur l'Union européenne"],
+  ["2022","Invasion de l'Ukraine ; Boussole stratégique de l'Union européenne"],
+  ["2023-2024","La Finlande puis la Suède rejoignent l'OTAN"],
+  ["Juin 2025","Sommet de La Haye : objectif de 5 % du PIB d'ici 2035"]])},
+
+"securite": {t:"La sécurité intérieure en un coup d'œil", h:`<div class="g3">
+  <div class="node acc"><b>Les acteurs</b><small>Police nationale · gendarmerie nationale · polices municipales · sécurité privée · renseignement · sécurité civile</small></div>
+  <div class="node acc"><b>Les dispositifs</b><small>Plan Vigipirate · opération Sentinelle · plans de gestion des grands événements</small></div>
+  <div class="node hl"><b>Les garde-fous</b><small>Juge judiciaire (art. 66) · Conseil constitutionnel · Conseil d'État · CNIL · Défenseur des droits</small></div></div>`},
+
+"ia-risques": {t:"Le règlement européen sur l'IA : une approche par les risques", h:`<div class="pyr">
+  <div style="--w:40%" class="r1"><b>Risque inacceptable</b><small>Interdit : notation sociale, manipulation</small></div>
+  <div style="--w:60%" class="r2"><b>Haut risque</b><small>Obligations strictes : recrutement, crédit, justice, biométrie</small></div>
+  <div style="--w:80%" class="r3"><b>Risque limité</b><small>Transparence : signaler l'IA et les contenus générés</small></div>
+  <div style="--w:100%" class="r4"><b>Risque minimal</b><small>Pas d'obligation particulière</small></div></div>`},
+
+"climat": {t:"Frise : la diplomatie climatique", h:_tl([
+  ["1988","Création du GIEC"],
+  ["1992","Sommet de la Terre de Rio : convention-cadre sur les changements climatiques"],
+  ["1997","Protocole de Kyoto : premiers objectifs chiffrés"],
+  ["2015","Accord de Paris (COP21) : nettement sous 2 °C, viser 1,5 °C"],
+  ["2023","COP28 de Dubaï : appel à une transition hors des énergies fossiles"],
+  ["Novembre 2025","COP30 de Belém : accord a minima"]])},
+
+"dissert": {t:"La structure d'une dissertation", h:`<div class="chain">
+  ${_n("Introduction","Accroche → définitions → enjeux → problématique → annonce du plan","acc")}${_ar()}
+  <div class="cols">${_n("I. Première partie","A. Argument + exemple · B. Argument + exemple")}${_n("II. Deuxième partie","A. Argument + exemple · B. Argument + exemple")}</div>
+  <div class="arw"><span>transition entre les parties</span></div>
+  ${_n("Conclusion","Réponse nette à la problématique → ouverture pertinente","hl")}</div>`},
+
+"synthese": {t:"La méthode de la note de synthèse", h:_tl([
+  ["Étape 1","Lire le sujet, puis survoler les documents (titres, sources, dates)"],
+  ["Étape 2","Lire chaque document et noter ses idées dans un tableau idées × documents"],
+  ["Étape 3","Regrouper les idées par thèmes : ce sont les sous-parties"],
+  ["Étape 4","Construire un plan en deux parties et une problématique simple"],
+  ["Étape 5","Rédiger environ 600 mots, sans avis personnel, en citant les documents"],
+  ["Étape 6","Compter les mots, couper le superflu, relire"]])},
+
+"oral": {t:"Le déroulé de l'oral d'aptitude", h:_tl([
+  ["Entrée","Saluer le jury, attendre d'être invité à s'asseoir"],
+  ["Tirage","Choisir son sujet"],
+  ["Préparation","Définitions, problématique, plan en deux parties, mots-clés seulement"],
+  ["Exposé","Environ dix minutes, en regardant tout le jury"],
+  ["Questions","Écouter, réfléchir deux secondes, répondre et prendre position"],
+  ["Sortie","Remercier le jury, sortir calmement"]])}
+};
+
+/* Vidéos YouTube vérifiées (titre et chaîne contrôlés le 27/11/2026, intégration autorisée) */
+const VIDEOS = {
+  g1:[["CX638ncHU04","Vidéo de présentation de la gendarmerie nationale","CIR Gend 31 Recrutement"]],
+  g2:[["0X9WAeRHaX8","Salle 1 : les origines médiévales de la gendarmerie","Musée de la gendarmerie nationale"],["FAl4ZhicEcE","50 ans du GIGN","Ministère de l'Intérieur"]],
+  g5:[["K-TgYM1nS6E","EOGN : 4 élèves-officiers, 4 profils, une école","Gendarmerie nationale"]],
+  g7:[["lwcKh0E3MAE","Devenir officier de gendarmerie : une quête de sens au service des autres","Académie militaire de la Gendarmerie nationale"],["eHP91P5fU5c","Les futurs officiers de gendarmerie : exercice EGIDE 2024","Académie militaire de la Gendarmerie nationale"]],
+  p1:[["4ge_NtiXI-o","La Constitution de la Ve République en moins de 2 minutes","Vie publique"],["tL6dFx_p6hA","Révision constitutionnelle : comment ça marche ?","Vie publique"]],
+  p2:[["jzI-qIVUPNk","Quel est le rôle du président de la République ?","Vie publique"],["eViPpYSjiGA","Quels sont les pouvoirs propres du président de la République ?","Vie publique"]],
+  p3:[["VHU12LZr5Qw","Le rôle du Premier ministre (Les clés de la République)","Public Sénat"]],
+  p4:[["HYKmRWmR1mo","Comment est élaborée la loi ?","Vie publique"],["aG99ge8G2ng","Le vote de la loi","Sénat"]],
+  p5:[["SQpIq08gJx0","La QPC : qu'est-ce que c'est ?","Vie publique"]],
+  p6:[["aTNu6jl6jyc","Quelle est l'organisation de la justice en France ?","Vie publique"],["pSwl-oWYrUI","Le décryptage de Sacha : contravention, délit, crime","Ministère de la Justice"],["urgz-OumM-M","Le décryptage de Sacha : le procureur de la République","Ministère de la Justice"]],
+  d2:[["54Ii0DsKZJM","Le Président peut-il décider seul en matière de défense nationale ?","Vie publique"]],
+  d3:[["UP_HL3yT2Yg","Les cinq caractéristiques de la dissuasion nucléaire française","Ministère des Armées et des Anciens combattants"]],
+  d4:[["g--x7338J6o","Revue nationale stratégique : faire face au scénario central","Ministère de l'Europe et des Affaires étrangères"]],
+  d5:[["tsYCKIUmYeI","La défense française : une indépendance stratégique ?","Vie publique"]],
+  c3:[["FMR4hzyacfY","Le décryptage de Sacha : la présomption d'innocence","Ministère de la Justice"],["Ey3MelUJAew","Le décryptage de Sacha : le juge des libertés et de la détention","Ministère de la Justice"]],
+  a2:[["kQA-eNr3KB0","Focus sur l'IA Act, le nouveau cadre juridique européen de l'IA","Lefebvre Dalloz"]],
+  v2:[["FRp5VXDLy24","Explication de l'accord de Paris sur les changements climatiques","Nations unies"]],
+  v4:[["xmS1h0y9qWs","Trafics d'espèces protégées, déchets polluants, trafics de médicaments : l'OCLAESP","Gendarmerie nationale"]]
+};
 
 
 const CAT_STYLE = {
@@ -3267,6 +3543,7 @@ function md(src){
     const ln = raw.replace(/\s+$/,"");
     let m;
     if(!ln.trim()){ flushP(); flushL(); return; }
+    if((m = ln.match(/^\[\[schema:([\w-]+)\]\]$/))){ flushP(); flushL(); const sc = (typeof SCHEMAS!=="undefined") && SCHEMAS[m[1]]; if(sc) out.push(`<figure class="fig"><div class="ft">${ico("i-target","i","width:14px;height:14px")}${esc(sc.t)}</div>${sc.h}</figure>`); return; }
     if((m = ln.match(/^\s{2,}[-•]\s+(.*)$/)) && list && list.items.length){ list.items[list.items.length-1].sub.push(m[1]); return; }
     if((m = ln.match(/^##\s+(.*)$/))){ flushP(); flushL(); out.push("<h3>"+mdInline(m[1])+"</h3>"); return; }
     if((m = ln.match(/^>\s?(.*)$/))){ flushP(); flushL();
@@ -3337,6 +3614,7 @@ function renderLesson(){
     <div class="lmeta"><span>${ico("i-clock")}${l.min} min</span><span>${ico("i-bolt")}+${l.xp} XP</span><span class="lvl lvl${l.lvl}">${LVL[l.lvl]}</span>${done?`<span class="ldone">${ico("i-checkc")}Terminée</span>`:""}</div>
     <div class="lprog" title="Progression du chapitre"><b style="width:${st.pct}%"></b></div>
     <div class="lbody">${md(l.b)}</div>
+    ${videoBlock(l.id)}
     <div class="lnav">
       ${done?`<span class="ldone">${ico("i-checkc")}Leçon terminée</span>`:`<button class="btn amber" data-ldone="${l.id}">${ico("i-check")}J'ai terminé cette leçon · +${l.xp} XP</button>`}
       ${hasQ?`<button class="btn ghost" data-lquiz="${c.cat}">${ico("i-quiz")}Quiz ${esc(CATS[c.cat])}</button>`:""}
@@ -3345,6 +3623,25 @@ function renderLesson(){
       ${prevId?`<button class="btn ghost" data-lesson="${prevId}" aria-label="Leçon précédente">${ico("i-prev")}</button>`:""}
       ${nextId?`<button class="btn" data-lesson="${nextId}">Leçon suivante${ico("i-next")}</button>`:`<button class="btn" data-cback>Retour aux cours</button>`}
     </div></article>`;
+  $("coursLesson").querySelectorAll(".vth img").forEach(img=>{ const kill = ()=>img.remove(); if(img.complete && !img.naturalWidth) kill(); else img.addEventListener("error", kill); });
+}
+function videoBlock(id){
+  const vs = (typeof VIDEOS!=="undefined" && VIDEOS[id]) || []; if(!vs.length) return "";
+  return `<section class="vids"><h3>${ico("i-play","i","width:18px;height:18px")}Pour aller plus loin en vidéo</h3>${vs.map(([v,t,ch])=>{
+    const url = "https://www.youtube.com/watch?v="+encodeURIComponent(v);
+    return LOCAL_MODE
+      ? `<div class="vcard"><button class="vth" data-yt="${esc(v)}" aria-label="Lire la vidéo : ${esc(t)}"><img src="https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay">${ico("i-play")}</span></button><div class="vin"><b>${esc(t)}</b><span>${esc(ch)} · YouTube</span><a href="${url}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></div></div>`
+      : `<a class="vcard" href="${url}" target="_blank" rel="noopener"><span class="vth"><span class="vplay">${ico("i-play")}</span></span><span class="vin"><b>${esc(t)}</b><span>${esc(ch)} · YouTube</span><span class="vlk">Regarder sur YouTube ${ico("i-ext","i","width:13px;height:13px")}</span></span></a>`;
+  }).join("")}<p class="fnote">Vidéos de chaînes publiques et de médias reconnus, choisies pour compléter la fiche. ${LOCAL_MODE?"Clique sur une vignette pour la regarder ici.":"Elles s'ouvrent sur YouTube."}</p></section>`;
+}
+function playVideo(btn){
+  const id = btn.dataset.yt; if(!/^[\w-]{6,20}$/.test(id)) return;
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";
+  f.title = "Lecteur vidéo YouTube"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  const w = document.createElement("div"); w.className = "vframe"; w.appendChild(f);
+  btn.replaceWith(w);
 }
 function completeLesson(id){
   const e = LSN[id]; if(!e || lessonDone(id)) return;
@@ -3361,6 +3658,7 @@ function completeLesson(id){
 }
 function closeLesson(){ curLesson = null; $("coursLesson").hidden = true; $("coursList").hidden = false; renderCours(); window.scrollTo({top:0}); }
 document.addEventListener("click", e=>{
+  const yt = e.target.closest("[data-yt]"); if(yt){ playVideo(yt); return; }
   const ls = e.target.closest("[data-lesson]"); if(ls){ openLesson(ls.dataset.lesson); return; }
   const ch = e.target.closest("[data-chap]"); if(ch){ coursOpen = coursOpen===ch.dataset.chap ? "" : ch.dataset.chap; renderCours(); return; }
   const lv = e.target.closest("[data-clvl]"); if(lv){ coursLvl = +lv.dataset.clvl; renderCours(); return; }
