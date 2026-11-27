@@ -594,10 +594,25 @@ a.vcard:hover{border-color:var(--blue)}
 .gc-a{display:flex;flex-direction:column;gap:1px;color:var(--blue-2);font-style:italic}
 .gc-a b{display:inline-block;width:15px;font-style:normal;font-size:10.5px;color:var(--dim)}
 .gc-p{font-style:normal;font-size:12.5px;font-weight:600;color:#d97706;line-height:1.35}
+.planche{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:6px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pl b{font-size:12.5px;line-height:1.3}
+.pl-t{display:flex;gap:6px;justify-content:center}
+.pl .tuile{width:62px;max-width:62px}
+.pl-h{margin:14px 0 8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.pl-h:first-child{margin-top:2px}
+.gc-mini{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+#view-cours,#coursLesson,.lesson,.lbody>*,.fig{min-width:0;max-width:100%}
+.ttab{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ttab table{width:100%;border-collapse:collapse;font-size:13px}
+.ttab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding:9px 12px;border-bottom:1px solid var(--line)}
+.ttab td{padding:7px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
+.ttab td:first-child{color:var(--ink);font-weight:600}
+.ttab tr:last-child td{border-bottom:0}
 .fv{display:flex;flex-direction:column;gap:10px}
 .fv-svg{width:100%;max-width:520px;height:auto;margin:0 auto;display:block;color:var(--ink)}
 .fv-l{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:13px;color:var(--muted)}
-@media (max-width:700px){.gcards{grid-template-columns:1fr;gap:8px}.gcard{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;padding:11px 12px}.gc-h{grid-column:1/-1}.gc-t{grid-column:1;grid-row:2/span 4;align-self:start;flex-direction:column;gap:8px;margin:0}.gc-t figure{flex:none;width:74px}.gc-t figcaption{font-size:10px}.gc-l,.gc-p{grid-column:2}.fv-l{grid-template-columns:1fr}}
+@media (max-width:700px){.gcards{grid-template-columns:1fr;gap:8px}.gcard{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;padding:11px 12px}.gc-h{grid-column:1/-1}.gc-t{grid-column:1;grid-row:2/span 4;align-self:start;flex-direction:column;gap:8px;margin:0}.gc-t figure{flex:none;width:74px}.gc-t figcaption{font-size:10px}.gc-l,.gc-p{grid-column:2}.fv-l{grid-template-columns:1fr}.planche{grid-template-columns:1fr 1fr;gap:8px}.pl .tuile{width:54px;max-width:54px}}
 /* Lecteur de documents intégré */
 .readbg{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:70;display:flex;justify-content:center;align-items:stretch;padding:24px}
 .reader{background:var(--card);border-radius:18px;width:100%;max-width:920px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rdin .22s ease-out}
@@ -1552,6 +1567,8 @@ Ils occupent des fonctions administratives, techniques et de soutien.
 {id:"g6", t:"Découvrir et apprendre la hiérarchie militaire", min:35, lvl:3, xp:220, qcat:"R", b:`
 La hiérarchie militaire fixe la place et le niveau de responsabilité de chacun. Elle repose d'abord sur le **grade**, puis, à grade égal, sur l'**ancienneté** dans ce grade. Savoir reconnaître un grade d'un coup d'œil montre au jury que tu t'es réellement projeté dans l'institution, et t'évitera des maladresses dès ton arrivée à l'école.
 
+> Pour aller plus loin : cette leçon est une vue d'ensemble. Le chapitre « Grades et insignes » reprend chaque catégorie en détail, avec les décorations, les codes OTAN et une planche de révision complète.
+
 ## Où lire le grade d'un gendarme ?
 - Sur les **fourreaux d'épaule**, portés avec la tenue de service courante : ce sont eux que représentent les dessins de ce cours.
 - Sur le **képi** (ou le postillon pour les femmes) et sur la **vareuse** de la tenue de cérémonie.
@@ -2252,6 +2269,312 @@ Montre que la protection de l'environnement est devenue une mission de **sécuri
 ]}
 ];
 
+/* Fiches de cours originales — partie 4 : grades et insignes */
+const COURS_G = [
+{id:"grades", t:"Grades et insignes", ic:"i-cat-R", cat:"R", d:"Reconnaître chaque grade d'un coup d'œil, savoir comment s'adresser à chacun, lire un uniforme et ses décorations : tout ce qu'il faut savoir le jour de l'oral et à l'école.", lessons:[
+
+{id:"r1", t:"Corps, grades et fonctions : les bases", min:10, lvl:1, xp:60, b:`
+Avant d'apprendre les insignes, il faut comprendre ce qu'ils signalent. Un militaire de la gendarmerie se définit par trois choses différentes, que les débutants confondent souvent : son **corps**, son **grade** et sa **fonction**.
+
+## Le corps : la « famille » statutaire
+Le corps regroupe les militaires qui ont le même statut et la même carrière. La gendarmerie en compte plusieurs :
+- les **officiers de gendarmerie** : c'est le corps que tu vises avec le concours universitaire ;
+- les **officiers du corps technique et administratif** (OCTA), spécialistes du soutien : finances, ressources humaines, informatique, logistique ;
+- les **sous-officiers de gendarmerie** : le cœur opérationnel, des gendarmes aux majors ;
+- les **sous-officiers du corps de soutien technique et administratif** (CSTAGN) ;
+- les **volontaires**, au premier rang desquels les gendarmes adjoints volontaires.
+
+## Le grade : la place dans la hiérarchie
+Le grade appartient au militaire : il le garde quel que soit son poste. La hiérarchie se divise en trois grandes catégories.
+- **Officiers** : les officiers généraux (quatre étoiles possibles), les officiers supérieurs (colonel, lieutenant-colonel, chef d'escadron) et les officiers subalternes (capitaine, lieutenant, sous-lieutenant). L'aspirant est un futur officier.
+- **Sous-officiers** : les sous-officiers supérieurs (major, adjudant-chef, adjudant) et les sous-officiers subalternes (maréchal des logis-chef, gendarme). L'élève-gendarme est en formation.
+- **Militaires du rang** : dans la gendarmerie, ce sont des volontaires (maréchal des logis, brigadier-chef, brigadier, gendarme adjoint volontaire).
+
+## La fonction : le poste occupé
+La fonction est l'emploi tenu à un moment donné : commandant de brigade, commandant de compagnie, chef de patrouille, officier adjoint. Une même fonction peut être tenue par des grades différents. Une brigade peut ainsi être commandée par un adjudant, un adjudant-chef, un major ou un lieutenant selon sa taille.
+- Le mot « **commandant** » désigne d'abord une fonction. Le grade équivalent au commandant de l'armée de Terre s'appelle, en gendarmerie, **chef d'escadron**.
+
+## Qui est le supérieur ?
+- On compare d'abord les **grades**. À grade égal, c'est l'**ancienneté dans le grade** qui départage.
+- Le grade ne dit rien de la **qualité judiciaire** : être officier de police judiciaire (OPJ) dépend d'un examen et d'une habilitation, pas seulement du grade.
+
+## Pourquoi des noms de cavalerie ?
+La gendarmerie descend de la **maréchaussée**, une troupe à cheval. Elle a gardé le vocabulaire de la cavalerie : **escadron** (et non bataillon), **chef d'escadron** (et non commandant), **maréchal des logis** (et non sergent), **brigadier** (et non caporal), et même **brigade** pour la plus petite unité territoriale.
+
+> À retenir : le corps est ta famille statutaire, le grade ta place dans la hiérarchie, la fonction ton poste du moment. À grade égal, l'ancienneté départage. Les noms des grades viennent de la cavalerie.
+`},
+
+{id:"r2", t:"Lire un uniforme : fourreau, grenade et couleurs", min:12, lvl:1, xp:70, b:`
+Sur la tenue de service courante, le grade se lit sur les **fourreaux d'épaule**, ces pattes de tissu glissées sur les épaules. Sur la tenue d'intervention, il est souvent porté en **galon de poitrine**, avec les mêmes codes. Apprendre à lire un fourreau, c'est apprendre à lire tous les uniformes.
+
+[[schema:fourreau]]
+
+## La grenade, signe de la subdivision
+- La grenade enflammée est l'insigne de la gendarmerie. Dans la départementale et la mobile, c'est une grenade dite « **bois de cerf** », surmontée de **deux soutaches** (les petits chevrons près du bouton).
+- Sa couleur donne la subdivision : **argent** (blanc) pour la gendarmerie départementale, **or** (jaune) pour la gendarmerie mobile.
+- C'est le premier réflexe à prendre : **regarde la grenade avant les galons**. Elle reste toujours de la couleur de la subdivision, même quand un galon est de l'autre métal.
+
+## La règle des couleurs
+[[schema:grades-couleurs]]
+
+## Les autres subdivisions
+Les formations spécialisées gardent les mêmes grades mais changent l'emblème ou les détails.
+- La **garde républicaine** porte des galons or et une grenade or **sans soutaches** ; ses gardes ont un liseré rouge sur le képi.
+- La **gendarmerie maritime** remplace la grenade par une **ancre de marine** surmontée d'une grenade, en jaune.
+- La **gendarmerie de l'air et de l'espace** porte l'**épervier** de l'armée de l'Air et de l'Espace, en blanc.
+- Les gendarmeries des transports aériens et de l'armement portent les mêmes galons que la départementale.
+- Le **corps de soutien** porte depuis 2008 des galons argent sur fond noir, sans les deux soutaches.
+
+[[schema:subdivisions]]
+
+## Méthode de lecture en trois temps
+1. **La couleur du fond** : bleu nuit pour les gendarmes, bleu vif pour les volontaires.
+2. **La grenade** : argent ou or, avec ou sans soutaches, ou remplacée par un autre emblème. Tu connais la subdivision.
+3. **Les marques de grade** : étoiles, galons droits, galon à filet rouge ou chevrons. Tu connais le grade.
+
+> À retenir : fond, grenade, marques. La grenade donne la subdivision (argent départementale, or mobile), les marques donnent le grade.
+`},
+
+{id:"r3", t:"Les officiers généraux", min:8, lvl:2, xp:60, b:`
+Les officiers généraux occupent les plus hautes responsabilités : direction générale, inspection, commandement des régions et des grandes directions. Ils se reconnaissent à leurs **étoiles argent**, de deux à cinq. Leur insigne est le même quelle que soit la subdivision.
+
+[[schema:grades-gen]]
+
+## Grades, rangs et appellations
+- Juridiquement, les deux grades d'officier général sont **général de brigade** et **général de division**.
+- **Général de corps d'armée** et **général d'armée** sont des **rangs et appellations** conférés à des généraux de division appelés aux plus hauts postes. Dans la vie courante, on les traite comme des grades : quatre et cinq étoiles.
+- **Maréchal de France** n'est pas un grade mais une **dignité** de l'État.
+
+## Qui est qui ?
+- Le **directeur général de la gendarmerie nationale** (DGGN) est un général d'armée : c'est aujourd'hui le général d'armée **Hubert Bonneau**.
+- Les commandants des régions zonales, le major général et les grands directeurs sont généralement généraux de corps d'armée ou de division.
+- Le jury du concours OG UNIV est présidé par un officier général ou un colonel. En 2025 et 2026, c'était le général de division Louis-Mathieu Gaspari.
+
+## Comment s'adresser à eux
+- À un général homme : « **mon général** », quel que soit le nombre d'étoiles.
+- À une générale : « **générale** », sans « mon » (« mon » abrège « monsieur »).
+
+> À retenir : deux à cinq étoiles argent ; général de brigade et de division sont des grades, corps d'armée et armée des rangs et appellations ; « mon général » pour tous.
+`},
+
+{id:"r4", t:"Les officiers supérieurs", min:8, lvl:2, xp:60, b:`
+Les officiers supérieurs commandent les échelons intermédiaires : groupements de gendarmerie départementale, groupements de gendarmerie mobile, états-majors de région, grandes unités spécialisées. Ils portent **quatre ou cinq galons droits**.
+
+[[schema:grades-off-sup]]
+
+## Les trois grades à connaître
+- **Colonel** : cinq galons du métal de la subdivision. Il commande souvent un **groupement** (un par département).
+- **Lieutenant-colonel** : cinq galons dont le **deuxième et le quatrième sont de l'autre métal**. Il commande un groupement de taille moyenne ou en est le commandant en second.
+- **Chef d'escadron** : quatre galons. Souvent commandant de compagnie, d'escadron de gendarmerie mobile ou officier adjoint d'un groupement.
+
+## Les deux pièges classiques
+- Le lieutenant-colonel s'appelle « **mon colonel** » : on n'emploie jamais « mon lieutenant-colonel ».
+- Le chef d'escadron s'appelle « **mon commandant** » : le grade s'écrit « chef d'escadron », sans « s » à « escadron ».
+
+## Comment les retenir
+Compte les galons : **cinq** = colonel ou lieutenant-colonel (regarde s'il y a deux galons d'une autre couleur), **quatre** = chef d'escadron. Pour une femme : « colonelle », « commandante ».
+
+> À retenir : colonel cinq galons ; lieutenant-colonel cinq galons dont le 2e et le 4e de l'autre métal, « mon colonel » ; chef d'escadron quatre galons, « mon commandant ».
+`},
+
+{id:"r5", t:"Les officiers subalternes et les aspirants", min:8, lvl:1, xp:60, b:`
+Les officiers subalternes sont les chefs de contact : ils commandent directement des sous-officiers sur le terrain. C'est le niveau auquel tu commenceras ta carrière.
+
+[[schema:grades-off-sub]]
+
+## Un galon par grade
+- **Sous-lieutenant** : un galon, avec un seul modèle d'insigne, argent, quelle que soit la subdivision.
+- **Lieutenant** : deux galons. Commandant de peloton dans un escadron de gendarmerie mobile, commandant d'un peloton de surveillance et d'intervention (PSIG) ou d'une brigade importante.
+- **Capitaine** : trois galons. Commandant de compagnie de gendarmerie départementale, d'escadron de gendarmerie mobile ou de communauté de brigades.
+
+## Les aspirants
+- L'**aspirant** est un futur officier. L'élève-officier en première année porte une **boucle or** ; l'aspirant de réserve, un galon argent coupé en son milieu.
+- On appelle l'aspirant, comme le sous-lieutenant, « **mon lieutenant** ».
+
+## Ce qui t'attend
+Les officiers de gendarmerie sont formés à l'**École des officiers de la gendarmerie nationale** (EOGN), à Melun, rattachée à l'Académie militaire de la gendarmerie nationale. À la sortie, un jeune officier peut commander rapidement plusieurs dizaines de sous-officiers souvent plus âgés et plus expérimentés que lui : c'est l'une des questions favorites du jury.
+
+> À retenir : un, deux, trois galons pour sous-lieutenant, lieutenant, capitaine ; le sous-lieutenant n'a qu'un insigne argent ; l'aspirant élève-officier porte une boucle or ; sous-lieutenant et aspirant se disent « mon lieutenant ».
+`},
+
+{id:"r6", t:"Les sous-officiers supérieurs", min:8, lvl:2, xp:60, b:`
+Les sous-officiers supérieurs sont l'ossature de l'encadrement : ils commandent souvent les brigades et sont les adjoints indispensables des officiers. Ils portent un **galon à filet rouge**.
+
+[[schema:grades-so-sup]]
+
+## Les trois grades
+- **Major** : le plus haut grade de sous-officier. Galon à filet rouge surmonté d'un galon fin, du métal de la subdivision. On l'appelle « **major** », sans « mon ».
+- **Adjudant-chef** : galon à filet rouge, du **métal de la subdivision**. « Mon adjudant-chef ».
+- **Adjudant** : galon à filet rouge, de l'**autre métal**. « Mon adjudant ».
+
+## Le piège de l'adjudant
+Dans la départementale, l'adjudant porte un galon **or** ; dans la mobile, un galon **argent**. Un galon or à filet rouge ne veut donc pas dire « mobile » : regarde la grenade.
+- Grenade argent et galon or : adjudant de la départementale.
+- Grenade or et galon or : adjudant-chef de la mobile.
+- Grenade argent et galon argent : adjudant-chef de la départementale.
+- Grenade or et galon argent : adjudant de la mobile.
+
+## Leur rôle
+Commandant de brigade ou adjoint, chef de groupe, enquêteur expérimenté, spécialiste, instructeur. Un jeune lieutenant s'appuie sur eux : savoir écouter leur expérience tout en assumant son autorité fait partie de ce que le jury veut entendre.
+
+> À retenir : galon à filet rouge ; major = galon fin en plus ; adjudant-chef = métal de la subdivision ; adjudant = autre métal ; toujours vérifier la grenade.
+`},
+
+{id:"r7", t:"Les sous-officiers subalternes et les élèves", min:8, lvl:1, xp:50, b:`
+Les sous-officiers subalternes forment la majorité des gendarmes. Ils patrouillent, interviennent, accueillent le public et mènent une grande partie des enquêtes. Ils portent des **chevrons** pointés vers le col.
+
+[[schema:grades-so-sub]]
+
+## Du plus haut au plus bas
+- **Maréchal des logis-chef** : trois chevrons. Souvent adjoint au commandant de brigade ou chef de patrouille. En principe « maréchal des logis-chef », en pratique « **chef** » (« cheffe » pour une femme).
+- **Gendarme de carrière** : deux chevrons. Appelé « gendarme », et « chef » par les volontaires qu'il encadre.
+- **Gendarme sous contrat** (et gendarme réserviste) : un chevron, d'où son surnom de « **monogalon** ».
+- **Élève-gendarme** : un chevron fin or, surnommé « **la frite** ». Ce n'est pas un grade à proprement parler ; on l'appelle par son nom.
+
+## Grade et qualité judiciaire
+Les gendarmes sont agents de police judiciaire. Après un examen et une habilitation, un sous-officier peut devenir **officier de police judiciaire** (OPJ). C'est une qualité judiciaire, pas un grade : elle ne se voit pas sur le fourreau.
+
+> À retenir : trois chevrons maréchal des logis-chef (« chef »), deux gendarme de carrière, un gendarme sous contrat ou réserviste, chevron fin or pour l'élève-gendarme.
+`},
+
+{id:"r8", t:"Les volontaires et la réserve", min:8, lvl:1, xp:50, b:`
+Les volontaires sont souvent des jeunes qui découvrent la gendarmerie avant de passer un concours. Ils portent des **fourreaux bleus**.
+
+[[schema:grades-vol]]
+
+## Les grades des volontaires
+- **Gendarme adjoint volontaire** (GAV) : aucune marque de grade. On l'appelle par son nom.
+- **Brigadier** : deux chevrons bleus, l'équivalent du caporal.
+- **Brigadier-chef** : un chevron argent au-dessus de deux chevrons bleus, l'équivalent du caporal-chef.
+- **Maréchal des logis** : un chevron argent, l'équivalent du sergent ; c'est le plus haut grade des volontaires.
+- La « 1re classe », marquée par un chevron bleu, est une **distinction**, peu ou pas utilisée en gendarmerie.
+
+## Deux métiers de volontaire
+- Le **GAV agent de police judiciaire adjoint** (APJA) patrouille et intervient aux côtés des gendarmes.
+- Le **GAV emploi particulier** tient un emploi de soutien : secrétariat, restauration, maintenance.
+
+## La réserve
+- Les grades des réservistes sont **identiques** à ceux de l'active, avec les mêmes insignes : un gendarme réserviste porte un chevron.
+- La **réserve opérationnelle** renforce les unités sur le terrain, en particulier l'été et lors des grands événements.
+
+> À retenir : fourreau bleu = volontaire ; rien, deux chevrons bleus, deux bleus et un argent, un argent ; les réservistes ont les mêmes grades que l'active.
+`},
+
+{id:"r9", t:"S'adresser à chacun : appellations et marques de respect", min:10, lvl:2, xp:70, b:`
+Bien appeler son interlocuteur est la première marque de respect militaire. Une erreur d'appellation à l'oral ne t'éliminera pas, mais elle montre au jury que tu ne t'es pas projeté.
+
+## La règle du « mon »
+- « Mon » est l'abréviation de « **monsieur** ». On dit donc « mon général », « mon colonel », « mon capitaine », « mon adjudant » à un homme.
+- À une femme, on dit le **grade seul**, sous sa forme féminine, comme le fait la gendarmerie dans ses publications : « générale », « colonelle », « commandante », « capitaine », « lieutenante », « adjudante », « majore ».
+- Un civil peut aussi dire « madame le général ».
+
+## Le tableau des appellations
+- Officiers généraux : « mon général ».
+- Colonel et lieutenant-colonel : « mon colonel ».
+- Chef d'escadron : « mon commandant ».
+- Capitaine : « mon capitaine ».
+- Lieutenant, sous-lieutenant et aspirant : « mon lieutenant ».
+- Major : « major ».
+- Adjudant-chef et adjudant : « mon adjudant-chef », « mon adjudant ».
+- Maréchal des logis-chef : « chef ».
+- Gendarme : « gendarme » (« chef » pour ses subordonnés volontaires).
+- Élève-gendarme et gendarme adjoint : par leur nom.
+
+## Le salut et la présentation
+- Le **subordonné salue le premier**, le supérieur rend le salut.
+- Pour se présenter, un militaire donne son **grade**, puis son **nom**, puis son unité : « Lieutenant Martin, commandant du PSIG de… ».
+
+## Le jour de l'oral
+- Le jury est présidé par un officier général ou un colonel (un général de division en 2025 et 2026) : salue-le par son appellation, « **mon général** » ou « mon colonel ».
+- Pour un examinateur civil, « madame » ou « monsieur ». Si tu ne connais pas le grade, regarde les fourreaux : c'est exactement ce que ce chapitre t'a appris.
+- Tu n'es pas encore militaire : on n'attend pas de toi un salut militaire, mais une tenue correcte, un regard franc et un vouvoiement impeccable.
+
+> À retenir : « mon » = monsieur ; grade seul et féminisé pour une femme ; « mon colonel » pour le lieutenant-colonel, « mon commandant » pour le chef d'escadron, « mon lieutenant » pour l'aspirant ; le subordonné salue le premier.
+`},
+
+{id:"r10", t:"Correspondances : armées, OTAN et police", min:8, lvl:2, xp:60, b:`
+La gendarmerie est une force armée : ses grades ont des équivalents exacts dans les autres armées et dans le classement de l'OTAN. Le jury peut te demander de les situer.
+
+[[schema:otan]]
+
+## Les équivalences à connaître par cœur
+- **Chef d'escadron** = commandant (dans la cavalerie de l'armée de Terre, on dit aussi chef d'escadron).
+- **Maréchal des logis-chef** = sergent-chef.
+- **Gendarme** : entre sergent et sergent-chef.
+- **Brigadier** = caporal ; **brigadier-chef** = caporal-chef ; **maréchal des logis** volontaire = sergent.
+
+## Les codes OTAN
+- **OF** désigne les officiers, de OF-1 (lieutenant et sous-lieutenant) à OF-9 (général d'armée). OF(D) désigne les élèves-officiers et aspirants.
+- **OR** désigne les sous-officiers et militaires du rang, de OR-1 (gendarme adjoint volontaire) à OR-9 (major et adjudant-chef).
+- Ces codes permettent de comparer les grades entre armées alliées, par exemple dans un état-major de l'OTAN ou une mission internationale.
+
+## Et la police nationale ?
+- Policiers et gendarmes n'ont pas les mêmes grades : la police a un statut civil.
+- Il existe depuis longtemps une logique de **parité** entre les deux forces pour les carrières et les rémunérations, et une passerelle entre les grades de gendarme et de gardien de la paix.
+
+> À retenir : chef d'escadron = commandant, maréchal des logis-chef = sergent-chef, brigadier = caporal ; OF pour les officiers, OR pour les autres.
+`},
+
+{id:"r11", t:"Les décorations : lire la poitrine d'un militaire", min:10, lvl:2, xp:70, b:`
+Les rubans et médailles portés sur la poitrine racontent la carrière d'un militaire. Tu n'as pas à reconnaître chaque ruban, mais tu dois connaître les grandes décorations et leur sens.
+
+## Les ordres nationaux
+- **Légion d'honneur** : créée en **1802** par Bonaparte, c'est la plus haute distinction française. Trois grades (chevalier, officier, commandeur) et deux dignités (grand officier, grand-croix). Ruban rouge.
+- **Ordre national du Mérite** : créé en **1963** par le général de Gaulle, il récompense les mérites distingués. Même structure. Ruban bleu.
+
+## Les décorations militaires
+- **Médaille militaire** : créée en **1852**, elle récompense les sous-officiers et militaires du rang (et les généraux ayant commandé en chef).
+- **Croix de la valeur militaire** : créée en **1956**, pendant la guerre d'Algérie, elle récompense les actions d'éclat en opération hors des guerres déclarées.
+- **Médaille de la défense nationale** : elle récompense les services rendus par les militaires, en trois échelons (bronze, argent, or).
+
+## Les décorations propres à la sécurité intérieure
+- **Médaille de la gendarmerie nationale** : créée le **5 septembre 1949**, elle distingue une **action d'éclat** ayant exigé du courage. Elle peut être attribuée à titre posthume.
+- **Médaille de la sécurité intérieure** : créée par un décret du **28 mars 2012**, décernée par le ministre de l'Intérieur, en trois échelons (bronze, argent, or).
+- **Médaille pour acte de courage et de dévouement** : délivrée par les préfets, à des gendarmes comme à des civils.
+- En cas de décès en service, un militaire peut recevoir une **citation à l'ordre de la Nation**.
+
+## Pourquoi c'est utile le jour J
+Le jury peut te demander ce que signifie la médaille d'un gendarme tué en service, ou t'interroger sur la reconnaissance due aux forces de l'ordre. Savoir citer la médaille de la gendarmerie et la citation à l'ordre de la Nation montre que tu connais l'institution.
+
+> À retenir : Légion d'honneur 1802, Médaille militaire 1852, ordre national du Mérite 1963 ; médaille de la gendarmerie 1949 pour une action d'éclat ; médaille de la sécurité intérieure 2012.
+`},
+
+{id:"r12", t:"Planche de révision et questions du jour J", min:15, lvl:3, xp:120, qcat:"R", b:`
+Cette dernière leçon rassemble **tous les insignes** sur une seule planche. Utilise-la comme une fiche de révision : cache les noms, puis retrouve chaque grade.
+
+[[schema:grades-planche]]
+
+## Méthode pour tout retenir en une semaine
+1. **Jour 1** : lis la planche de haut en bas en disant chaque grade à voix haute.
+2. **Jour 2** : cache les noms et nomme chaque insigne. Note ceux que tu rates.
+3. **Jour 3** : fais le quiz « Grades et insignes » jusqu'à 10/10.
+4. **Jours 4 à 7** : une série de quiz par jour. Les questions ratées reviennent automatiquement.
+
+## Les questions que l'on peut te poser
+1. Quel est le grade du directeur général de la gendarmerie ? Réponse : général d'armée.
+2. Combien de grades d'officiers subalternes ? Réponse : trois (sous-lieutenant, lieutenant, capitaine).
+3. Comment s'adresse-t-on à un chef d'escadron ? Réponse : « mon commandant ».
+4. Comment s'adresse-t-on à un lieutenant-colonel ? Réponse : « mon colonel ».
+5. Quelle différence entre un grade et une fonction ? Réponse : le grade est la place dans la hiérarchie ; la fonction est le poste occupé.
+6. Pourquoi parle-t-on d'escadron et de maréchal des logis ? Réponse : la gendarmerie vient de la maréchaussée, une troupe à cheval.
+7. Que signifie une grenade or ? Réponse : la gendarmerie mobile (ou la garde républicaine, sans soutaches).
+8. Un galon or à filet rouge avec une grenade argent ? Réponse : un adjudant de la départementale.
+9. Quel est le plus haut grade de sous-officier ? Réponse : major.
+10. Quel est l'équivalent du maréchal des logis-chef dans l'armée de Terre ? Réponse : sergent-chef.
+11. Quelle couleur pour les fourreaux des volontaires ? Réponse : bleu.
+12. Quelle décoration distingue une action d'éclat d'un gendarme ? Réponse : la médaille de la gendarmerie nationale.
+13. Général de corps d'armée : grade ou rang ? Réponse : rang et appellation, conféré à un général de division.
+14. Comment s'adresse-t-on à une femme capitaine ? Réponse : « capitaine », sans « mon ».
+15. Quel insigne porte un élève-gendarme ? Réponse : un chevron fin or, surnommé « la frite ».
+
+> À retenir : la planche entière doit être sue avant les oraux de mai. Dix minutes par jour suffisent si tu t'y tiens.
+`}
+]}
+];
+
+/* Fiches de cours — partie 5 : option histoire-géographie (en construction) */
+const COURS_HG = [];
+
 /* Fiches de cours originales — partie 3 : méthode des écrits, oraux, français */
 const COURS_3 = [
 {id:"ecrit", t:"Méthode de la dissertation et de la synthèse", ic:"i-cat-M", cat:"M", d:"Analyser un sujet, problématiser, bâtir un plan, rédiger et gérer son temps.", lessons:[
@@ -2553,7 +2876,7 @@ Ils montrent ton raisonnement :
 `}
 ]}
 ];
-const COURS = COURS_1.concat(COURS_2, COURS_3);
+const COURS = [COURS_1[0], ...COURS_G, ...COURS_1.slice(1), ...COURS_2, ...(typeof COURS_HG!=="undefined"?COURS_HG:[]), ...COURS_3];
 
 /* Schémas originaux en HTML (responsives), insérés dans les fiches par [[schema:clé]] */
 const _tl = evs => `<div class="tl">${evs.map(([y,t])=>`<div class="ev"><span class="y">${y}</span><span class="tx">${t}</span></div>`).join("")}</div>`;
@@ -2748,11 +3071,13 @@ function tuile(o){
   if(o.boucle) m += `<path d="M22 108 C36 100 70 80 66 66 C62 56 42 58 44 70 C46 82 66 98 80 106" fill="none" stroke="${MET.or}" stroke-width="5" stroke-linecap="round"/><path d="M22 108 C36 100 70 80 66 66 C62 56 42 58 44 70 C46 82 66 98 80 106" fill="none" stroke="#9a7400" stroke-width="1" stroke-dasharray="1.5 2.5"/>`;
   if(o.reserve) m += `<rect x="14" y="${C-6}" width="72" height="12" rx="1" fill="${MET.ar}"/><rect x="44" y="${C-6}" width="12" height="12" fill="${bg}"/>`;
   if(o.vide) m += `<text x="50" y="${C+3}" text-anchor="middle" font-size="9.5" fill="#b9c4ff" font-family="system-ui,sans-serif">aucune marque</text>`;
+  const sout = o.nosout ? "" : `<polyline points="42,15 50,8 58,15" fill="none" stroke="${sc}" stroke-width="2"/><polyline points="42,21 50,14 58,21" fill="none" stroke="${sc}" stroke-width="2"/>`;
+  let emb = `<path d="M50 42 C43 39 41 33 43 25 L46.5 31 L50 22.5 L53.5 31 L57 25 C59 33 57 39 50 42 Z" fill="${g}"/><circle cx="50" cy="46" r="4.4" fill="${g}"/>`;
+  if(o.emb==="ancre") emb = `<g stroke="${g}" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="50" cy="12" r="3"/><path d="M50 15 V46 M42 20 H58 M37 36 C40 44 46 47 50 47 C54 47 60 44 63 36"/></g><path d="M35 34 l2 4 l3.5 -2.5 Z M65 34 l-2 4 l-3.5 -2.5 Z" fill="${g}"/>`;
+  if(o.emb==="epervier") emb = `<path d="M50 22 C46 24 45 28 46 31 C40 29 31 26 20 27 C30 31 38 33 45 35 C46 39 48 43 50 46 C52 43 54 39 55 35 C62 33 70 31 80 27 C69 26 60 29 54 31 C55 28 54 24 50 22 Z" fill="${g}"/>`;
   return `<svg class="tuile" viewBox="0 0 100 116" role="img" aria-label="${o.label||"insigne"}">
-  <rect x="1" y="1" width="98" height="114" rx="10" fill="${bg}"/>
-  <polyline points="42,15 50,8 58,15" fill="none" stroke="${sc}" stroke-width="2"/><polyline points="42,21 50,14 58,21" fill="none" stroke="${sc}" stroke-width="2"/>
-  <path d="M50 42 C43 39 41 33 43 25 L46.5 31 L50 22.5 L53.5 31 L57 25 C59 33 57 39 50 42 Z" fill="${g}"/>
-  <circle cx="50" cy="46" r="4.4" fill="${g}"/>
+  <rect x="1" y="1" width="98" height="114" rx="10" fill="${o.bg||bg}"/>
+  ${o.emb?"":sout}${emb}
   ${m}</svg>`;
 }
 
@@ -2824,6 +3149,58 @@ Object.assign(SCHEMAS, {
   <div class="node"><b>Or</b><small>Gendarmerie mobile, garde républicaine (grenade sans soutaches), gendarmerie maritime (avec l'ancre)</small></div>
   <div class="node"><b>Bleu</b><small>Fourreaux des volontaires (gendarmes adjoints)</small></div></div>
   <p class="fnote">Le corps de soutien technique et administratif porte des galons argent, sans les deux soutaches au-dessus de la grenade. Les dessins de ce cours sont des schémas simplifiés.</p>`}
+});
+
+/* Planche de révision : tous les insignes, du plus haut au plus bas */
+const _pl = (nom, t) => `<div class="pl"><div class="pl-t">${t.map(x=>tuile(x)).join("")}</div><b>${nom}</b></div>`;
+Object.assign(SCHEMAS, {
+"subdivisions": {t:"Un même grade, plusieurs subdivisions : le capitaine", h:`<div class="gcards gc-mini">
+  ${_gc("Départementale","",[[tuile({sub:"gd",galons:N(3,"ar")}),"Capitaine"]],"Galons argent, grenade argent et deux soutaches","« mon capitaine »","« capitaine »","Brigades, compagnies, groupements départementaux")}
+  ${_gc("Mobile","",[[tuile({sub:"gm",galons:N(3,"or")}),"Capitaine"]],"Galons or, grenade or et deux soutaches","« mon capitaine »","« capitaine »","Escadrons de maintien de l'ordre")}
+  ${_gc("Garde républicaine","",[[tuile({sub:"gm",galons:N(3,"or"),nosout:true}),"Capitaine"]],"Galons or, grenade or sans soutaches","« mon capitaine »","« capitaine »","Sécurité des palais nationaux, honneurs militaires")}
+  ${_gc("Gendarmerie maritime","",[[tuile({sub:"gm",galons:N(3,"or"),emb:"ancre"}),"Capitaine"]],"Galons or, ancre de marine (avec une grenade)","« mon capitaine »","« capitaine »","Ports, arsenaux, approches maritimes")}
+  ${_gc("Gendarmerie de l'air et de l'espace","",[[tuile({sub:"gd",galons:N(3,"ar"),emb:"epervier"}),"Capitaine"]],"Galons argent, épervier","« mon capitaine »","« capitaine »","Bases aériennes")}</div>
+  <p class="fnote">Les emblèmes de la maritime et de l'air sont simplifiés. Le corps de soutien technique et administratif porte des galons argent sur fond noir, sans les deux soutaches.</p>`},
+
+"grades-planche": {t:"Planche de révision : tous les insignes, du plus haut au plus bas", h:`
+  <h4 class="pl-h">Officiers généraux</h4><div class="planche">
+  ${_pl("Général d'armée",[{sub:"gen",stars:5}])}${_pl("Général de corps d'armée",[{sub:"gen",stars:4}])}${_pl("Général de division",[{sub:"gen",stars:3}])}${_pl("Général de brigade",[{sub:"gen",stars:2}])}</div>
+  <h4 class="pl-h">Officiers supérieurs · départementale puis mobile</h4><div class="planche">
+  ${_pl("Colonel",[{sub:"gd",galons:N(5,"ar")},{sub:"gm",galons:N(5,"or")}])}${_pl("Lieutenant-colonel",[{sub:"gd",galons:G5("ar","or")},{sub:"gm",galons:G5("or","ar")}])}${_pl("Chef d'escadron",[{sub:"gd",galons:N(4,"ar")},{sub:"gm",galons:N(4,"or")}])}</div>
+  <h4 class="pl-h">Officiers subalternes et aspirants</h4><div class="planche">
+  ${_pl("Capitaine",[{sub:"gd",galons:N(3,"ar")},{sub:"gm",galons:N(3,"or")}])}${_pl("Lieutenant",[{sub:"gd",galons:N(2,"ar")},{sub:"gm",galons:N(2,"or")}])}${_pl("Sous-lieutenant",[{sub:"gd",galons:["ar"]}])}${_pl("Aspirant (élève-officier, réserve)",[{sub:"gd",boucle:true},{sub:"gd",reserve:true}])}</div>
+  <h4 class="pl-h">Sous-officiers supérieurs</h4><div class="planche">
+  ${_pl("Major",[{sub:"gd",major:"ar"},{sub:"gm",major:"or"}])}${_pl("Adjudant-chef",[{sub:"gd",filet:"ar"},{sub:"gm",filet:"or"}])}${_pl("Adjudant",[{sub:"gd",filet:"or"},{sub:"gm",filet:"ar"}])}</div>
+  <h4 class="pl-h">Sous-officiers subalternes et élèves</h4><div class="planche">
+  ${_pl("Maréchal des logis-chef",[{sub:"gd",chev:N(3,"ar")},{sub:"gm",chev:N(3,"or")}])}${_pl("Gendarme de carrière",[{sub:"gd",chev:N(2,"ar")},{sub:"gm",chev:N(2,"or")}])}${_pl("Gendarme sous contrat ou réserviste",[{sub:"gd",chev:["ar"]},{sub:"gm",chev:["or"]}])}${_pl("Élève-gendarme",[{sub:"gd",gren:"or",eleve:true}])}</div>
+  <h4 class="pl-h">Volontaires</h4><div class="planche">
+  ${_pl("Maréchal des logis",[{sub:"vol",chev:["ar"]}])}${_pl("Brigadier-chef",[{sub:"vol",chev:["bleu","bleu","ar"]}])}${_pl("Brigadier",[{sub:"vol",chev:["bleu","bleu"]}])}${_pl("Gendarme adjoint volontaire",[{sub:"vol",vide:true}])}</div>`},
+
+"otan": {t:"Codes OTAN et équivalences dans l'armée de Terre", h:`<div class="ttab"><table>
+  <thead><tr><th>Gendarmerie</th><th>Abréviation</th><th>Code OTAN</th><th>Armée de Terre</th></tr></thead><tbody>
+  <tr><td>Général d'armée</td><td>GAR</td><td>OF-9</td><td>Général d'armée</td></tr>
+  <tr><td>Général de corps d'armée</td><td>GCA</td><td>OF-8</td><td>Général de corps d'armée</td></tr>
+  <tr><td>Général de division</td><td>GDI</td><td>OF-7</td><td>Général de division</td></tr>
+  <tr><td>Général de brigade</td><td>GBR</td><td>OF-6</td><td>Général de brigade</td></tr>
+  <tr><td>Colonel</td><td>COL</td><td>OF-5</td><td>Colonel</td></tr>
+  <tr><td>Lieutenant-colonel</td><td>LCL</td><td>OF-4</td><td>Lieutenant-colonel</td></tr>
+  <tr><td>Chef d'escadron</td><td>CEN</td><td>OF-3</td><td>Commandant (chef d'escadron dans la cavalerie)</td></tr>
+  <tr><td>Capitaine</td><td>CNE</td><td>OF-2</td><td>Capitaine</td></tr>
+  <tr><td>Lieutenant</td><td>LTN</td><td>OF-1</td><td>Lieutenant</td></tr>
+  <tr><td>Sous-lieutenant</td><td>SLT</td><td>OF-1</td><td>Sous-lieutenant</td></tr>
+  <tr><td>Aspirant</td><td>ASP</td><td>OF(D)</td><td>Aspirant</td></tr>
+  <tr><td>Major</td><td>MAJ</td><td>OR-9</td><td>Major</td></tr>
+  <tr><td>Adjudant-chef</td><td>ADC</td><td>OR-9</td><td>Adjudant-chef</td></tr>
+  <tr><td>Adjudant</td><td>ADJ</td><td>OR-8</td><td>Adjudant</td></tr>
+  <tr><td>Maréchal des logis-chef</td><td>MDC</td><td>OR-6</td><td>Sergent-chef (maréchal des logis-chef)</td></tr>
+  <tr><td>Gendarme</td><td>GND</td><td>OR-5</td><td>Entre sergent et sergent-chef</td></tr>
+  <tr><td>Élève-gendarme</td><td>ELG</td><td>OR-4</td><td>Élève sous-officier</td></tr>
+  <tr><td>Maréchal des logis (volontaire)</td><td>MDL</td><td>OR-5</td><td>Sergent</td></tr>
+  <tr><td>Brigadier-chef</td><td>BRC</td><td>OR-4</td><td>Caporal-chef</td></tr>
+  <tr><td>Brigadier</td><td>BRI</td><td>OR-3</td><td>Caporal</td></tr>
+  <tr><td>Gendarme adjoint volontaire</td><td>GAV</td><td>OR-1</td><td>Soldat</td></tr>
+  </tbody></table></div>
+  <p class="fnote">OF = officier, OR = sous-officier et militaire du rang. Les abréviations des généraux varient selon les documents ; celles des autres grades sont celles des textes de la gendarmerie.</p>`}
 });
 
 /* Vidéos YouTube vérifiées (titre et chaîne contrôlés le 27/11/2026, intégration autorisée) */
