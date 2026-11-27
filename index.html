@@ -572,18 +572,25 @@ a.vcard:hover{border-color:var(--blue)}
 .vcard:has(.vframe){grid-template-columns:1fr}
 .vframe iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:700px){.fig{padding:14px 12px}.fig .cols,.fig .g2{grid-template-columns:1fr}.fig .g3{grid-template-columns:1fr 1fr}.tl .ev{grid-template-columns:1fr;gap:0}.grades .gr b{min-width:0;width:100%}.vcard{grid-template-columns:1fr}.fig .nav2{grid-template-columns:1fr}.fig .nav2 .sw{display:flex;align-items:center;justify-content:center;gap:6px}.fig .nav2 .sw small{display:inline}}
-/* Tableau des grades et insignes */
-.gtab{display:grid;gap:6px}
-.grow{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(160px,1.2fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.grow.ghead{background:none;border:0;padding:0 12px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
-.grow.ghead .gins span{width:142px;text-align:center}
-.gname b{display:block;font-size:14.5px}
-.gname span{display:block;font-size:12.5px;color:var(--blue-2);font-style:italic}
-.gins{display:flex;gap:8px;align-items:center}
-.ins{width:142px;height:auto;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.grole{font-size:13px;color:var(--muted);line-height:1.4}
-.grole em{display:block;color:#d97706;font-style:normal;font-weight:600;margin-top:2px}
-@media (max-width:700px){.grow{grid-template-columns:1fr;gap:6px}.grow.ghead{display:none}.ins{width:46%;max-width:150px}.gins{gap:4%}}
+/* Cartes des grades et insignes */
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.gc-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gc-h b{font-size:14.5px;line-height:1.25}
+.gc-h span{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--dim);background:rgba(148,163,184,.16);border-radius:6px;padding:2px 6px}
+.gc-t{display:flex;gap:10px;justify-content:center;margin:2px 0 4px}
+.gc-t figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 92px}
+.gc-t figcaption{font-size:11px;font-weight:700;color:var(--muted)}
+.tuile{width:100%;max-width:92px;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(2,6,23,.25))}
+.gc-l{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.gc-l i{display:block;font-style:normal;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-bottom:1px}
+.gc-a{display:flex;flex-direction:column;gap:1px;color:var(--blue-2);font-style:italic}
+.gc-a b{display:inline-block;width:15px;font-style:normal;font-size:10.5px;color:var(--dim)}
+.gc-p{font-style:normal;font-size:12.5px;font-weight:600;color:#d97706;line-height:1.35}
+.fv{display:flex;flex-direction:column;gap:10px}
+.fv-svg{width:100%;max-width:520px;height:auto;margin:0 auto;display:block;color:var(--ink)}
+.fv-l{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:13px;color:var(--muted)}
+@media (max-width:700px){.gcards{grid-template-columns:1fr;gap:8px}.gcard{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;padding:11px 12px}.gc-h{grid-column:1/-1}.gc-t{grid-column:1;grid-row:2/span 4;align-self:start;flex-direction:column;gap:8px;margin:0}.gc-t figure{flex:none;width:74px}.gc-t figcaption{font-size:10px}.gc-l,.gc-p{grid-column:2}.fv-l{grid-template-columns:1fr}}
 /* Lecteur de documents intégré */
 .readbg{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:70;display:flex;justify-content:center;align-items:stretch;padding:24px}
 .reader{background:var(--card);border-radius:18px;width:100%;max-width:920px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rdin .22s ease-out}
@@ -1208,7 +1215,9 @@ const RAW_ADD = [
 ["G","Comment s'adresse-t-on à un chef d'escadron ?","« Mon commandant »",["« Mon chef d'escadron »","« Mon capitaine »","« Chef »"],"Le grade s'écrit « chef d'escadron », mais l'appellation est « mon commandant »."],
 ["G","De quelle couleur sont les fourreaux d'épaule des gendarmes adjoints volontaires ?","Bleus",["Noirs avec galons or","Rouges","Verts"],"Leurs chevrons bleus marquent l'avancement."],
 ["G","Le maréchal des logis-chef correspond dans l'armée de Terre au grade de :","Sergent-chef",["Caporal-chef","Adjudant","Lieutenant"],"Le brigadier correspond au caporal, le brigadier-chef au caporal-chef."],
-["G","Comment s'adresse-t-on à une femme officier, par exemple colonel ?","« Colonel », sans « mon »",["« Ma colonelle »","« Madame la colonelle »","« Mon colonel »"],"« Mon » est l'abréviation de « monsieur » : on utilise le grade seul."],
+["G","Comment s'adresse-t-on à une femme colonel ?","« Colonelle », sans « mon »",["« Mon colonel »","« Ma colonelle »","« Madame mon colonel »"],"« Mon » abrège « monsieur » : on emploie le grade seul, sous sa forme féminine (colonelle, commandante, lieutenante)."],
+["G","Comment reconnaît-on un élève-gendarme ?","À son chevron fin or, surnommé « la frite »",["À ses deux chevrons argent","À son fourreau bleu sans marque","À sa boucle or"],"La boucle or est celle de l'aspirant élève-officier ; le fourreau bleu sans marque, celui du gendarme adjoint volontaire."],
+["G","Un fourreau bleu sans aucune marque de grade désigne :","Un gendarme adjoint volontaire",["Un élève-gendarme","Un réserviste citoyen","Un aspirant"],"Le brigadier porte deux chevrons bleus, le brigadier-chef y ajoute un chevron argent."],
 
 /* ---------- P : Institutions ---------- */
 ["P","Quand la Constitution de la Ve République est-elle approuvée par référendum ?","Le 28 septembre 1958",["Le 4 octobre 1958","Le 13 mai 1958","Le 28 octobre 1962"],"Elle est promulguée le 4 octobre 1958."],
@@ -1500,13 +1509,15 @@ Ils occupent des fonctions administratives, techniques et de soutien.
 
 > À retenir : GAV, sous-officiers, officiers, réservistes et civils. L'officier est formé à l'EOGN de Melun et commande des sous-officiers souvent plus expérimentés que lui : le jury testera ta capacité à t'imposer avec humilité.
 `},
-{id:"g6", t:"Découvrir et apprendre la hiérarchie militaire", min:30, lvl:3, xp:200, b:`
+{id:"g6", t:"Découvrir et apprendre la hiérarchie militaire", min:35, lvl:3, xp:220, b:`
 La hiérarchie militaire fixe la place et le niveau de responsabilité de chacun. Elle repose d'abord sur le **grade**, puis, à grade égal, sur l'**ancienneté** dans ce grade. Savoir reconnaître un grade d'un coup d'œil montre au jury que tu t'es réellement projeté dans l'institution, et t'évitera des maladresses dès ton arrivée à l'école.
 
 ## Où lire le grade d'un gendarme ?
-- Sur les **fourreaux d'épaule**, portés avec la tenue de service courante : ce sont eux que représentent les schémas de ce cours.
+- Sur les **fourreaux d'épaule**, portés avec la tenue de service courante : ce sont eux que représentent les dessins de ce cours.
 - Sur le **képi** (ou le postillon pour les femmes) et sur la **vareuse** de la tenue de cérémonie.
 - La **grenade** placée près du bouton indique la subdivision. Dans la gendarmerie départementale et la gendarmerie mobile, elle est surmontée de deux soutaches.
+
+[[schema:fourreau]]
 
 ## La règle des couleurs
 - **Argent** pour la gendarmerie départementale, **or** pour la gendarmerie mobile.
@@ -1515,48 +1526,62 @@ La hiérarchie militaire fixe la place et le niveau de responsabilité de chacun
 [[schema:grades-couleurs]]
 
 ## Les officiers généraux
-Ils se reconnaissent à leurs **étoiles argent**, de deux à cinq, et à leur grenade or. On s'adresse à eux en disant « mon général ».
+Ils se reconnaissent à leurs **étoiles argent**, de deux à cinq. Leur insigne est le même quelle que soit la subdivision.
 
 [[schema:grades-gen]]
 
-## Les officiers supérieurs et subalternes
-Les officiers portent des **galons droits** : du sous-lieutenant (un galon) au colonel (cinq galons). Deux particularités à connaître par cœur :
-- Le **lieutenant-colonel** porte cinq galons, dont le deuxième et le quatrième sont de l'autre métal.
+## Les officiers supérieurs
+Ils portent **quatre ou cinq galons droits**. Deux pièges à connaître par cœur :
+- Le **lieutenant-colonel** porte cinq galons, dont le deuxième et le quatrième sont de l'autre métal. On l'appelle « mon colonel ».
 - Le **chef d'escadron** porte quatre galons. On écrit « chef d'escadron », mais on s'adresse à lui en disant « mon commandant ».
 
-[[schema:grades-off]]
+[[schema:grades-off-sup]]
 
-## Les sous-officiers
-- Les **gendarmes** et les **maréchaux des logis-chefs** portent des **chevrons** : un pour le gendarme sous contrat ou réserviste, deux pour le gendarme de carrière, trois pour le maréchal des logis-chef.
+## Les officiers subalternes et les aspirants
+- Un galon par grade : **sous-lieutenant** un, **lieutenant** deux, **capitaine** trois.
+- Le **sous-lieutenant** n'a qu'un modèle d'insigne, à galon argent, quelle que soit la subdivision.
+- L'**aspirant** élève-officier porte une **boucle or**. L'aspirant de réserve porte un galon argent coupé en son milieu.
+- Le sous-lieutenant et l'aspirant sont appelés « mon lieutenant ».
+
+[[schema:grades-off-sub]]
+
+## Les sous-officiers supérieurs
 - Les **adjudants**, **adjudants-chefs** et **majors** portent un **galon à filet rouge**. Le major y ajoute un galon fin.
-- Le piège classique : l'**adjudant** porte un galon de l'**autre métal** que celui de sa subdivision (or dans la départementale, argent dans la mobile), alors que l'adjudant-chef porte celui de sa subdivision.
+- Le piège classique : l'**adjudant** porte un galon de l'**autre métal** que celui de sa subdivision (or dans la départementale, argent dans la mobile), alors que l'adjudant-chef porte celui de sa subdivision. Pour trancher, regarde la grenade : elle garde toujours la couleur de la subdivision.
 
-[[schema:grades-so]]
+[[schema:grades-so-sup]]
+
+## Les sous-officiers subalternes
+- Ils portent des **chevrons** pointés vers le col : un pour le gendarme sous contrat ou réserviste, deux pour le gendarme de carrière, trois pour le maréchal des logis-chef.
+- L'**élève-gendarme** porte un chevron fin or, surnommé « la frite ». On l'appelle par son nom.
+
+[[schema:grades-so-sub]]
 
 ## Les volontaires
-Les gendarmes adjoints volontaires portent des **fourreaux bleus**. Leurs chevrons bleus marquent l'avancement : aucun pour le gendarme adjoint, un pour la première classe, deux pour le brigadier. Le brigadier-chef y ajoute un chevron argent, et le maréchal des logis porte un chevron argent.
+Les gendarmes adjoints volontaires portent des **fourreaux bleus**. Le gendarme adjoint n'a aucune marque de grade, le brigadier porte deux chevrons bleus, le brigadier-chef y ajoute un chevron argent, et le maréchal des logis porte un chevron argent. Le chevron bleu unique de la « 1re classe » est une distinction, pas un grade.
 
 [[schema:grades-vol]]
 
 ## Comment s'adresser à chacun
-- Aux **officiers** et aux **adjudants** : « mon » suivi du grade (« mon lieutenant », « mon adjudant »). Le sous-lieutenant et l'aspirant sont appelés « mon lieutenant », le lieutenant-colonel « mon colonel ».
-- « Mon » est l'abréviation de « monsieur » : à une femme officier, on dit le grade seul (« lieutenant », « colonel »).
+- Aux **officiers** et aux **adjudants** : « mon » suivi du grade (« mon lieutenant », « mon adjudant »). Le sous-lieutenant et l'aspirant sont appelés « mon lieutenant », le lieutenant-colonel « mon colonel », le chef d'escadron « mon commandant ».
+- « Mon » est l'abréviation de « monsieur » : à une femme, on dit le **grade seul**, sous sa forme féminine, comme le fait la gendarmerie dans ses publications : « colonelle », « commandante », « lieutenante », « adjudante ».
 - Le **major** est appelé « major », le **maréchal des logis-chef** « chef » en pratique.
-- Un **gendarme** est appelé « gendarme », et « chef » par ses subordonnés volontaires.
+- Un **gendarme** est appelé « gendarme », et « chef » par les volontaires qu'il encadre. L'élève-gendarme et le gendarme adjoint sont appelés par leur nom.
 
 ## Les correspondances avec l'armée de Terre
 - **Chef d'escadron** = commandant : le grade vient de la cavalerie.
 - **Maréchal des logis-chef** = sergent-chef.
 - Le grade de **gendarme** se situe entre sergent et sergent-chef.
-- **Brigadier** = caporal ; **brigadier-chef** = caporal-chef.
+- **Brigadier** = caporal ; **brigadier-chef** = caporal-chef ; **maréchal des logis** volontaire = sergent.
 
 ## Exercice
 1. Un militaire porte trois chevrons argent : qui est-ce ? Réponse : un maréchal des logis-chef de la gendarmerie départementale.
 2. Cinq galons or, dont le deuxième et le quatrième argent : qui est-ce ? Réponse : un lieutenant-colonel de la gendarmerie mobile.
-3. Dans une brigade territoriale, un galon or à filet rouge : qui est-ce ? Réponse : un adjudant.
-4. Range dans l'ordre croissant : capitaine, colonel, lieutenant, chef d'escadron, sous-lieutenant, lieutenant-colonel. Réponse : sous-lieutenant, lieutenant, capitaine, chef d'escadron, lieutenant-colonel, colonel.
+3. Grenade argent et galon or à filet rouge : qui est-ce ? Réponse : un adjudant de la gendarmerie départementale.
+4. Un fourreau bleu sans aucune marque : qui est-ce ? Réponse : un gendarme adjoint volontaire.
+5. Range dans l'ordre croissant : capitaine, colonel, lieutenant, chef d'escadron, sous-lieutenant, lieutenant-colonel. Réponse : sous-lieutenant, lieutenant, capitaine, chef d'escadron, lieutenant-colonel, colonel.
 
-> À retenir : argent pour la départementale, or pour la mobile ; étoiles pour les généraux, galons droits pour les officiers ; chevrons pour les gendarmes et les maréchaux des logis-chefs ; galon à filet rouge pour les adjudants, adjudants-chefs et majors, avec le piège de l'adjudant.
+> À retenir : argent pour la départementale, or pour la mobile, bleu pour les volontaires ; étoiles pour les généraux, galons droits pour les officiers, galon à filet rouge pour les adjudants, adjudants-chefs et majors, chevrons pour les gendarmes et les maréchaux des logis-chefs. Deux pièges : l'adjudant porte l'autre métal, le chef d'escadron se dit « mon commandant ».
 `},
 {id:"g7", t:"Devenir officier de gendarmerie : ce que le jury veut voir", min:10, lvl:1, xp:50, b:`
 Le concours ne recrute pas seulement des têtes bien faites : il recrute des chefs. Le jury cherche dans tes réponses les qualités d'un futur commandant d'unité.
@@ -2633,25 +2658,19 @@ const SCHEMAS = {
   ["Sortie","Remercier le jury, sortir calmement"]])}
 };
 
-/* Insignes de grade dessinés en SVG (fourreaux d'épaule), d'après les insignes réglementaires */
-const MET = {ar:"#e8ecf1", or:"#f5c518", rouge:"#d62828", bleu:"#5b8cff"};
+/* Insignes de grade dessinés en SVG, d'après le tableau des grades de la gendarmerie (fourreaux d'épaule) */
+const MET = {ar:"#e8ecf1", or:"#f5c518", rouge:"#d62828", bleu:"#4f86ff"};
 let _insN = 0;
+
+/* Fourreau complet, vu à plat (bouton à gauche) : sert au schéma « lire un fourreau » */
 function insigne(o){
-  /* o = {sub:"gd"|"gm"|"gen"|"vol", galons:[metal...], filet:metal, major:metal, chev:[metal...], stars:n} */
   const id = "ins"+(++_insN);
   const body = o.sub==="vol" ? "#1f3aa8" : "#0b1533";
   const gren = o.sub==="gm" || o.sub==="gen" ? MET.or : MET.ar;
   let marks = "";
   if(o.galons) o.galons.forEach((m,i)=>{ const x = 150 - i*8; marks += `<rect x="${x}" y="7" width="4.5" height="42" fill="${MET[m]}"/>`; });
-  if(o.filet){ marks += `<rect x="146" y="7" width="8" height="42" fill="${MET[o.filet]}"/><rect x="149" y="7" width="2" height="42" fill="${MET.rouge}"/>`; }
-  if(o.major){ marks += `<rect x="134" y="7" width="3.5" height="42" fill="${MET[o.major]}"/><rect x="143" y="7" width="8" height="42" fill="${MET[o.major]}"/><rect x="146" y="7" width="2" height="42" fill="${MET.rouge}"/>`; }
-  if(o.chev) o.chev.forEach((m,i)=>{ const ax = 128 - i*10, ex = 156 - i*10; marks += `<polyline points="${ex},9 ${ax},28 ${ex},47" fill="none" stroke="${MET[m]}" stroke-width="5" stroke-linejoin="miter"/>`; });
-  if(o.stars){
-    const pos = {2:[[120,28],[143,28]],3:[[118,18],[118,38],[142,28]],4:[[112,28],[128,15],[128,41],[146,28]],5:[[106,28],[122,16],[122,40],[140,20],[140,36]]}[o.stars];
-    pos.forEach(([x,y])=>{ marks += `<polygon transform="translate(${x} ${y}) scale(6.2)" points="0,-1 0.235,-0.324 0.951,-0.309 0.38,0.124 0.588,0.809 0,0.4 -0.588,0.809 -0.38,0.124 -0.951,-0.309 -0.235,-0.324" fill="${MET.ar}"/>`; });
-  }
   const soutaches = o.sub==="vol" ? MET.ar : gren;
-  return `<svg class="ins" viewBox="0 0 162 56" role="img" aria-label="${o.label||"insigne"}"><defs><clipPath id="${id}"><polygon points="22,9 160,5 160,51 22,47"/></clipPath></defs>
+  return `<svg class="ins" viewBox="0 0 162 56" role="img" aria-label="${o.label||"fourreau"}"><defs><clipPath id="${id}"><polygon points="22,9 160,5 160,51 22,47"/></clipPath></defs>
   <polygon points="2,28 22,13 22,43" fill="#bfe6f7"/><circle cx="16" cy="28" r="3.6" fill="#fff" opacity=".85"/>
   <polygon points="22,9 160,5 160,51 22,47" fill="${body}"/>
   <g clip-path="url(#${id})">
@@ -2662,45 +2681,109 @@ function insigne(o){
     ${marks}
   </g></svg>`;
 }
-const _gr = (nom, app, role, gd, gm, note="") => `<div class="grow"><div class="gname"><b>${nom}</b><span>${app}</span></div><div class="gins">${gd}${gm!==null?gm:""}</div><div class="grole">${role}${note?`<em>${note}</em>`:""}</div></div>`;
-const _ghead = (a="Départementale (argent)", b="Mobile (or)") => `<div class="grow ghead"><div>Grade et appellation</div><div class="gins"><span>${a}</span>${b?`<span>${b}</span>`:""}</div><div>Rôle habituel</div></div>`;
+
+/* Tuile : le bout du fourreau vu debout, bouton et grenade en haut (côté col), marques de grade en bas (côté épaule).
+   o = {sub:"gd"|"gm"|"gen"|"vol", gren:"ar"|"or", galons:[...], filet:m, major:m, chev:[...], stars:n, eleve:true, boucle:true, reserve:true, label} */
+function tuile(o){
+  const bg = o.sub==="vol" ? "#1b2a8f" : "#0b1533";
+  const g = MET[o.gren || (o.sub==="gm" || o.sub==="gen" ? "or" : "ar")];
+  const sc = o.sub==="vol" ? MET.ar : g;
+  const C = 83;
+  let m = "";
+  if(o.galons){
+    const n = o.galons.length, H = 8, G = 4, tot = n*H + (n-1)*G;
+    o.galons.forEach((c,i)=>{ m += `<rect x="14" y="${C+tot/2-H-i*(H+G)}" width="72" height="${H}" rx="1" fill="${MET[c]}"/>`; });
+  }
+  if(o.filet) m += `<rect x="14" y="${C-8}" width="72" height="16" rx="1" fill="${MET[o.filet]}"/><rect x="14" y="${C-1.4}" width="72" height="2.8" fill="${MET.rouge}"/>`;
+  if(o.major) m += `<rect x="14" y="${C-16}" width="72" height="4" rx="1" fill="${MET[o.major]}"/><rect x="14" y="${C-6}" width="72" height="16" rx="1" fill="${MET[o.major]}"/><rect x="14" y="${C+.6}" width="72" height="2.8" fill="${MET.rouge}"/>`;
+  if(o.chev){
+    const n = o.chev.length, base = C - 11 + (n-1)*6;
+    o.chev.forEach((c,i)=>{ const y = base - i*12; m += `<polyline points="16,${y+22} 50,${y} 84,${y+22}" fill="none" stroke="${MET[c]}" stroke-width="7" stroke-linejoin="miter"/>`; });
+  }
+  if(o.eleve){ const y = C-11; m += `<polyline points="16,${y+22} 50,${y} 84,${y+22}" fill="none" stroke="${MET.or}" stroke-width="4.2"/><polyline points="16,${y+22} 50,${y} 84,${y+22}" fill="none" stroke="${MET.rouge}" stroke-width="1.3" stroke-dasharray="2 2.6"/>`; }
+  if(o.stars){
+    const pos = {2:[[32,C],[68,C]], 3:[[50,C-14],[32,C+12],[68,C+12]], 4:[[50,C-20],[29,C],[71,C],[50,C+20]], 5:[[50,C-20],[27,C-4],[73,C-4],[37,C+19],[63,C+19]]}[o.stars];
+    pos.forEach(([x,y])=>{ m += `<polygon transform="translate(${x} ${y}) scale(10)" points="0,-1 0.235,-0.324 0.951,-0.309 0.38,0.124 0.588,0.809 0,0.4 -0.588,0.809 -0.38,0.124 -0.951,-0.309 -0.235,-0.324" fill="${MET.ar}"/>`; });
+  }
+  if(o.boucle) m += `<path d="M22 108 C36 100 70 80 66 66 C62 56 42 58 44 70 C46 82 66 98 80 106" fill="none" stroke="${MET.or}" stroke-width="5" stroke-linecap="round"/><path d="M22 108 C36 100 70 80 66 66 C62 56 42 58 44 70 C46 82 66 98 80 106" fill="none" stroke="#9a7400" stroke-width="1" stroke-dasharray="1.5 2.5"/>`;
+  if(o.reserve) m += `<rect x="14" y="${C-6}" width="72" height="12" rx="1" fill="${MET.ar}"/><rect x="44" y="${C-6}" width="12" height="12" fill="${bg}"/>`;
+  if(o.vide) m += `<text x="50" y="${C+3}" text-anchor="middle" font-size="9.5" fill="#b9c4ff" font-family="system-ui,sans-serif">aucune marque</text>`;
+  return `<svg class="tuile" viewBox="0 0 100 116" role="img" aria-label="${o.label||"insigne"}">
+  <rect x="1" y="1" width="98" height="114" rx="10" fill="${bg}"/>
+  <polyline points="42,15 50,8 58,15" fill="none" stroke="${sc}" stroke-width="2"/><polyline points="42,21 50,14 58,21" fill="none" stroke="${sc}" stroke-width="2"/>
+  <path d="M50 42 C43 39 41 33 43 25 L46.5 31 L50 22.5 L53.5 31 L57 25 C59 33 57 39 50 42 Z" fill="${g}"/>
+  <circle cx="50" cy="46" r="4.4" fill="${g}"/>
+  ${m}</svg>`;
+}
+
+/* Carte d'un grade */
+const _F = s => `<figure>${s[0]}<figcaption>${s[1]}</figcaption></figure>`;
+const _gc = (nom, abr, tuiles, ins, appH, appF, role, piege="") => `<div class="gcard">
+  <div class="gc-h"><b>${nom}</b>${abr?`<span>${abr}</span>`:""}</div>
+  <div class="gc-t">${tuiles.map(_F).join("")}</div>
+  <div class="gc-l"><i>Insigne</i>${ins}</div>
+  <div class="gc-l"><i>Appellation</i><span class="gc-a"><span><b>H</b> ${appH}</span><span><b>F</b> ${appF}</span></span></div>
+  <div class="gc-l"><i>Rôle</i>${role}</div>
+  ${piege?`<em class="gc-p">${piege}</em>`:""}</div>`;
+const GD = o => [tuile({...o, sub:"gd"}), "Départementale"];
+const GM = o => [tuile({...o, sub:"gm"}), "Mobile"];
 const G5 = (m1, m2) => [m1,m2,m1,m2,m1];
+const N = (n, m) => Array(n).fill(m);
 
 Object.assign(SCHEMAS, {
-"grades-gen": {t:"Officiers généraux · étoiles argent, grenade or", h:`<div class="gtab">${_ghead("Insigne (identique partout)","")}
-  ${_gr("Général d'armée","« mon général »","Directeur général de la gendarmerie, inspecteur général", insigne({sub:"gen",stars:5,label:"5 étoiles"}), null)}
-  ${_gr("Général de corps d'armée","« mon général »","Major général, directeur, commandant de région zonale", insigne({sub:"gen",stars:4,label:"4 étoiles"}), null)}
-  ${_gr("Général de division","« mon général »","Chef de mission à la direction générale, commandant de région zonale", insigne({sub:"gen",stars:3,label:"3 étoiles"}), null)}
-  ${_gr("Général de brigade","« mon général »","Sous-directeur, commandant de région", insigne({sub:"gen",stars:2,label:"2 étoiles"}), null)}</div>`},
+"fourreau": {t:"Lire un fourreau d'épaule", h:`<div class="fv">
+  <svg class="fv-svg" viewBox="0 0 172 92" role="img" aria-label="Fourreau de capitaine de la gendarmerie départementale, légendé">
+    <svg x="5" y="4" width="162" height="56" viewBox="0 0 162 56">${insigne({sub:"gd",galons:N(3,"ar"),label:"capitaine, départementale"}).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</svg>
+    <g stroke="#94a3b8" stroke-width=".6" fill="none"><path d="M21 34 V70"/><path d="M43 36 V70"/><path d="M72 36 V70"/><path d="M147 56 V70"/></g>
+    <g font-family="system-ui,sans-serif" font-size="6.2" fill="currentColor" text-anchor="middle">
+      <circle cx="21" cy="76" r="5" fill="#2563eb"/><text x="21" y="78.2" fill="#fff" font-weight="700">1</text>
+      <circle cx="43" cy="76" r="5" fill="#2563eb"/><text x="43" y="78.2" fill="#fff" font-weight="700">2</text>
+      <circle cx="72" cy="76" r="5" fill="#2563eb"/><text x="72" y="78.2" fill="#fff" font-weight="700">3</text>
+      <circle cx="147" cy="76" r="5" fill="#2563eb"/><text x="147" y="78.2" fill="#fff" font-weight="700">4</text>
+    </g>
+  </svg>
+  <ol class="fv-l"><li><b>Bouton</b>, côté col</li><li><b>Deux soutaches</b> : départementale et mobile</li><li><b>Grenade</b> : argent en départementale, or en mobile</li><li><b>Marques de grade</b>, côté épaule : ici trois galons, un capitaine</li></ol>
+  <p class="fnote">Dans les cartes qui suivent, le fourreau est vu debout et zoomé : grenade en haut, marques de grade en bas. Les chevrons pointent vers le col. La couleur de la grenade indique toujours la subdivision, même quand le galon est de l'autre métal.</p></div>`},
 
-"grades-off": {t:"Officiers supérieurs et subalternes · galons droits", h:`<div class="gtab">${_ghead()}
-  ${_gr("Colonel","« mon colonel »","Commandant de groupement, parfois de région", insigne({sub:"gd",galons:G5("ar","ar"),label:"5 galons argent"}), insigne({sub:"gm",galons:G5("or","or"),label:"5 galons or"}))}
-  ${_gr("Lieutenant-colonel","« mon colonel »","Commandant de groupement ou en second, parfois de compagnie", insigne({sub:"gd",galons:G5("ar","or"),label:"5 galons, 2e et 4e or"}), insigne({sub:"gm",galons:G5("or","ar"),label:"5 galons, 2e et 4e argent"}), "Le 2e et le 4e galon sont de l'autre métal.")}
-  ${_gr("Chef d'escadron","« mon commandant »","Commandant de compagnie ou d'escadron, officier adjoint du groupement", insigne({sub:"gd",galons:["ar","ar","ar","ar"],label:"4 galons argent"}), insigne({sub:"gm",galons:["or","or","or","or"],label:"4 galons or"}))}
-  ${_gr("Capitaine","« mon capitaine »","Commandant de compagnie, d'escadron ou de communauté de brigades", insigne({sub:"gd",galons:["ar","ar","ar"],label:"3 galons argent"}), insigne({sub:"gm",galons:["or","or","or"],label:"3 galons or"}))}
-  ${_gr("Lieutenant","« mon lieutenant »","Commandant de peloton d'escadron, de PSIG ou de brigade", insigne({sub:"gd",galons:["ar","ar"],label:"2 galons argent"}), insigne({sub:"gm",galons:["or","or"],label:"2 galons or"}))}
-  ${_gr("Sous-lieutenant","« mon lieutenant »","Officier en formation ou en début de carrière", insigne({sub:"gd",galons:["ar"],label:"1 galon argent"}), null, "Un insigne unique, à un galon argent.")}</div>`},
+"grades-gen": {t:"Officiers généraux · étoiles", h:`<div class="gcards">
+  ${_gc("Général d'armée","",[[tuile({sub:"gen",stars:5,label:"5 étoiles"}),"Insigne unique"]],"Cinq étoiles argent","« mon général »","« générale »","Directeur général de la gendarmerie, inspecteur général")}
+  ${_gc("Général de corps d'armée","",[[tuile({sub:"gen",stars:4,label:"4 étoiles"}),"Insigne unique"]],"Quatre étoiles argent","« mon général »","« générale »","Major général, directeur, commandant de région zonale")}
+  ${_gc("Général de division","",[[tuile({sub:"gen",stars:3,label:"3 étoiles"}),"Insigne unique"]],"Trois étoiles argent","« mon général »","« générale »","Commandant de région zonale, chef de mission à la direction générale")}
+  ${_gc("Général de brigade","",[[tuile({sub:"gen",stars:2,label:"2 étoiles"}),"Insigne unique"]],"Deux étoiles argent","« mon général »","« générale »","Commandant de région, sous-directeur")}</div>`},
 
-"grades-so": {t:"Sous-officiers · galons à filet rouge et chevrons", h:`<div class="gtab">${_ghead()}
-  ${_gr("Major","« major »","Adjoint d'un commandant d'unité, expert ou spécialiste confirmé", insigne({sub:"gd",major:"ar",label:"galon fin et galon argent à filet rouge"}), insigne({sub:"gm",major:"or",label:"galon fin et galon or à filet rouge"}))}
-  ${_gr("Adjudant-chef","« mon adjudant-chef »","Commandant de brigade ou adjoint, chef de groupe", insigne({sub:"gd",filet:"ar",label:"galon argent à filet rouge"}), insigne({sub:"gm",filet:"or",label:"galon or à filet rouge"}))}
-  ${_gr("Adjudant","« mon adjudant »","Commandant de brigade ou adjoint, chef de groupe", insigne({sub:"gd",filet:"or",label:"galon or à filet rouge"}), insigne({sub:"gm",filet:"ar",label:"galon argent à filet rouge"}), "Piège : le galon est de l'autre métal que celui de la subdivision.")}
-  ${_gr("Maréchal des logis-chef","« chef » en pratique","Adjoint au commandant de brigade, chef de patrouille", insigne({sub:"gd",chev:["ar","ar","ar"],label:"3 chevrons argent"}), insigne({sub:"gm",chev:["or","or","or"],label:"3 chevrons or"}))}
-  ${_gr("Gendarme de carrière","« gendarme », « chef » pour ses subordonnés","Patrouilles, interventions, enquêtes", insigne({sub:"gd",chev:["ar","ar"],label:"2 chevrons argent"}), insigne({sub:"gm",chev:["or","or"],label:"2 chevrons or"}))}
-  ${_gr("Gendarme sous contrat ou réserviste","« gendarme »","Premières années de service ou réserve", insigne({sub:"gd",chev:["ar"],label:"1 chevron argent"}), insigne({sub:"gm",chev:["or"],label:"1 chevron or"}))}</div>`},
+"grades-off-sup": {t:"Officiers supérieurs · cinq ou quatre galons", h:`<div class="gcards">
+  ${_gc("Colonel","COL",[GD({galons:N(5,"ar"),label:"5 galons argent"}),GM({galons:N(5,"or"),label:"5 galons or"})],"Cinq galons argent, or en mobile","« mon colonel »","« colonelle »","Commandant de groupement, parfois de région")}
+  ${_gc("Lieutenant-colonel","LCL",[GD({galons:G5("ar","or"),label:"5 galons, 2e et 4e or"}),GM({galons:G5("or","ar"),label:"5 galons, 2e et 4e argent"})],"Cinq galons, le 2e et le 4e de l'autre métal","« mon colonel »","« colonelle »","Commandant en second de groupement, parfois commandant de compagnie","Piège : deux galons de l'autre métal, mais on dit « mon colonel ».")}
+  ${_gc("Chef d'escadron","CEN",[GD({galons:N(4,"ar"),label:"4 galons argent"}),GM({galons:N(4,"or"),label:"4 galons or"})],"Quatre galons argent, or en mobile","« mon commandant »","« commandante »","Commandant de compagnie ou d'escadron, officier adjoint du groupement","Piège : le grade s'écrit « chef d'escadron », l'appellation est « mon commandant ».")}</div>`},
 
-"grades-vol": {t:"Volontaires · fourreaux bleus", h:`<div class="gtab">${_ghead("Insigne","")}
-  ${_gr("Maréchal des logis","« maréchal des logis »","Grade le plus élevé des volontaires", insigne({sub:"vol",chev:["ar"],label:"1 chevron argent sur fond bleu"}), null)}
-  ${_gr("Brigadier-chef","« brigadier-chef »","Volontaire expérimenté", insigne({sub:"vol",chev:["bleu","bleu","ar"],label:"1 chevron argent et 2 chevrons bleus"}), null)}
-  ${_gr("Brigadier","« brigadier »","Volontaire confirmé", insigne({sub:"vol",chev:["bleu","bleu"],label:"2 chevrons bleus"}), null)}
-  ${_gr("Gendarme adjoint de 1re classe","« première classe » ou par le nom","Agent de police judiciaire adjoint", insigne({sub:"vol",chev:["bleu"],label:"1 chevron bleu"}), null)}
-  ${_gr("Gendarme adjoint","par le nom","Agent de police judiciaire adjoint, en patrouille avec un gendarme", insigne({sub:"vol",label:"sans chevron"}), null)}</div>`},
+"grades-off-sub": {t:"Officiers subalternes et aspirants · un à trois galons", h:`<div class="gcards">
+  ${_gc("Capitaine","CNE",[GD({galons:N(3,"ar"),label:"3 galons argent"}),GM({galons:N(3,"or"),label:"3 galons or"})],"Trois galons argent, or en mobile","« mon capitaine »","« capitaine »","Commandant de compagnie, d'escadron ou de communauté de brigades")}
+  ${_gc("Lieutenant","LTN",[GD({galons:N(2,"ar"),label:"2 galons argent"}),GM({galons:N(2,"or"),label:"2 galons or"})],"Deux galons argent, or en mobile","« mon lieutenant »","« lieutenante »","Commandant de peloton d'escadron, de PSIG ou de brigade")}
+  ${_gc("Sous-lieutenant","SLT",[[tuile({sub:"gd",galons:["ar"],label:"1 galon argent"}),"Insigne unique"]],"Un galon argent, le même partout","« mon lieutenant »","« lieutenante »","Officier en début de carrière ou en fin de formation","Un seul modèle, argent, quelle que soit la subdivision.")}
+  ${_gc("Aspirant","ASP",[[tuile({sub:"gd",boucle:true,label:"boucle or"}),"Élève-officier"],[tuile({sub:"gd",reserve:true,label:"galon argent coupé"}),"Réserve"]],"Boucle or pour l'élève-officier ; galon argent coupé pour la réserve","« mon lieutenant »","« lieutenante »","Élève-officier en première année, ou officier de réserve en formation")}</div>`},
+
+"grades-so-sup": {t:"Sous-officiers supérieurs · galon à filet rouge", h:`<div class="gcards">
+  ${_gc("Major","MAJ",[GD({major:"ar",label:"galon fin et galon argent à filet rouge"}),GM({major:"or",label:"galon fin et galon or à filet rouge"})],"Galon à filet rouge surmonté d'un galon fin, du métal de la subdivision","« major »","« majore »","Adjoint d'un commandant d'unité, expert ou spécialiste confirmé")}
+  ${_gc("Adjudant-chef","ADC",[GD({filet:"ar",label:"galon argent à filet rouge"}),GM({filet:"or",label:"galon or à filet rouge"})],"Galon à filet rouge, du métal de la subdivision","« mon adjudant-chef »","« adjudante-cheffe »","Commandant ou adjoint de brigade, chef de groupe")}
+  ${_gc("Adjudant","ADJ",[GD({filet:"or",label:"galon or à filet rouge, grenade argent"}),GM({filet:"ar",label:"galon argent à filet rouge, grenade or"})],"Galon à filet rouge, de l'autre métal","« mon adjudant »","« adjudante »","Commandant ou adjoint de brigade, chef de groupe","Piège : galon or en départementale, argent en mobile. Regarde la grenade pour la subdivision.")}</div>`},
+
+"grades-so-sub": {t:"Sous-officiers subalternes · chevrons", h:`<div class="gcards">
+  ${_gc("Maréchal des logis-chef","MDC",[GD({chev:N(3,"ar"),label:"3 chevrons argent"}),GM({chev:N(3,"or"),label:"3 chevrons or"})],"Trois chevrons argent, or en mobile","« chef » (en principe « maréchal des logis-chef »)","« cheffe »","Adjoint au commandant de brigade, chef de patrouille")}
+  ${_gc("Gendarme de carrière","GND",[GD({chev:N(2,"ar"),label:"2 chevrons argent"}),GM({chev:N(2,"or"),label:"2 chevrons or"})],"Deux chevrons argent, or en mobile","« gendarme »","« gendarme »","Patrouilles, interventions, enquêtes ; « chef » pour les volontaires qu'il encadre")}
+  ${_gc("Gendarme sous contrat ou réserviste","GND",[GD({chev:["ar"],label:"1 chevron argent"}),GM({chev:["or"],label:"1 chevron or"})],"Un chevron argent, or en mobile (surnom : « monogalon »)","« gendarme »","« gendarme »","Premières années après l'école, ou réserve")}
+  ${_gc("Élève-gendarme","ELG",[[tuile({sub:"gd",gren:"or",eleve:true,label:"chevron fin or"}),"Insigne unique"]],"Un chevron fin or (surnom : « la frite »)","par le nom","par le nom","En formation en école de gendarmerie","Ce n'est pas un grade à proprement parler.")}</div>`},
+
+"grades-vol": {t:"Volontaires · fourreaux bleus", h:`<div class="gcards">
+  ${_gc("Maréchal des logis","MDL",[[tuile({sub:"vol",chev:["ar"],label:"1 chevron argent sur fond bleu"}),"Insigne"]],"Un chevron argent sur fond bleu","« maréchal des logis »","« maréchale des logis »","Grade le plus élevé des volontaires (équivalent de sergent)")}
+  ${_gc("Brigadier-chef","BRC",[[tuile({sub:"vol",chev:["bleu","bleu","ar"],label:"1 chevron argent et 2 chevrons bleus"}),"Insigne"]],"Un chevron argent au-dessus de deux chevrons bleus","« brigadier-chef »","« brigadière-cheffe »","Volontaire expérimenté (équivalent de caporal-chef)")}
+  ${_gc("Brigadier","BRI",[[tuile({sub:"vol",chev:["bleu","bleu"],label:"2 chevrons bleus"}),"Insigne"]],"Deux chevrons bleus","« brigadier »","« brigadière »","Volontaire confirmé (équivalent de caporal)")}
+  ${_gc("Gendarme adjoint volontaire","GAV",[[tuile({sub:"vol",vide:true,label:"sans marque"}),"Insigne"]],"Fourreau bleu, sans marque de grade","par le nom","par le nom","Agent de police judiciaire adjoint, en patrouille avec un gendarme","Un chevron bleu peut distinguer la 1re classe : c'est une distinction, pas un grade.")}</div>`},
 
 "grades-couleurs": {t:"Une couleur par subdivision", h:`<div class="g3">
   <div class="node"><b>Argent</b><small>Gendarmerie départementale et formations rattachées (outre-mer, transports aériens, armement), gendarmerie de l'air (avec l'épervier)</small></div>
   <div class="node"><b>Or</b><small>Gendarmerie mobile, garde républicaine (grenade sans soutaches), gendarmerie maritime (avec l'ancre)</small></div>
   <div class="node"><b>Bleu</b><small>Fourreaux des volontaires (gendarmes adjoints)</small></div></div>
-  <p class="fnote">Le corps de soutien technique et administratif porte des galons argent, sans les deux soutaches au-dessus de la grenade. Les dessins de ce cours sont des schémas simplifiés des fourreaux d'épaule.</p>`}
+  <p class="fnote">Le corps de soutien technique et administratif porte des galons argent, sans les deux soutaches au-dessus de la grenade. Les dessins de ce cours sont des schémas simplifiés.</p>`}
 });
 
 /* Vidéos YouTube vérifiées (titre et chaîne contrôlés le 27/11/2026, intégration autorisée) */
