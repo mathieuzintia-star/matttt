@@ -603,6 +603,27 @@ a.vcard:hover{border-color:var(--blue)}
 .pl-h:first-child{margin-top:2px}
 .gc-mini{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 #view-cours,#coursLesson,.lesson,.lbody>*,.fig{min-width:0;max-width:100%}
+#view-epreuves,#view-epreuves>*,.epwrap,.epwrap>*,.epc,.epc>.lbody,.epwrap .tablewrap{min-width:0;max-width:100%}
+.eptab{min-width:520px}
+.eptabs{display:flex;gap:8px;flex-wrap:wrap}
+.eptabs button{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.eptabs button:hover{color:var(--ink)}
+.eptabs button[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.epwrap{display:grid;gap:12px}
+.epwrap>.lbody p:first-child{margin-top:0}
+.epc{border:1px solid var(--line);border-radius:12px;background:var(--card-2)}
+.epc>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px}
+.epc>summary::-webkit-details-marker{display:none}
+.epc>summary::before{content:"▸";color:var(--blue-2);transition:transform .15s}
+.epc[open]>summary::before{transform:rotate(90deg)}
+.ept{font-weight:700;font-size:16px;color:var(--ink);flex:1;min-width:180px}
+.epm{display:flex;gap:6px;flex-wrap:wrap}
+.epm i{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue-2)}
+.epc>.lbody{padding:0 18px 14px;border-top:1px solid var(--line)}
+.eptab td,.eptab th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.eptab th{background:var(--card-2)}
+.eplk{border:0;background:none;color:var(--blue-2);font-weight:600;padding:0;margin-right:12px;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.epex{background:var(--card);border-left:4px solid var(--blue);border-radius:8px;padding:12px 16px}
 .ttab{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .ttab table{width:100%;border-collapse:collapse;font-size:13px}
 .ttab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding:9px 12px;border-bottom:1px solid var(--line)}
@@ -680,6 +701,7 @@ a.vcard:hover{border-color:var(--blue)}
     <symbol id="i-cat-G" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M12 9V7M10 5c1-1 3-1 4 0M12 2c-1 1.5 0 2.5 0 3"/></symbol>
     <symbol id="i-cat-A" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
     <symbol id="i-cat-V" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -698,6 +720,7 @@ a.vcard:hover{border-color:var(--blue)}
     <button data-tab="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Accueil</button>
     <button class="cta" data-go="quick"><svg class="i"><use href="#i-bolt"/></svg>Révision rapide</button>
     <button data-tab="quiz"><svg class="i"><use href="#i-quiz"/></svg>Quiz</button>
+    <button data-tab="epreuves"><svg class="i"><use href="#i-list"/></svg>Épreuves et méthodes</button>
     <button data-tab="cours"><svg class="i"><use href="#i-book"/></svg>Cours</button>
     <button data-tab="cards"><svg class="i"><use href="#i-cards"/></svg>Flashcards</button>
     <button data-tab="oral"><svg class="i"><use href="#i-mic"/></svg>Oral</button>
@@ -940,6 +963,13 @@ a.vcard:hover{border-color:var(--blue)}
     </section>
   </div>
 
+  <!-- ÉPREUVES ET MÉTHODES -->
+  <div class="wide" id="view-epreuves" hidden>
+    <section class="hero"><h1>Épreuves et méthodes</h1><p>Chaque épreuve des concours officier et sous-officier : durée, coefficient, attentes du jury et méthode pas à pas.</p></section>
+    <div class="eptabs" id="epTabs" role="tablist"></div>
+    <section class="card epwrap" id="epBody"></section>
+  </div>
+
   <!-- DOCUMENTS -->
   <div class="wide" id="view-docs" hidden>
     <section class="hero"><h1>Documents du concours</h1><p>Annales, rapports de jury, textes officiels, codes et sources de révision, plus tes propres fichiers.</p></section>
@@ -1001,6 +1031,7 @@ a.vcard:hover{border-color:var(--blue)}
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="sh">Menu<button id="closePlus" aria-label="Fermer"><svg class="i" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div>
     <nav>
+      <button data-tab="epreuves"><svg class="i"><use href="#i-list"/></svg>Épreuves et méthodes</button>
       <button data-tab="cours"><svg class="i"><use href="#i-book"/></svg>Cours et fiches</button>
       <button data-tab="oral"><svg class="i"><use href="#i-mic"/></svg>Simulateur d'oral</button>
       <button data-tab="sport"><svg class="i"><use href="#i-run"/></svg>Préparation sportive</button>
@@ -3422,6 +3453,444 @@ Ils montrent ton raisonnement :
 ];
 const COURS = [COURS_1[0], ...COURS_G, ...COURS_1.slice(1), ...COURS_2, ...(typeof COURS_HG!=="undefined"?COURS_HG:[]), ...COURS_3];
 
+/* ===================== RUBRIQUE « ÉPREUVES ET MÉTHODES » ===================== */
+const EP_TABS = [
+  ["vue","Vue d'ensemble"],
+  ["og","Officier (OG UNIV)"],
+  ["sog","Sous-officier (SOG)"],
+  ["diss","La dissertation"],
+  ["synth","Synthèse et option HG"],
+  ["oraux","Les oraux"],
+  ["jourj","Le jour J"]
+];
+let epTab = "vue";
+
+const _lk = (id, t) => `<button class="eplk" data-lesson="${id}">${t} →</button>`;
+const _ep = (o) => `<details class="epc"${o.open?" open":""}>
+  <summary><span class="ept">${o.t}</span><span class="epm">${o.m.map(x=>`<i>${x}</i>`).join("")}</span></summary>
+  <div class="lbody">${o.b}</div></details>`;
+
+const EP = {};
+
+/* ---------- VUE D'ENSEMBLE ---------- */
+EP.vue = `
+<div class="lbody">
+<p>Cette rubrique rassemble <b>tout ce qu'il faut savoir sur chaque épreuve</b> : durée, coefficient, note éliminatoire, ce que le jury attend, et la méthode pour y répondre. Les chiffres viennent des pages officielles de la gendarmerie et des arrêtés ; les dates sont prévisionnelles, ta convocation fait foi.</p>
+
+<h3>Les deux concours en un coup d'œil</h3>
+<div class="tablewrap"><table class="eptab">
+<thead><tr><th></th><th>Officier – OG UNIV</th><th>Sous-officier – SOG externe</th></tr></thead>
+<tbody>
+<tr><td><b>Diplôme exigé</b></td><td>Master (ou dernière année de master)</td><td>Bac ou titre de niveau 4</td></tr>
+<tr><td><b>Âge</b></td><td>27 ans au plus au 1er janvier de l'année du concours</td><td>17 à 35 ans au 1er janvier de l'année du concours</td></tr>
+<tr><td><b>Écrits</b></td><td>3 épreuves de 4 à 5 h (coef. 5 chacune)</td><td>1 épreuve de culture générale de 3 h (coef. 7)</td></tr>
+<tr><td><b>Oraux</b></td><td>Oral d'aptitude (coef. 8), oral défense et sécurité (coef. 4), langue (coef. 3)</td><td>Entretien avec le jury (coef. 7)</td></tr>
+<tr><td><b>Autres</b></td><td>Tests et entretien psychologue (non notés)</td><td>Tests de personnalité et psychologue (non notés), épreuve numérique (coef. 1)</td></tr>
+<tr><td><b>Sport</b></td><td>50 m nage, 50 m, 3 000 m, tractions, abdominaux (coef. 3)</td><td>Parcours d'obstacles, tractions, transport de poids (coef. 3)</td></tr>
+<tr><td><b>Calendrier 2027</b></td><td>Inscription avant le 8 janvier 2027 ; écrits les 9 et 10 mars ; oraux et sport à Melun du 18 mai au 11 juin</td><td>Session de mars 2027 : inscription jusqu'au 31 décembre 2026 et écrit le 24 mars 2027 selon digiSchool (non officiel, à vérifier dans l'arrêté d'ouverture)</td></tr>
+<tr><td><b>Après la réussite</b></td><td>Formation d'officier à l'EOGN (Melun)</td><td>Environ 12 mois de formation en école de gendarmerie</td></tr>
+</tbody></table></div>
+
+<div class="key"><span class="k">Ce qu'il faut retenir</span>
+Les deux concours reposent sur le même socle : <b>savoir écrire une dissertation</b>, <b>tenir un oral face à un jury</b> et <b>réussir le sport</b>. Tout ce que tu travailles pour l'OG UNIV te sert aussi pour le SOG. La différence : l'OG UNIV demande en plus la note de synthèse, l'option histoire-géographie, l'oral défense et sécurité et l'anglais.</div>
+
+<h3>Les notes éliminatoires : la règle qui fait le plus de dégâts</h3>
+<p>Une note sous le seuil élimine, même si tes autres notes sont excellentes. Retiens-les par cœur :</p>
+<ul>
+<li><b>OG UNIV</b> : moins de 5/20 à n'importe quel écrit ; moins de 8/20 à l'oral d'aptitude ; moins de 5/20 à l'oral défense et sécurité ; moins de 7/20 de moyenne au sport.</li>
+<li><b>SOG</b> : moins de 6/20 à l'écrit de culture générale, à l'entretien avec le jury ou au sport.</li>
+</ul>
+
+<h3>Comment utiliser cette rubrique</h3>
+<ol>
+<li>Lis l'onglet de ton concours pour connaître chaque épreuve.</li>
+<li>Apprends ensuite <b>la dissertation</b> : c'est la méthode qui rapporte le plus de points dans les deux concours.</li>
+<li>Pour l'OG UNIV, enchaîne avec l'onglet <b>Synthèse et option HG</b>.</li>
+<li>Termine par <b>Les oraux</b> et relis <b>Le jour J</b> la semaine de chaque épreuve.</li>
+</ol>
+</div>`;
+
+/* ---------- OG UNIV ---------- */
+EP.og = `
+<div class="lbody">
+<p>Le concours se passe en deux temps : les <b>écrits d'admissibilité</b> en mars, puis, si tu es admissible, les <b>épreuves d'admission</b> à Melun (oraux, sport, psychologue). Ton option écrite (histoire-géographie) et ta langue (anglais) sont choisies à l'inscription et <b>ne peuvent plus changer après le 8 janvier 2027</b>.</p>
+<div class="tablewrap"><table class="eptab">
+<thead><tr><th>Épreuve</th><th>Durée</th><th>Coef.</th><th>Éliminatoire</th></tr></thead>
+<tbody>
+<tr><td>Culture générale (écrit)</td><td>5 h</td><td>5</td><td>&lt; 5/20</td></tr>
+<tr><td>Note de synthèse (écrit)</td><td>4 h</td><td>5</td><td>&lt; 5/20</td></tr>
+<tr><td>Option histoire-géographie (écrit)</td><td>4 h</td><td>5</td><td>&lt; 5/20</td></tr>
+<tr><td>Oral d'aptitude</td><td>20 min de préparation, 30 min d'oral</td><td>8</td><td>&lt; 8/20</td></tr>
+<tr><td>Oral défense et sécurité intérieure</td><td>20 min de préparation, 30 min d'oral</td><td>4</td><td>&lt; 5/20</td></tr>
+<tr><td>Langue (anglais)</td><td>20 min de préparation, 30 min d'oral</td><td>3</td><td>non</td></tr>
+<tr><td>Épreuves sportives</td><td>chronométrées</td><td>3</td><td>moyenne &lt; 7/20</td></tr>
+<tr><td>Tests et entretien avec un psychologue</td><td>–</td><td>non noté</td><td>–</td></tr>
+</tbody></table></div>
+<p class="small muted">Le plus gros coefficient est l'oral d'aptitude (8) : un candidat moyen à l'écrit peut remonter à l'oral, et l'inverse est vrai.</p>
+</div>
+
+${_ep({open:true, t:"Culture générale – 5 h – coef. 5", m:["Écrit","Dissertation","Éliminatoire &lt; 5"], b:`
+<p><b>Le sujet.</b> Une dissertation sur les idées et les faits politiques, économiques et sociaux en France et dans le monde <b>depuis le début du XXe siècle</b>. Le sujet est une question ou une notion : par exemple « La sécurité est-elle la condition de la liberté ? » ou « Le travail ».</p>
+<p><b>Ce que le jury attend :</b></p>
+<ul>
+<li>une <b>problématique</b> claire, posée en introduction ;</li>
+<li>un <b>plan apparent</b> en deux ou trois parties, équilibré et annoncé ;</li>
+<li>des <b>exemples précis et datés</b> (lois, événements, auteurs, chiffres) qui couvrent le XXe et le XXIe siècle, pas seulement l'actualité ;</li>
+<li>une <b>expression correcte</b> : l'orthographe est sanctionnée.</li>
+</ul>
+<p><b>Gestion des 5 heures, étape par étape :</b></p>
+<ol>
+<li>0 h 00 – 0 h 20 : analyse du sujet (définir chaque mot, délimiter le temps et l'espace).</li>
+<li>0 h 20 – 1 h 00 : recherche des idées et des exemples au brouillon, en vrac.</li>
+<li>1 h 00 – 1 h 30 : problématique et plan détaillé (parties, sous-parties, exemples placés).</li>
+<li>1 h 30 – 2 h 00 : rédaction de l'introduction et de la conclusion au brouillon.</li>
+<li>2 h 00 – 4 h 30 : rédaction au propre, directement (pas de développement au brouillon, tu n'as pas le temps).</li>
+<li>4 h 30 – 5 h 00 : relecture ciblée (accords, homophones, noms propres, dates).</li>
+</ol>
+<p>Méthode complète dans l'onglet <b>La dissertation</b>. ${_lk("c1","Ce que le jury attend en culture générale")} ${_lk("c5","Construire ta banque de références")}</p>`})}
+
+${_ep({t:"Note de synthèse – 4 h – coef. 5", m:["Écrit","≈ 600 mots","Éliminatoire &lt; 5"], b:`
+<p><b>Le sujet.</b> Un dossier d'environ 40 pages (articles, rapports, extraits de lois, statistiques). Tu dois en tirer une note d'environ <b>600 mots</b>, avec un <b>plan classique</b> (introduction, deux parties, deux sous-parties) et <b>aucune opinion personnelle</b> ni connaissance extérieure au dossier.</p>
+<p><b>Les reproches du jury 2026 :</b> dépassement du nombre de mots, sous-titres absents ou mal rédigés, enchaînement logique faible.</p>
+<p>Méthode complète dans l'onglet <b>Synthèse et option HG</b>. ${_lk("m5","La note de synthèse : méthode")}</p>`})}
+
+${_ep({t:"Option histoire-géographie – 4 h – coef. 5", m:["Écrit","Sans documents","Éliminatoire &lt; 5"], b:`
+<p><b>Le sujet.</b> Une dissertation <b>sans documentation</b> sur un thème d'histoire (France et monde de 1945 à nos jours) <b>ou</b> de géographie (milieux, espaces urbains et ruraux, développement, géopolitique, environnement, aménagement).</p>
+<p><b>Les derniers sujets :</b> 2021 « Les États-Unis et l'Europe depuis 1945 » ; 2022 « La Russie : maîtrise et peuplement d'un État intercontinental » ; 2023 « L'extension de l'Europe à l'Est, 1989-2014 » ; 2024 « Les espaces ruraux dans le monde » ; 2025 « Enjeux et tensions en mer de Chine » ; 2026 « Détroits maritimes, interfaces stratégiques ». Moyennes entre 7,5 et 10,4 : la marche est haute.</p>
+<p><b>Ce qui fait perdre des points :</b> traiter un sujet de géographie comme un sujet d'histoire ou de culture générale, oublier les définitions, ne parler que d'actualité, ne faire <b>aucun croquis</b>.</p>
+<p>${_lk("hg0","Commencer le chapitre histoire-géographie")}</p>`})}
+
+${_ep({t:"Oral d'aptitude – coef. 8", m:["Oral","20 + 30 min","Éliminatoire &lt; 8"], b:`
+<p><b>Déroulé.</b> Tu tires au sort un sujet de culture générale. Tu peux en demander un second <b>dans la première minute</b> (le premier est alors abandonné). 20 minutes de préparation, puis un <b>exposé d'environ 10 minutes</b>, suivi d'un échange avec le jury sur le sujet, ton parcours et ta motivation.</p>
+<p><b>Ce que le jury évalue :</b> ta capacité à raisonner vite, à structurer, à défendre une position nuancée, ton aisance, ta motivation pour l'état d'officier et ta connaissance de la gendarmerie.</p>
+<p>C'est l'épreuve la plus lourde du concours (coef. 8) avec la note éliminatoire la plus haute (8/20). Méthode dans l'onglet <b>Les oraux</b>. ${_lk("o1","L'oral d'aptitude")}</p>`})}
+
+${_ep({t:"Oral défense et sécurité intérieure – coef. 4", m:["Oral","20 + 30 min","Éliminatoire &lt; 5"], b:`
+<p><b>Déroulé.</b> Un sujet ou des questions sur l'organisation générale de la défense et la sécurité intérieure. La base officielle est le livret « Organisation générale de la défense et sécurité intérieure ».</p>
+<p><b>Ce qu'il faut maîtriser :</b> les notions (défense, sécurité nationale, sécurité intérieure), qui décide (président, Premier ministre, ministres, préfets), les fonctions stratégiques, la dissuasion, l'OTAN et l'Europe de la défense, les menaces (terrorisme, criminalité organisée, cyber) et la place de la gendarmerie.</p>
+<p>${_lk("d1","Chapitre défense et sécurité intérieure")} ${_lk("o2","Méthode de l'oral défense et sécurité")}</p>`})}
+
+${_ep({t:"Anglais – coef. 3", m:["Oral","20 + 30 min","Non éliminatoire"], b:`
+<p><b>Déroulé.</b> Un article de presse en anglais, <b>sans dictionnaire</b>. Tu en traduis un passage en français, puis tu le commentes en anglais et tu réponds aux questions du jury.</p>
+<p>Méthode dans l'onglet <b>Les oraux</b>.</p>`})}
+
+${_ep({t:"Épreuves sportives – coef. 3", m:["Sport","Moyenne &lt; 7 éliminatoire"], b:`
+<p>Cinq épreuves : <b>50 m nage libre, 50 m course, 3 000 m, tractions (ou suspension à la barre), abdominaux</b>. C'est la <b>moyenne</b> qui est éliminatoire sous 7/20, pas chaque épreuve.</p>
+<p>Calcule tes notes avec le barème dans la rubrique <button class="eplk" data-tab="sport">Préparation sportive →</button></p>`})}
+
+${_ep({t:"Psychologue et tests – non notés", m:["Admission"], b:`
+<p>Des questionnaires écrits puis un entretien avec un psychologue. Ce n'est pas noté, mais le psychologue transmet un avis au jury. Réponds avec sincérité et cohérence : les questionnaires repèrent les réponses contradictoires.</p>`})}
+`;
+
+/* ---------- SOG ---------- */
+EP.sog = `
+<div class="lbody">
+<p>Le concours externe de sous-officier comporte <b>une seule épreuve écrite</b> (admissibilité), puis une série d'épreuves d'admission sur quelques jours. Jusqu'à deux sessions par an : mars et septembre.</p>
+<div class="tablewrap"><table class="eptab">
+<thead><tr><th>Épreuve</th><th>Durée</th><th>Coef.</th><th>Éliminatoire</th></tr></thead>
+<tbody>
+<tr><td>Culture générale (écrit)</td><td>3 h</td><td>7</td><td>&lt; 6/20</td></tr>
+<tr><td>Tests de personnalité et entretien avec un psychologue</td><td>–</td><td>non noté</td><td>–</td></tr>
+<tr><td>Entretien avec le jury</td><td>10 min de préparation, 20 min d'entretien</td><td>7</td><td>&lt; 6/20</td></tr>
+<tr><td>Épreuve numérique (QCM)</td><td>30 min</td><td>1</td><td>non</td></tr>
+<tr><td>Épreuve sportive</td><td>chronométrée</td><td>3</td><td>&lt; 6/20</td></tr>
+</tbody></table></div>
+<p class="small muted">Source : page officielle « Sous-officier (SOG) externe » de la gendarmerie. Les dates de la session de mars 2027 (inscription jusqu'au 31 décembre 2026, écrit le 24 mars 2027) viennent de digiSchool : vérifie-les dans l'arrêté d'ouverture.</p>
+<div class="key"><span class="k">Attention à la date limite</span>Si tu vises la session de mars 2027, l'inscription se ferait <b>avant fin décembre 2026</b>, soit dans quelques semaines. Vérifie la date exacte sur ton espace candidat dès maintenant.</div>
+</div>
+
+${_ep({open:true, t:"Culture générale – 3 h – coef. 7", m:["Écrit","Argumentation","Éliminatoire &lt; 6"], b:`
+<p><b>Le sujet.</b> Une question de société ou d'actualité. D'après la page officielle, l'épreuve évalue ta culture générale et tes qualités de rédaction : tu dois <b>défendre un point de vue par une argumentation pertinente</b>.</p>
+<p><b>La différence avec l'OG UNIV :</b> au SOG, on attend que tu <b>prennes position</b> clairement (en restant nuancé). À l'OG UNIV, on attend surtout une réflexion problématisée qui explore les différentes réponses possibles.</p>
+<p><b>Le plan qui marche le mieux :</b> le plan dialectique « oui… mais… donc » (voir l'onglet <b>La dissertation</b>), avec une réponse nette dans la conclusion.</p>
+<p><b>Gestion des 3 heures, étape par étape :</b></p>
+<ol>
+<li>0 h 00 – 0 h 15 : analyse du sujet et des mots clés.</li>
+<li>0 h 15 – 0 h 45 : idées et exemples au brouillon, puis choix de ta position.</li>
+<li>0 h 45 – 1 h 05 : plan détaillé et introduction au brouillon.</li>
+<li>1 h 05 – 2 h 45 : rédaction au propre.</li>
+<li>2 h 45 – 3 h 00 : relecture de l'orthographe.</li>
+</ol>
+<p><b>Longueur visée :</b> environ trois à quatre pages manuscrites. Mieux vaut une copie plus courte, bien construite et sans fautes, qu'une longue copie confuse.</p>`})}
+
+${_ep({t:"Entretien avec le jury – 10 + 20 min – coef. 7", m:["Oral","Question d'actualité","Éliminatoire &lt; 6"], b:`
+<p><b>Déroulé.</b> Tu tires au sort une question d'actualité. 10 minutes de préparation, puis 20 minutes d'entretien. Le jury évalue ta <b>motivation</b>, ta <b>culture générale</b>, ton <b>expression</b>, ton <b>raisonnement</b> et ton <b>équilibre émotionnel</b>.</p>
+<p><b>Comment t'y prendre, étape par étape :</b></p>
+<ol>
+<li>Pendant la préparation : définis le sujet, trouve deux ou trois arguments et un exemple concret pour chacun, note une phrase de conclusion.</li>
+<li>Commence par une courte présentation du sujet (pourquoi il est d'actualité), puis donne ton avis argumenté.</li>
+<li>Laisse le jury relancer : réponds court, regarde-le, et ne t'énerve pas s'il te contredit (il teste ton calme).</li>
+<li>Prépare à l'avance ta présentation personnelle et ta motivation : pourquoi la gendarmerie, pourquoi sous-officier, quelle unité t'attire.</li>
+</ol>
+<p>${_lk("o3","Se présenter et parler de sa motivation")} ${_lk("o4","La posture et la gestion du stress")}</p>`})}
+
+${_ep({t:"Épreuve numérique – 30 min – coef. 1", m:["QCM"], b:`
+<p>Un questionnaire à choix multiples sur tes connaissances et compétences numériques : bureautique, internet, sécurité informatique (mots de passe, hameçonnage), données personnelles, réseaux sociaux. Coefficient faible, mais des points faciles à prendre.</p>
+<p>${_lk("a1","Comprendre l'intelligence artificielle")}</p>`})}
+
+${_ep({t:"Épreuve sportive – coef. 3", m:["Sport","Éliminatoire &lt; 6"], b:`
+<p>D'après la page officielle, trois épreuves :</p>
+<ul>
+<li><b>un parcours d'obstacles</b> chronométré (motricité et endurance) ;</li>
+<li><b>une épreuve de tractions</b> (maîtrise technique et résistance) ;</li>
+<li><b>un transport de poids</b> : 45 kg pour les hommes, 25 kg pour les femmes (puissance musculaire).</li>
+</ul>
+<p>Un <b>certificat médical de moins d'un an</b> est obligatoire. Le détail exact des exercices figure dans ta convocation.</p>`})}
+
+${_ep({t:"Psychologue et tests de personnalité – non notés", m:["Admission"], b:`
+<p>Des questionnaires à choix multiples, puis un entretien qui évalue ta capacité à t'adapter à l'emploi. Sois sincère et cohérent.</p>`})}
+`;
+
+/* ---------- LA DISSERTATION ---------- */
+EP.diss = `
+<div class="lbody">
+<p>La dissertation est l'épreuve commune aux deux concours. Elle suit toujours la même architecture : <b>introduction → développement en deux ou trois parties → conclusion</b>. Voici comment construire chaque morceau, étape par étape, avec un exemple complet à la fin.</p>
+</div>
+
+${_ep({open:true, t:"1. Analyser le sujet (le plus important)", m:["15 à 20 min"], b:`
+<p>La moitié des mauvaises copies le sont à cause d'un sujet mal compris. Procède dans l'ordre :</p>
+<ol>
+<li><b>Recopie le sujet</b> en haut de ton brouillon et souligne chaque mot important.</li>
+<li><b>Définis chaque mot</b>, y compris les petits (« et », « ou », « est-il », « faut-il »). Exemple : dans « La sécurité est-elle la première des libertés ? », « première » peut vouloir dire la plus importante <i>ou</i> celle qui vient avant les autres.</li>
+<li><b>Repère le type de sujet :</b> une question fermée (« Faut-il… ? », « Est-ce que… ? »), une notion seule (« L'État »), deux notions reliées (« Liberté et sécurité »), une citation à discuter.</li>
+<li><b>Délimite le cadre :</b> quelle période (depuis 1900 pour la culture générale OG), quel espace (France, Europe, monde).</li>
+<li><b>Cherche le paradoxe ou la tension</b> : qu'est-ce qui pose problème dans ce sujet ? C'est ce qui donnera ta problématique.</li>
+</ol>
+<p>${_lk("m1","Leçon : analyser le sujet")}</p>`})}
+
+${_ep({t:"2. Trouver la problématique", m:["Une question"], b:`
+<p>La problématique est <b>la question centrale</b> à laquelle toute ta copie va répondre. Ce n'est pas le sujet recopié : c'est le sujet reformulé pour faire apparaître la tension.</p>
+<ul>
+<li>Sujet : « La sécurité est-elle la première des libertés ? »</li>
+<li>Mauvaise problématique : « La sécurité est-elle la première des libertés ? » (simple répétition).</li>
+<li>Bonne problématique : « Dans quelle mesure la protection des personnes, condition de l'exercice des libertés, peut-elle aussi devenir le prétexte de leur restriction ? »</li>
+</ul>
+<p><b>Méthode :</b> écris « Dans quelle mesure… », « En quoi… » ou « Comment concilier… », puis place les deux termes en tension.</p>
+<p>${_lk("m2","Leçon : problématique et plan")}</p>`})}
+
+${_ep({t:"3. Choisir le plan : les quatre types", m:["2 ou 3 parties"], b:`
+<div class="tablewrap"><table class="eptab">
+<thead><tr><th>Plan</th><th>Structure</th><th>Quand l'utiliser</th></tr></thead>
+<tbody>
+<tr><td><b>Dialectique</b></td><td>I. Thèse – II. Antithèse – (III. Synthèse/dépassement)</td><td>Question fermée (« Faut-il… ? »), citation à discuter. Le plus courant.</td></tr>
+<tr><td><b>Thématique</b></td><td>I. Aspect politique – II. Aspect économique – III. Aspect social</td><td>Sujet notion (« Le travail »), quand il faut faire le tour d'une question.</td></tr>
+<tr><td><b>Analytique</b></td><td>I. Constat – II. Causes – III. Conséquences ou solutions</td><td>Sujet sur un phénomène (« La montée des violences urbaines »).</td></tr>
+<tr><td><b>Comparatif</b></td><td>I. Ressemblances – II. Différences</td><td>Sujet à deux termes (« Police et gendarmerie »).</td></tr>
+</tbody></table></div>
+<p><b>Deux ou trois parties ?</b> Les deux sont acceptés. Deux parties bien remplies valent mieux que trois parties dont une est vide. Pour l'option HG, la plupart des corrigés utilisent trois parties.</p>`})}
+
+${_ep({t:"4. Le plan dialectique en détail", m:["Thèse","Antithèse","Synthèse"], b:`
+<p>Le plan dialectique confronte deux réponses opposées, puis les dépasse.</p>
+<ol>
+<li><b>I. La thèse</b> : la réponse « oui », la plus naturelle. Tu montres en quoi l'affirmation du sujet est vraie, avec des arguments et des exemples.</li>
+<li><b>II. L'antithèse</b> : la réponse « mais ». Tu montres les limites de la thèse. Attention : l'antithèse <b>ne contredit pas mot pour mot</b> la thèse (sinon la copie se détruit elle-même), elle montre ses limites ou ses dangers.</li>
+<li><b>III. La synthèse</b> (ou dépassement) : la réponse « donc ». Tu proposes une réponse plus fine qui tient compte des deux premières parties : une condition, un équilibre, un changement de point de vue. Ce n'est <b>pas un résumé</b> de I et II, ni un compromis mou « un peu des deux ».</li>
+</ol>
+<p><b>Exemple sur « La sécurité est-elle la première des libertés ? » :</b></p>
+<ul>
+<li>I. Oui, la sécurité est la condition de toutes les libertés (sans protection, aucune liberté n'est réelle : Hobbes, la Déclaration de 1789 qui fait de la « sûreté » un droit naturel, l'État de droit qui protège).</li>
+<li>II. Mais la recherche de sécurité peut menacer les libertés (état d'urgence 2015-2017 et transfert de mesures dans le droit commun par la loi SILT de 2017, surveillance numérique, Patriot Act américain de 2001).</li>
+<li>III. Donc la sécurité n'est une liberté que si elle reste encadrée par le droit (contrôle du juge et du Conseil constitutionnel, principe de proportionnalité, rôle des forces de l'ordre au service des libertés).</li>
+</ul>
+<p><b>Au SOG</b>, ta conclusion doit trancher : par exemple « oui, à condition que… ».</p>`})}
+
+${_ep({t:"5. L'introduction en 5 étapes (avec l'amorce)", m:["≈ 15 lignes"], b:`
+<p>L'introduction est lue en premier et donne au correcteur sa première impression. Rédige-la entièrement au brouillon. Elle tient en un seul paragraphe, ou deux au maximum, et comporte cinq éléments dans cet ordre :</p>
+<ol>
+<li><b>L'amorce</b> (ou accroche) : 2 à 3 lignes qui amènent le sujet. Elle doit être <b>précise et liée au sujet</b>. Quatre façons de la faire :
+  <ul>
+  <li>un <b>fait d'actualité</b> daté (« Le 13 novembre 2015, … ») ;</li>
+  <li>un <b>événement historique</b> (« En 1789, la Déclaration des droits de l'homme… ») ;</li>
+  <li>une <b>citation</b> d'un auteur, courte et dont tu es sûr ;</li>
+  <li>un <b>chiffre</b> marquant, dont tu connais la source.</li>
+  </ul>
+  À éviter : « De tout temps, les hommes… », « Aujourd'hui plus que jamais… », une citation inventée ou approximative.</li>
+<li><b>La présentation du sujet et les définitions</b> : recopie le sujet entre guillemets, puis définis les mots clés en une ou deux phrases chacun.</li>
+<li><b>Le cadre</b> : la période et l'espace que tu vas traiter, et pourquoi.</li>
+<li><b>La problématique</b> : ta question centrale, écrite sous forme de question directe ou indirecte.</li>
+<li><b>L'annonce du plan</b> : une phrase par partie, au futur ou au présent, sans écrire « dans une première partie nous verrons » de façon mécanique. Exemple : « Si la sécurité apparaît comme la condition de toute liberté (I), sa recherche peut aussi conduire à les restreindre (II) ; elle n'est donc une liberté que lorsqu'elle reste encadrée par le droit (III). »</li>
+</ol>
+<p>${_lk("m3","Leçon : rédiger l'introduction et la conclusion")}</p>`})}
+
+${_ep({t:"6. Le développement : parties, sous-parties, paragraphes", m:["Le cœur de la copie"], b:`
+<p><b>L'architecture :</b> chaque partie (I, II, III) contient deux ou trois sous-parties (A, B, C). Chaque sous-partie est un paragraphe ou deux.</p>
+<p><b>Construire un paragraphe : la règle A-E-I</b></p>
+<ol>
+<li><b>Argument</b> : une phrase qui énonce l'idée (« La sécurité protège d'abord le citoyen contre la violence privée. »).</li>
+<li><b>Explication</b> : deux ou trois phrases qui développent le raisonnement (pourquoi c'est vrai).</li>
+<li><b>Illustration</b> : un exemple précis, daté et nommé (une loi, un auteur, un événement, un chiffre). Puis une phrase qui relie l'exemple à l'argument.</li>
+</ol>
+<p><b>Les liaisons :</b></p>
+<ul>
+<li><b>Le chapeau</b> : 2 lignes au début de chaque grande partie pour annoncer ses sous-parties.</li>
+<li><b>La transition</b> : 2 à 3 lignes à la fin de chaque partie qui résument ce qui vient d'être montré et annoncent la limite traitée dans la partie suivante.</li>
+<li><b>Les connecteurs logiques</b> : d'abord, de plus, en outre (ajout) ; cependant, toutefois, néanmoins (opposition) ; ainsi, c'est pourquoi, dès lors (conséquence) ; en effet, car (cause).</li>
+</ul>
+<p><b>Présentation de la copie :</b> saute une ligne entre l'introduction et la première partie, entre chaque partie et avant la conclusion ; fais un alinéa au début de chaque paragraphe. Pas de titres apparents dans une dissertation de culture générale (le plan se voit grâce aux chapeaux et aux transitions).</p>`})}
+
+${_ep({t:"7. La conclusion en 2 étapes", m:["≈ 10 lignes"], b:`
+<ol>
+<li><b>Le bilan et la réponse</b> : reprends le chemin parcouru en une phrase par partie, puis <b>réponds clairement à la problématique</b>. C'est la partie la plus importante de la conclusion.</li>
+<li><b>L'ouverture</b> : élargis vers une question voisine, plus large ou plus actuelle, en lien direct avec le sujet. Exemple : « Reste à savoir si cet équilibre résistera au développement de l'intelligence artificielle appliquée à la surveillance. »</li>
+</ol>
+<p><b>À éviter :</b> une idée nouvelle qui aurait dû figurer dans le développement ; une ouverture sans rapport (« Et le sport ? ») ; une question rhétorique vague.</p>
+<p><b>Conseil :</b> rédige ta conclusion au brouillon <b>avant</b> de commencer à recopier, pour ne pas la bâcler faute de temps.</p>`})}
+
+${_ep({t:"8. Exemple complet d'introduction et de conclusion", m:["À imiter"], b:`
+<p><b>Sujet :</b> « La sécurité est-elle la première des libertés ? »</p>
+<p class="epex"><b>Introduction.</b> Au lendemain des attentats du 13 novembre 2015, le président de la République déclare l'état d'urgence, qui sera prolongé pendant près de deux ans ; au nom de la protection des Français, des perquisitions administratives et des assignations à résidence sont alors décidées sans l'intervention préalable d'un juge. Cette situation pose une question ancienne : « la sécurité est-elle la première des libertés ? » La sécurité désigne l'état d'une personne ou d'une société protégée contre les menaces qui pèsent sur son intégrité ; la liberté est la faculté d'agir selon sa volonté dans les limites fixées par la loi. Dire que la sécurité est la « première » des libertés, c'est affirmer qu'elle les précède toutes et en est la condition, mais aussi qu'elle pourrait primer sur elles. La question se pose avec une acuité particulière en France depuis le début du XXIe siècle, sous l'effet de la menace terroriste et du développement des technologies de surveillance. Dès lors, dans quelle mesure la protection des personnes, condition de l'exercice des libertés, peut-elle aussi devenir le prétexte de leur restriction ? Si la sécurité apparaît comme la condition de toute liberté (I), sa recherche peut aussi conduire à les restreindre (II) ; elle n'est donc une véritable liberté que lorsqu'elle demeure encadrée par le droit (III).</p>
+<p class="epex"><b>Conclusion.</b> La sécurité est bien la condition première de l'exercice des libertés : sans protection contre la violence, aucun droit n'est réel. Pourtant, poussée à l'excès, sa recherche justifie des restrictions durables, comme l'a montré l'inscription de mesures d'exception dans le droit commun. La sécurité n'est donc la première des libertés que lorsqu'elle reste au service des autres, sous le contrôle du juge et selon le principe de proportionnalité. Reste à savoir si cet équilibre résistera au développement de la surveillance automatisée, que l'intelligence artificielle rend désormais possible à grande échelle.</p>`})}
+
+${_ep({t:"9. Les erreurs qui coûtent le plus cher", m:["À relire avant l'épreuve"], b:`
+<ul>
+<li><b>Hors sujet</b> : réciter un cours appris au lieu de répondre à la question posée.</li>
+<li><b>Catalogue d'exemples</b> sans argument, ou arguments sans exemple.</li>
+<li><b>Exemples vagues</b> (« comme on le voit souvent ») au lieu d'exemples datés.</li>
+<li><b>Opinion brutale</b> (« je pense que ») à l'OG UNIV : on préfère « il semble que », « on peut considérer que ».</li>
+<li><b>Déséquilibre</b> : une première partie de trois pages et une dernière de dix lignes.</li>
+<li><b>Orthographe</b> : au-delà de quelques fautes, la note baisse fortement. ${_lk("f1","Les homophones piégeux")}</li>
+<li><b>Copie inachevée</b> : une conclusion absente coûte plus cher qu'une sous-partie un peu courte.</li>
+</ul>`})}
+`;
+
+/* ---------- SYNTHÈSE ET OPTION HG ---------- */
+EP.synth = `
+${_ep({open:true, t:"La note de synthèse (OG UNIV) : méthode en 7 étapes", m:["4 h","≈ 600 mots"], b:`
+<ol>
+<li><b>0 h 00 – 0 h 10 :</b> lis le sujet, la liste des documents et leurs titres. Repère les documents essentiels (rapports officiels, textes de loi) et les secondaires (articles d'opinion).</li>
+<li><b>0 h 10 – 1 h 40 :</b> lis chaque document en soulignant les idées (une couleur par grand thème). Note en marge le numéro du thème.</li>
+<li><b>1 h 40 – 2 h 10 :</b> fais un tableau au brouillon : en lignes les idées, en colonnes les documents qui les contiennent. Les idées reprises par plusieurs documents sont les plus importantes.</li>
+<li><b>2 h 10 – 2 h 40 :</b> construis le plan : <b>deux parties, deux sous-parties</b>, avec des <b>titres apparents</b> courts et informatifs (une phrase nominale qui dit l'idée, pas un mot seul).</li>
+<li><b>2 h 40 – 3 h 30 :</b> rédige : une introduction courte (contexte, problématique, annonce du plan), puis les parties. Cite les documents entre parenthèses (doc. 3).</li>
+<li><b>3 h 30 – 3 h 45 :</b> compte les mots (compte une ligne, multiplie par le nombre de lignes). Tu dois rester proche de 600 mots ; le jury 2026 a sanctionné les dépassements.</li>
+<li><b>3 h 45 – 4 h 00 :</b> relis l'orthographe et la cohérence des transitions.</li>
+</ol>
+<div class="key"><span class="k">Les trois règles d'or</span>Aucune opinion personnelle. Aucune connaissance extérieure au dossier. Aucune paraphrase : reformule avec tes mots.</div>
+<p>${_lk("m5","Leçon complète sur la note de synthèse")}</p>`})}
+
+${_ep({t:"La dissertation d'histoire", m:["Option HG"], b:`
+<ol>
+<li>Délimite <b>les bornes chronologiques</b> du sujet et justifie-les en introduction (pourquoi commencer en 1945, pourquoi finir en 1991).</li>
+<li>Préfère un <b>plan chronologique</b> (trois périodes avec des dates charnières) ou chrono-thématique. Les titres de parties portent des dates.</li>
+<li>Chaque paragraphe contient des <b>faits datés</b> : traités, lois, crises, acteurs.</li>
+<li>Évite le récit : chaque période doit montrer une évolution qui répond à la problématique.</li>
+</ol>
+<p>${_lk("hg3","Leçon : la dissertation d'histoire")}</p>`})}
+
+${_ep({t:"La dissertation de géographie et le croquis", m:["Option HG"], b:`
+<ol>
+<li><b>Définis</b> les notions géographiques du sujet (interface, détroit, espace rural, métropolisation…). Le jury reproche leur absence.</li>
+<li>Raisonne en <b>espaces</b> : localiser, comparer, expliquer les acteurs et les échelles (mondiale, régionale, locale).</li>
+<li>Plan type : I. Des espaces/acteurs à identifier – II. Des dynamiques ou des enjeux – III. Des tensions, des limites ou une typologie.</li>
+<li><b>Intègre au moins un croquis</b> (et idéalement deux schémas) : titre, légende organisée en parties qui reprennent ton plan, figurés simples (aplats, flèches, points), nomenclature lisible.</li>
+<li>Ne transforme pas le sujet en sujet d'histoire ou d'actualité.</li>
+</ol>
+<p>${_lk("hg0","Leçon : ce que veut le jury")} ${_lk("hg1","Leçon : la dissertation de géographie")} ${_lk("hg2","Leçon : le croquis")}</p>`})}
+`;
+
+/* ---------- LES ORAUX ---------- */
+EP.oraux = `
+${_ep({open:true, t:"L'exposé de 10 minutes (oral d'aptitude OG)", m:["20 min de préparation"], b:`
+<p><b>Pendant les 20 minutes de préparation :</b></p>
+<ol>
+<li>2 min : définis les mots du sujet et trouve la tension.</li>
+<li>8 min : note tes idées et tes exemples en vrac.</li>
+<li>6 min : construis un plan en deux parties, deux sous-parties.</li>
+<li>4 min : rédige mot pour mot ta première phrase, ta problématique et ta dernière phrase. Le reste reste en mots clés.</li>
+</ol>
+<p><b>Pendant l'exposé (environ 10 minutes) :</b></p>
+<ul>
+<li>Introduction (1 min 30) : amorce, définitions, problématique, annonce du plan.</li>
+<li>Partie I (3 min 30), partie II (3 min 30), avec une transition à voix haute.</li>
+<li>Conclusion (1 min 30) : réponse claire puis ouverture.</li>
+<li>Regarde le jury, parle lentement, ne lis pas tes notes. Garde une montre devant toi.</li>
+</ul>
+<p><b>Pendant l'échange :</b> le jury revient sur ton exposé, élargit à l'actualité, à la gendarmerie et à ton parcours. Si tu ne sais pas, dis-le simplement et propose un raisonnement plutôt que d'inventer.</p>
+<p>Entraîne-toi avec le simulateur : <button class="eplk" data-tab="oral">Simulateur d'oral →</button></p>`})}
+
+${_ep({t:"L'oral défense et sécurité intérieure (OG)", m:["Livret officiel"], b:`
+<ol>
+<li>Apprends le livret officiel chapitre par chapitre, puis fais-toi une fiche d'une page par chapitre.</li>
+<li>Pour chaque notion, sache donner : la définition, le texte qui la fonde, qui décide, un exemple récent.</li>
+<li>Pendant l'oral, réponds de façon structurée : définition → organisation → exemple → enjeu.</li>
+</ol>
+<p>${_lk("o2","Leçon : l'oral défense et sécurité")}</p>`})}
+
+${_ep({t:"L'oral d'anglais (OG)", m:["Sans dictionnaire"], b:`
+<ol>
+<li><b>Préparation :</b> lis l'article deux fois. Repère le thème, la source, la date, l'idée principale.</li>
+<li><b>Traduction :</b> traduis le passage demandé en bon français, phrase par phrase. Un mot inconnu ? Déduis-le du contexte plutôt que de laisser un blanc.</li>
+<li><b>Commentaire en anglais (structure) :</b> « This article, published in… deals with… » → résumé en 3 phrases → deux idées à discuter → ton avis nuancé → lien avec la France ou la gendarmerie.</li>
+<li><b>Vocabulaire à connaître :</b> law enforcement, police officer, gendarmerie, crime rate, organised crime, drug trafficking, terrorism, cybercrime, border control, homeland security, to arrest, to investigate, a suspect, a witness, a court, a sentence.</li>
+</ol>`})}
+
+${_ep({t:"L'entretien avec le jury (SOG)", m:["10 + 20 min"], b:`
+<ol>
+<li>Pendant les 10 minutes : définis le sujet, trouve deux arguments et un exemple par argument, note ta position.</li>
+<li>Présente le sujet en 1 minute, puis ta position argumentée en 3 à 4 minutes.</li>
+<li>Pendant les questions : réponds court et franchement, garde ton calme si le jury te contredit.</li>
+<li>Prépare à l'avance : ta présentation en 2 minutes, ta motivation, ce que tu sais du métier de sous-officier et de la gendarmerie.</li>
+</ol>`})}
+
+${_ep({t:"Les questions de motivation à préparer (les deux concours)", m:["À écrire chez toi"], b:`
+<ul>
+<li>Présentez-vous en deux minutes.</li>
+<li>Pourquoi la gendarmerie plutôt que la police ?</li>
+<li>Pourquoi officier ? / Pourquoi sous-officier ?</li>
+<li>Qu'est-ce qui vous a préparé à commander (ou à obéir) ?</li>
+<li>Quelle unité ou spécialité vous attire ? Pourquoi ?</li>
+<li>Comment réagiriez-vous si un subordonné (ou un supérieur) commettait une faute ?</li>
+<li>Que savez-vous du statut militaire et de ses contraintes (disponibilité, mutation, logement en caserne) ?</li>
+<li>Citez une actualité récente concernant la gendarmerie.</li>
+</ul>
+<p><b>Méthode :</b> écris tes réponses, puis répète-les à voix haute jusqu'à pouvoir les dire sans les lire. Ne les récite pas mot pour mot le jour J.</p>
+<p>${_lk("o3","Leçon : se présenter et parler de sa motivation")} ${_lk("g7","Leçon : ce que le jury veut voir")}</p>`})}
+`;
+
+/* ---------- LE JOUR J ---------- */
+EP.jourj = `
+${_ep({open:true, t:"La veille", m:["Check-list"], b:`
+<ol>
+<li>Relis ta convocation : adresse, heure, pièces demandées.</li>
+<li>Prépare ta pièce d'identité et ta convocation imprimée.</li>
+<li>Prépare ton matériel : plusieurs stylos bleus ou noirs, des surligneurs, une règle, une montre sans connexion, de l'eau, un en-cas. Pour l'option HG : crayons de couleur et feutres fins pour le croquis.</li>
+<li>Repère le trajet et prévois d'arriver 45 minutes en avance.</li>
+<li>Pas de révision tardive : relis seulement tes fiches de méthode et dors.</li>
+</ol>`})}
+
+${_ep({t:"Pendant une épreuve écrite", m:["Réflexes"], b:`
+<ol>
+<li>Lis le sujet trois fois avant d'écrire quoi que ce soit.</li>
+<li>Note sur ton brouillon l'heure de fin de chaque étape (analyse, plan, rédaction, relecture).</li>
+<li>Numérote tes copies et ne mets jamais ton nom à l'intérieur (anonymat : une copie signée peut être annulée).</li>
+<li>Écris lisiblement, saute des lignes entre les parties.</li>
+<li>Si tu es en retard : raccourcis une sous-partie, mais garde toujours l'introduction et la conclusion.</li>
+</ol>`})}
+
+${_ep({t:"Les jours d'oral et de sport", m:["Réflexes"], b:`
+<ol>
+<li>Tenue sobre et correcte pour les oraux (costume ou tenue de ville soignée).</li>
+<li>Pour le sport : affaires de course, maillot et bonnet de bain, certificat médical si demandé.</li>
+<li>Entre deux épreuves : mange léger, hydrate-toi, ne refais pas l'épreuve précédente dans ta tête.</li>
+<li>Devant le jury : salue, attends qu'on t'invite à t'asseoir, regarde chaque membre du jury.</li>
+</ol>`})}
+
+${_ep({t:"Les dates à garder en tête", m:["2027"], b:`
+<ul>
+<li><b>OG UNIV :</b> inscription avant le 8 janvier 2027 ; écrits les 9 et 10 mars 2027 ; oraux et sport à Melun du 18 mai au 11 juin 2027 ; résultats du 14 au 18 juin ; incorporation en août 2027.</li>
+<li><b>SOG (session de mars 2027) :</b> inscription jusqu'au 31 décembre 2026 et écrit le 24 mars 2027 d'après digiSchool. À vérifier dans l'arrêté d'ouverture.</li>
+</ul>`})}
+`;
+
+function renderEpreuves(){
+  const el = document.getElementById("epBody"); if(!el) return;
+  document.getElementById("epTabs").innerHTML = EP_TABS.map(([k,t])=>`<button data-ept="${k}"${k===epTab?' aria-current="true"':""}>${t}</button>`).join("");
+  el.innerHTML = EP[epTab];
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-ept]"); if(b){ epTab = b.dataset.ept; renderEpreuves(); return; }
+});
+
 /* Schémas originaux en HTML (responsives), insérés dans les fiches par [[schema:clé]] */
 const _tl = evs => `<div class="tl">${evs.map(([y,t])=>`<div class="ev"><span class="y">${y}</span><span class="tx">${t}</span></div>`).join("")}</div>`;
 const _n = (t, s="", c="") => `<div class="node${c?" "+c:""}"><b>${t}</b>${s?`<small>${s}</small>`:""}</div>`;
@@ -5071,7 +5540,7 @@ function renderBadges(){
 }
 
 /* ===================== NAVIGATION ===================== */
-const VIEWS = ["home","quiz","cours","cards","oral","sport","docs","profile"];
+const VIEWS = ["home","quiz","epreuves","cours","cards","oral","sport","docs","profile"];
 function showTab(t){
   all("[data-tab]").forEach(b=>{ if(b.closest(".sheet")) return; if(b.dataset.tab===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   VIEWS.forEach(v=>{ $("view-"+v).hidden = v!==t; });
@@ -5081,7 +5550,7 @@ function showTab(t){
 function go(a){
   if(a==="quick") startQuiz("mix"); else if(a==="review") startQuiz("review"); else if(a==="cards") startCards("mix"); else showTab(a);
 }
-function renderAll(){ renderLogos(); renderProfile(); renderHome(); renderQuizSetup(); renderCours(); renderOral(); renderSportHist(); renderBadges(); renderDocs(); }
+function renderAll(){ renderLogos(); renderProfile(); renderHome(); renderQuizSetup(); renderCours(); renderEpreuves(); renderOral(); renderSportHist(); renderBadges(); renderDocs(); }
 
 document.addEventListener("click", e=>{
   const g = e.target.closest("[data-go]"); if(g){ $("plusSheet").hidden = true; go(g.dataset.go); return; }
